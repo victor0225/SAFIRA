@@ -14,5 +14,5 @@
 ## 문서
 
 - [ESP32 오디오 브릿지 조사 및 배선안](docs/audio-bridge-plan.md)
+- [ESP32 오디오 브릿지 HTML 요약판](docs/audio-bridge-plan.html)
 - [2026-07-13 오늘 한 일 정리](docs/today-summary-2026-07-13.md)
-

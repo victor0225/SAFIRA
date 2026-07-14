@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAFIRA ESP32 Audio Bridge Plan</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --paper: #ffffff;
+      --ink: #1e242b;
+      --muted: #5d6975;
+      --line: #d8dee6;
+      --blue: #2563eb;
+      --blue-soft: #e8f0ff;
+      --teal: #0f766e;
+      --teal-soft: #e3f4f1;
+      --amber: #b45309;
+      --amber-soft: #fff1d6;
+      --green: #15803d;
+      --green-soft: #e5f6eb;
+      --red: #b42318;
+      --red-soft: #ffe7e4;
+      --shadow: 0 18px 48px rgba(22, 34, 51, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", "Malgun Gothic", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 22px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+
+    .hero-main,
+    .card,
+    .part-card,
+    .summary-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main {
+      padding: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--teal);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 13px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 48px);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 16px 0 0;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 12px;
+    }
+
+    .summary-card {
+      padding: 18px;
+    }
+
+    .summary-card strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 18px;
+    }
+
+    .summary-card span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fbfcfd;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .section {
+      margin-top: 22px;
+    }
+
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .card {
+      padding: 22px;
+    }
+
+    .decision {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .decision-item {
+      border-left: 4px solid var(--teal);
+      padding: 12px 12px 12px 14px;
+      background: var(--teal-soft);
+      border-radius: 6px;
+    }
+
+    .decision-item strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .decision-item span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: 1.1fr 0.95fr 0.9fr 1.05fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .flow-col {
+      display: grid;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .node {
+      min-height: 86px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fbfcfd;
+      position: relative;
+    }
+
+    .node h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+    }
+
+    .node p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .node.input {
+      border-color: #9dd7cd;
+      background: var(--teal-soft);
+    }
+
+    .node.core {
+      border-color: #91b4ff;
+      background: var(--blue-soft);
+    }
+
+    .node.pi {
+      border-color: #f0c46b;
+      background: var(--amber-soft);
+    }
+
+    .node.output {
+      border-color: #9ed9ad;
+      background: var(--green-soft);
+    }
+
+    .arrow {
+      color: var(--muted);
+      font-weight: 700;
+      text-align: center;
+      align-self: center;
+    }
+
+    .lane-label {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: #eef1f5;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .wire-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .wire-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fbfcfd;
+    }
+
+    .wire-box header {
+      padding: 12px 14px;
+      background: #eef1f5;
+      font-weight: 700;
+    }
+
+    .wire-box ul {
+      margin: 0;
+      padding: 14px 18px 16px 32px;
+    }
+
+    .wire-box li {
+      margin: 6px 0;
+    }
+
+    code {
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: #eef1f5;
+      color: #27313c;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.95em;
+    }
+
+    .pin-table,
+    .parts-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow-wrap: anywhere;
+    }
+
+    .pin-table th,
+    .pin-table td,
+    .parts-table th,
+    .parts-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .pin-table th,
+    .parts-table th {
+      background: #eef1f5;
+      font-size: 14px;
+    }
+
+    .parts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .part-card {
+      overflow: hidden;
+    }
+
+    .part-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 210px;
+      padding: 16px;
+      background: #f0f3f7;
+    }
+
+    .part-image img {
+      max-width: 100%;
+      max-height: 210px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .part-body {
+      padding: 18px;
+    }
+
+    .part-body h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    .part-body p {
+      margin: 0 0 10px;
+      color: var(--muted);
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 9px;
+      align-items: start;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fbfcfd;
+    }
+
+    .box-mark {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      border: 2px solid var(--teal);
+      border-radius: 4px;
+      background: var(--teal-soft);
+    }
+
+    .note {
+      border-left: 5px solid var(--red);
+      background: var(--red-soft);
+      padding: 14px 16px;
+      border-radius: 6px;
+      color: #5c1c17;
+    }
+
+    .footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .flow,
+      .decision,
+      .wire-grid,
+      .two-col,
+      .parts,
+      .checklist {
+        grid-template-columns: 1fr;
+      }
+
+      .arrow {
+        display: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        padding: 0;
+      }
+
+      .hero-main,
+      .card,
+      .part-card,
+      .summary-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-main">
+        <p class="eyebrow">SAFIRA 전술 헤드셋</p>
+        <h1>ESP32 오디오 브릿지 플랜</h1>
+        <p class="lead">헤드셋의 주변음 마이크 2채널, 붐 마이크 1채널, 스피커 출력 2채널을 ESP32-WROOM-32D와 Raspberry Pi 5 사이에서 어떻게 연결할지 한눈에 보는 요약판입니다.</p>
+        <div class="tag-row">
+          <span class="tag">ESP32-WROOM-32D 1개</span>
+          <span class="tag">I2S 오디오</span>
+          <span class="tag">Raspberry Pi GPIO SPI</span>
+          <span class="tag">유선 우선</span>
+          <span class="tag">Stereo 주변음</span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="summary-card">
+          <strong>최종 선택</strong>
+          <span>Micro-USB가 아니라 GPIO SPI로 Pi와 ESP32를 직접 연결한다.</span>
+        </div>
+        <div class="summary-card">
+          <strong>마이크 수</strong>
+          <span>주변음 L/R 2개 + 붐 마이크 1개, 총 I2S MEMS 마이크 3개.</span>
+        </div>
+        <div class="summary-card">
+          <strong>출력 후보</strong>
+          <span>초기 시연은 MAX98357A 2개, 후속은 stereo DAC + headphone amp 검토.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>핵심 결론</h2>
+      <div class="card decision">
+        <div class="decision-item">
+          <strong>유선 우선</strong>
+          <span>Bluetooth/Wi-Fi는 통신 중 전파 방출이 남으므로 전술 환경에서는 유선이 유리하다.</span>
+        </div>
+        <div class="decision-item">
+          <strong>Micro-USB 용도</strong>
+          <span>전원, 펌웨어 업로드, UART 디버그용이다. SPI 본통신 포트가 아니다.</span>
+        </div>
+        <div class="decision-item">
+          <strong>I2S 오디오</strong>
+          <span>I2C가 아니라 I2S로 마이크와 스피커 오디오 데이터를 주고받는다.</span>
+        </div>
+        <div class="decision-item">
+          <strong>핀 수</strong>
+          <span>오디오 7개 + SPI 4개 + 선택 READY 1개로 WROOM-32D 1개 사용 가능 범위다.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>전체 신호 흐름</h2>
+      <div class="card flow" aria-label="헤드셋에서 Raspberry Pi까지의 오디오 흐름">
+        <div class="flow-col">
+          <span class="lane-label">입력</span>
+          <div class="node input">
+            <h3>주변음 L/R</h3>
+            <p>I2S MEMS 마이크 2개를 한 버스에 stereo로 연결</p>
+          </div>
+          <div class="node input">
+            <h3>붐 마이크</h3>
+            <p>사용자 음성용 I2S MEMS 마이크 1개</p>
+          </div>
+        </div>
+        <div class="flow-col">
+          <span class="lane-label">ESP32</span>
+          <div class="node core">
+            <h3>I2S0 RX</h3>
+            <p>주변음 L/R 수집</p>
+          </div>
+          <div class="node core">
+            <h3>I2S1 RX/TX</h3>
+            <p>붐 입력과 stereo 출력 처리</p>
+          </div>
+        </div>
+        <div class="flow-col">
+          <span class="lane-label">통신</span>
+          <div class="node pi">
+            <h3>SPI 유선 연결</h3>
+            <p>Pi는 master, ESP32는 slave로 오디오 프레임 송수신</p>
+          </div>
+          <div class="node pi">
+            <h3>Raspberry Pi 5</h3>
+            <p>AI 모델 처리 후 출력 프레임 생성</p>
+          </div>
+        </div>
+        <div class="flow-col">
+          <span class="lane-label">출력</span>
+          <div class="node output">
+            <h3>I2S DAC/앰프</h3>
+            <p>MAX98357A 2개 또는 stereo I2S DAC 후보</p>
+          </div>
+          <div class="node output">
+            <h3>헤드폰 내부 스피커</h3>
+            <p>좌/우 출력으로 처리된 소리 재생</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>I2S 핀 역할</h2>
+      <div class="card">
+        <table class="pin-table">
+          <thead>
+            <tr>
+              <th>핀</th>
+              <th>뜻</th>
+              <th>역할</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>BCLK</code></td>
+              <td>Bit Clock</td>
+              <td>오디오 데이터의 각 bit를 읽고 쓰는 박자 신호</td>
+            </tr>
+            <tr>
+              <td><code>WS</code>, <code>LRCLK</code>, <code>LRC</code></td>
+              <td>Word Select / Left Right Clock</td>
+              <td>현재 데이터가 왼쪽 채널인지 오른쪽 채널인지 구분</td>
+            </tr>
+            <tr>
+              <td><code>DATA_IN</code>, <code>DIN</code></td>
+              <td>ESP32 기준 입력</td>
+              <td>마이크의 <code>DOUT</code>에서 나온 오디오가 ESP32로 들어오는 선</td>
+            </tr>
+            <tr>
+              <td><code>DATA_OUT</code>, <code>DOUT</code></td>
+              <td>ESP32 기준 출력</td>
+              <td>ESP32가 DAC/앰프의 <code>DIN</code>으로 내보내는 선</td>
+            </tr>
+            <tr>
+              <td><code>SEL</code></td>
+              <td>Channel Select</td>
+              <td>I2S 마이크가 Left slot에 실릴지 Right slot에 실릴지 선택</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>배선 묶음</h2>
+      <div class="wire-grid">
+        <div class="wire-box">
+          <header>주변음 L/R 마이크</header>
+          <ul>
+            <li><code>ESP32 BCLK0</code> -> 두 마이크 <code>BCLK</code></li>
+            <li><code>ESP32 WS0</code> -> 두 마이크 <code>LRCLK</code></li>
+            <li>두 마이크 <code>DOUT</code> -> <code>ESP32 DIN0</code></li>
+            <li>왼쪽 <code>SEL</code> -> <code>GND</code></li>
+            <li>오른쪽 <code>SEL</code> -> <code>3V3</code></li>
+          </ul>
+        </div>
+        <div class="wire-box">
+          <header>붐 마이크 + 출력</header>
+          <ul>
+            <li><code>ESP32 BCLK1</code> 공유</li>
+            <li><code>ESP32 WS1</code> 공유</li>
+            <li>붐 <code>DOUT</code> -> <code>ESP32 DIN1</code></li>
+            <li><code>ESP32 DOUT1</code> -> DAC/앰프 <code>DIN</code></li>
+            <li>전원과 <code>GND</code> 공통 연결</li>
+          </ul>
+        </div>
+        <div class="wire-box">
+          <header>Raspberry Pi SPI</header>
+          <ul>
+            <li>Pi <code>MOSI</code> -> ESP32 SPI input</li>
+            <li>Pi <code>MISO</code> <- ESP32 SPI output</li>
+            <li>Pi <code>SCLK</code> -> ESP32 SPI clock</li>
+            <li>Pi <code>CE0</code> -> ESP32 chip select</li>
+            <li>Pi <code>GND</code> --- ESP32 <code>GND</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>마이크를 직접 구매할 때</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3>I2S MEMS 마이크 모듈</h3>
+          <p>실제로 소리를 모으는 부품은 보드 위의 작은 MEMS 마이크 칩입니다. 칩의 음향 구멍으로 들어온 공기 압력 변화가 내부 MEMS 구조와 회로를 거쳐 I2S 디지털 오디오로 출력됩니다.</p>
+          <p>브레이크아웃 보드의 나머지 부품은 보통 전원 안정화, 풀업/풀다운, 핀 연결을 위한 보조 회로입니다. 그래서 1차 프로토타입은 I2S MEMS 마이크 3개를 쓰는 편이 가장 단순합니다.</p>
+        </div>
+        <div class="card">
+          <h3>시중 붐 마이크</h3>
+          <p>시중 제품은 I2S 디지털 마이크보다 아날로그 마이크일 가능성이 큽니다. 이 경우 ESP32 I2S 입력에 바로 꽂는 것이 아니라 mic bias, preamp, ADC 또는 I2S audio codec이 필요합니다.</p>
+          <p><code>아날로그 붐 마이크 -> codec/ADC -> I2S -> ESP32</code> 흐름으로 보는 것이 안전합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>시중 붐 마이크 구매 체크</h2>
+      <div class="card">
+        <table class="parts-table">
+          <thead>
+            <tr>
+              <th>확인 항목</th>
+              <th>봐야 하는 이유</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>마이크 타입</td>
+              <td>Electret condenser, dynamic, MEMS 중 무엇인지 확인</td>
+            </tr>
+            <tr>
+              <td>출력 방식</td>
+              <td>Analog, USB, Bluetooth, I2S 중 무엇인지 확인</td>
+            </tr>
+            <tr>
+              <td>커넥터와 핀 배열</td>
+              <td>3.5mm TRS/TRRS, CTIA/OMTP, 2핀/3핀 등 배선 차이를 확인</td>
+            </tr>
+            <tr>
+              <td>바이어스 전압</td>
+              <td>Electret mic는 plug-in power 또는 mic bias가 필요할 수 있음</td>
+            </tr>
+            <tr>
+              <td>감도와 지향성</td>
+              <td>사용자 목소리는 크게, 주변 소음은 덜 받는지 확인</td>
+            </tr>
+            <tr>
+              <td>임피던스와 주파수 응답</td>
+              <td>프리앰프/codec 입력과 맞고 음성 대역을 충분히 받는지 확인</td>
+            </tr>
+            <tr>
+              <td>장착 방식</td>
+              <td>헤드셋에 고정 가능한 길이, 각도, 내구성인지 확인</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>GPIO 사용량</h2>
+      <div class="card">
+        <table class="parts-table">
+          <thead>
+            <tr>
+              <th>용도</th>
+              <th>ESP32 GPIO 수</th>
+              <th>설명</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>I2S0 주변음 stereo 입력</td>
+              <td>3</td>
+              <td><code>BCLK0</code>, <code>WS0</code>, <code>DIN0</code></td>
+            </tr>
+            <tr>
+              <td>I2S1 붐 입력 + stereo 출력</td>
+              <td>4</td>
+              <td><code>BCLK1</code>, <code>WS1</code>, <code>DIN1</code>, <code>DOUT1</code></td>
+            </tr>
+            <tr>
+              <td>SPI 통신</td>
+              <td>4</td>
+              <td><code>SCLK</code>, <code>MOSI</code>, <code>MISO</code>, <code>CS</code></td>
+            </tr>
+            <tr>
+              <td>READY/IRQ 선택선</td>
+              <td>1</td>
+              <td>버퍼 준비 상태 알림용, 선택 사항</td>
+            </tr>
+            <tr>
+              <td><strong>합계</strong></td>
+              <td><strong>11-12</strong></td>
+              <td>WROOM-32D 1개로 가능한 범위</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">주의: <code>GPIO6~GPIO11</code>은 ESP32 내부 flash와 연결되는 경우가 많아 피한다. <code>GPIO0</code>, <code>GPIO2</code>, <code>GPIO12</code>, <code>GPIO15</code> 같은 부팅 strap 핀도 신중하게 사용한다.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>후보 부품</h2>
+      <div class="parts">
+        <article class="part-card">
+          <div class="part-image">
+            <img src="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/_images/esp32-devkitc-v4-functional-overview.png" alt="ESP32-DevKitC 보드 기능 개요 이미지">
+          </div>
+          <div class="part-body">
+            <h3>ESP32-WROOM-32D 개발보드</h3>
+            <p>헤드셋 내부 오디오 허브. I2S로 마이크/출력을 맡고 SPI로 Raspberry Pi와 연결한다.</p>
+            <a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html">Espressif 문서</a>
+          </div>
+        </article>
+        <article class="part-card">
+          <div class="part-image">
+            <img src="https://assets.raspberrypi.com/static/8f6eca535dbb23a21eb41a748050e3a0/b0461/16gb.png" alt="Raspberry Pi 5 제품 이미지">
+          </div>
+          <div class="part-body">
+            <h3>Raspberry Pi 5 8GB</h3>
+            <p>AI 모델 처리 장치. SPI master로 ESP32와 오디오 프레임을 주고받는다.</p>
+            <a href="https://www.raspberrypi.com/products/raspberry-pi-5/">Raspberry Pi 제품 페이지</a>
+          </div>
+        </article>
+        <article class="part-card">
+          <div class="part-image">
+            <img src="https://cdn-shop.adafruit.com/970x728/3421-03.jpg" alt="I2S MEMS 마이크 브레이크아웃 이미지">
+          </div>
+          <div class="part-body">
+            <h3>I2S MEMS 마이크</h3>
+            <p>주변음 L/R 2개와 붐 마이크 1개, 총 3개 사용. 주요 핀은 3V, GND, BCLK, DOUT, LRCLK, SEL이다.</p>
+            <a href="https://www.adafruit.com/product/3421">Adafruit 제품 페이지</a>
+          </div>
+        </article>
+        <article class="part-card">
+          <div class="part-image">
+            <img src="https://cdn-shop.adafruit.com/970x728/3006-04.jpg" alt="MAX98357A I2S 앰프 이미지">
+          </div>
+          <div class="part-body">
+            <h3>MAX98357A I2S Amp</h3>
+            <p>초기 시연용 좌/우 스피커 출력 후보. stereo 출력이면 mono amp 2개를 쓴다.</p>
+            <a href="https://www.adafruit.com/product/3006">Adafruit 제품 페이지</a>
+          </div>
+        </article>
+        <article class="part-card">
+          <div class="part-image">
+            <img src="https://cdn-shop.adafruit.com/970x728/6250-00.jpg" alt="PCM5102 I2S DAC 이미지">
+          </div>
+          <div class="part-body">
+            <h3>PCM5102 I2S Stereo DAC</h3>
+            <p>헤드폰 회로 확장을 위한 stereo line output 후보. 실제 헤드폰 구동에는 headphone amp 추가 검토가 필요하다.</p>
+            <a href="https://www.adafruit.com/product/6250">Adafruit 제품 페이지</a>
+          </div>
+        </article>
+        <article class="part-card">
+          <div class="part-image">
+            <div style="font-weight:700;color:#5d6975;text-align:center;">I2S Audio Codec<br>WM8960 / ES8388 / TLV320 계열</div>
+          </div>
+          <div class="part-body">
+            <h3>I2S Audio Codec 보드</h3>
+            <p>시중 아날로그 붐 마이크를 사용할 때 mic bias, ADC, DAC, headphone amp 기능을 한 보드에서 처리할 수 있는 후속 후보.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>다음 확인 체크리스트</h2>
+      <div class="card">
+        <ul class="checklist">
+          <li><span class="box-mark" aria-hidden="true"></span><span>ESP32-WROOM-32D에서 I2S0 RX와 I2S1 full-duplex를 동시에 사용할 수 있는지 확인</span></li>
+          <li><span class="box-mark" aria-hidden="true"></span><span>Raspberry Pi SPI master와 ESP32 SPI slave 통신 예제 확인</span></li>
+          <li><span class="box-mark" aria-hidden="true"></span><span>주변음 L/R, 붐 마이크, 출력 L/R 기준 실제 핀맵 확정</span></li>
+          <li><span class="box-mark" aria-hidden="true"></span><span>AI 모델 입력 샘플레이트와 bit depth 확인</span></li>
+          <li><span class="box-mark" aria-hidden="true"></span><span>AI 처리 결과가 PCM 오디오인지 gain/filter 명령인지 확인</span></li>
+          <li><span class="box-mark" aria-hidden="true"></span><span>MAX98357A로 소형 스피커 출력 먼저 검증 후 실제 헤드폰 출력 회로 검토</span></li>
+          <li><span class="box-mark" aria-hidden="true"></span><span>시중 붐 마이크 구매 전 출력 방식, 커넥터, 바이어스 전압, 지향성, 감도 확인</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="footer">작성 기준: docs/audio-bridge-plan.md, 2026-07-14 HTML 요약판</p>
+  </main>
+</body>
+</html>

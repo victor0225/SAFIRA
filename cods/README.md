@@ -1,0 +1,30 @@
+# SAFIRA ESP32 Codes
+
+ESP32-WROOM-32D에 올릴 MVP 오디오 브릿지 코드 모음입니다.
+
+## 폴더 선택
+
+| 폴더 | 사용할 도구 | 설명 |
+|---|---|---|
+| `esp32_audio_bridge_mvp` | Arduino IDE | `.ino`를 바로 열어 업로드하는 형식 |
+| `esp32_audio_bridge_platformio` | VS Code + PlatformIO | VS Code에서 프로젝트 폴더로 열고 Build/Upload하는 형식 |
+
+두 버전 모두 같은 MVP 목표를 가집니다.
+
+```text
+I2S MEMS 마이크 1개
+-> ESP32
+-> SPI
+-> Raspberry Pi
+-> SPI
+-> ESP32
+-> MAX98357A
+-> 소형 스피커
+```
+
+## 먼저 추천하는 순서
+
+1. Arduino IDE로 `.ino` 업로드가 되는지 확인한다.
+2. VS Code에서 PlatformIO 프로젝트를 열어 같은 코드가 빌드되는지 확인한다.
+3. Raspberry Pi SPI master 코드를 붙여 ESP32와 frame을 주고받는다.
+

@@ -17,3 +17,9 @@
 - [ESP32 오디오 브릿지 HTML 요약판](docs/audio-bridge-plan.html)
 - [2026-07-23 ESP32-헤드셋 기본 오디오 입출력 경로 MVP 초안](docs/mvp-audio-io-path-2026-07-23.md)
 - [2026-07-13 오늘 한 일 정리](docs/today-summary-2026-07-13.md)
+
+## 코드
+
+- [ESP32 코드 폴더 안내](cods/README.md)
+- [Arduino IDE용 ESP32 Audio Bridge MVP 스케치](cods/esp32_audio_bridge_mvp/README.md)
+- [VS Code / PlatformIO용 ESP32 Audio Bridge MVP 프로젝트](cods/esp32_audio_bridge_platformio/README.md)

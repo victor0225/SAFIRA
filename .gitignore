@@ -1,0 +1,5 @@
+# Local build/test outputs
+*.exe
+*.obj
+*.o
+

@@ -447,6 +447,10 @@
           <span>Micro-USB가 아니라 GPIO SPI로 Pi와 ESP32를 직접 연결한다.</span>
         </div>
         <div class="summary-card">
+          <strong>오늘 MVP 문서</strong>
+          <span><a href="./mvp-audio-io-path-2026-07-23.md">2026-07-23 기본 오디오 입출력 경로 초안</a></span>
+        </div>
+        <div class="summary-card">
           <strong>마이크 수</strong>
           <span>주변음 L/R 2개 + 붐 마이크 1개, 총 I2S MEMS 마이크 3개.</span>
         </div>
@@ -476,6 +480,19 @@
           <strong>핀 수</strong>
           <span>오디오 7개 + SPI 4개 + 선택 READY 1개로 WROOM-32D 1개 사용 가능 범위다.</span>
         </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>MVP 우선 검증 순서</h2>
+      <div class="card">
+        <ol>
+          <li>먼저 <code>I2S MEMS 마이크 1개 -> ESP32 -> SPI -> Raspberry Pi -> SPI -> ESP32 -> MAX98357A 1개 -> 소형 스피커 1개</code>의 1채널 왕복 경로를 검증한다.</li>
+          <li>성공하면 주변음 L/R 2채널 입력으로 확장한다.</li>
+          <li>붐 마이크 1채널을 추가한다.</li>
+          <li>출력을 좌/우 2채널로 확장한다.</li>
+          <li>마지막으로 AI 모델 처리 결과를 실제 출력 경로에 연결한다.</li>
+        </ol>
       </div>
     </section>
 

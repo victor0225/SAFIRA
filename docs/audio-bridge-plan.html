@@ -439,6 +439,7 @@
           <span class="tag">Raspberry Pi GPIO SPI</span>
           <span class="tag">유선 우선</span>
           <span class="tag">Stereo 주변음</span>
+          <span class="tag">3M 헤드셋 개조</span>
         </div>
       </div>
       <div class="hero-side">
@@ -452,11 +453,11 @@
         </div>
         <div class="summary-card">
           <strong>마이크 수</strong>
-          <span>주변음 L/R 2개 + 붐 마이크 1개, 총 I2S MEMS 마이크 3개.</span>
+          <span>주변음 I2S MEMS 2개 + 시중 analog 붐 마이크 1개.</span>
         </div>
         <div class="summary-card">
-          <strong>출력 후보</strong>
-          <span>초기 시연은 MAX98357A 2개, 후속은 stereo DAC + headphone amp 검토.</span>
+          <strong>출력 구성</strong>
+          <span>PCM5102A DAC + 보유 PAM8403 amp + 보유 8Ω 3W 스피커 2개.</span>
         </div>
       </div>
     </section>
@@ -487,9 +488,9 @@
       <h2>MVP 우선 검증 순서</h2>
       <div class="card">
         <ol>
-          <li>먼저 <code>I2S MEMS 마이크 1개 -> ESP32 -> SPI -> Raspberry Pi -> SPI -> ESP32 -> MAX98357A 1개 -> 소형 스피커 1개</code>의 1채널 왕복 경로를 검증한다.</li>
+          <li>먼저 <code>I2S MEMS 마이크 1개 -> ESP32 -> SPI -> Raspberry Pi -> SPI -> ESP32 -> PCM5102A -> PAM8403 -> 8Ω 스피커 1개</code>의 1채널 왕복 경로를 검증한다.</li>
           <li>성공하면 주변음 L/R 2채널 입력으로 확장한다.</li>
-          <li>붐 마이크 1채널을 추가한다.</li>
+          <li>시중 analog 붐 마이크 + MAX9814 + ESP32 ADC1 입력을 추가한다.</li>
           <li>출력을 좌/우 2채널로 확장한다.</li>
           <li>마지막으로 AI 모델 처리 결과를 실제 출력 경로에 연결한다.</li>
         </ol>
@@ -507,7 +508,7 @@
           </div>
           <div class="node input">
             <h3>붐 마이크</h3>
-            <p>사용자 음성용 I2S MEMS 마이크 1개</p>
+            <p>시중 analog electret boom mic + MAX9814 preamp</p>
           </div>
         </div>
         <div class="flow-col">
@@ -517,7 +518,7 @@
             <p>주변음 L/R 수집</p>
           </div>
           <div class="node core">
-            <h3>I2S1 RX/TX</h3>
+            <h3>ADC1 + I2S1 TX</h3>
             <p>붐 입력과 stereo 출력 처리</p>
           </div>
         </div>
@@ -535,8 +536,8 @@
         <div class="flow-col">
           <span class="lane-label">출력</span>
           <div class="node output">
-            <h3>I2S DAC/앰프</h3>
-            <p>MAX98357A 2개 또는 stereo I2S DAC 후보</p>
+            <h3>PCM5102A + PAM8403</h3>
+            <p>I2S를 analog stereo로 바꾸고 보유 앰프로 스피커 구동</p>
           </div>
           <div class="node output">
             <h3>헤드폰 내부 스피커</h3>
@@ -630,12 +631,12 @@
         <div class="card">
           <h3>I2S MEMS 마이크 모듈</h3>
           <p>실제로 소리를 모으는 부품은 보드 위의 작은 MEMS 마이크 칩입니다. 칩의 음향 구멍으로 들어온 공기 압력 변화가 내부 MEMS 구조와 회로를 거쳐 I2S 디지털 오디오로 출력됩니다.</p>
-          <p>브레이크아웃 보드의 나머지 부품은 보통 전원 안정화, 풀업/풀다운, 핀 연결을 위한 보조 회로입니다. 그래서 1차 프로토타입은 I2S MEMS 마이크 3개를 쓰는 편이 가장 단순합니다.</p>
+          <p>브레이크아웃 보드의 나머지 부품은 보통 전원 안정화, 풀업/풀다운, 핀 연결을 위한 보조 회로입니다. 이번 시연에서는 주변음 L/R용으로 2개를 우선 구매합니다.</p>
         </div>
         <div class="card">
           <h3>시중 붐 마이크</h3>
-          <p>시중 제품은 I2S 디지털 마이크보다 아날로그 마이크일 가능성이 큽니다. 이 경우 ESP32 I2S 입력에 바로 꽂는 것이 아니라 mic bias, preamp, ADC 또는 I2S audio codec이 필요합니다.</p>
-          <p><code>아날로그 붐 마이크 -> codec/ADC -> I2S -> ESP32</code> 흐름으로 보는 것이 안전합니다.</p>
+          <p>시중 제품은 I2S 디지털 마이크보다 아날로그 electret 마이크일 가능성이 큽니다. 이 경우 ESP32 I2S 입력에 바로 꽂는 것이 아니라 mic bias와 preamp가 필요합니다.</p>
+          <p><code>아날로그 붐 마이크 -> MAX9814 -> ESP32 ADC1</code> 흐름을 1차 시연안으로 둡니다. 음질이 부족하면 I2S audio codec을 후속 검토합니다.</p>
         </div>
       </div>
     </section>
@@ -679,6 +680,10 @@
               <td>장착 방식</td>
               <td>헤드셋에 고정 가능한 길이, 각도, 내구성인지 확인</td>
             </tr>
+            <tr>
+              <td>분해/납땜 가능성</td>
+              <td>완제품 케이블을 잘라 mic 신호와 GND를 안정적으로 빼낼 수 있는지 확인</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -702,9 +707,14 @@
               <td><code>BCLK0</code>, <code>WS0</code>, <code>DIN0</code></td>
             </tr>
             <tr>
-              <td>I2S1 붐 입력 + stereo 출력</td>
-              <td>4</td>
-              <td><code>BCLK1</code>, <code>WS1</code>, <code>DIN1</code>, <code>DOUT1</code></td>
+              <td>I2S1 stereo 출력</td>
+              <td>3</td>
+              <td><code>BCLK1</code>, <code>WS1</code>, <code>DOUT1</code></td>
+            </tr>
+            <tr>
+              <td>analog 붐 입력</td>
+              <td>1</td>
+              <td><code>ADC1</code></td>
             </tr>
             <tr>
               <td>SPI 통신</td>
@@ -732,6 +742,15 @@
       <div class="parts">
         <article class="part-card">
           <div class="part-image">
+            <div style="font-weight:700;color:#5d6975;text-align:center;">3M 방음 헤드셋<br>구매/개조 베이스</div>
+          </div>
+          <div class="part-body">
+            <h3>3M 방음 귀마개형 헤드셋</h3>
+            <p>물리 방음을 맡는 베이스. 귀컵 내부에 8Ω 3W 스피커와 주변 마이크를 장착할 공간을 확인한다.</p>
+          </div>
+        </article>
+        <article class="part-card">
+          <div class="part-image">
             <img src="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/_images/esp32-devkitc-v4-functional-overview.png" alt="ESP32-DevKitC 보드 기능 개요 이미지">
           </div>
           <div class="part-body">
@@ -756,18 +775,18 @@
           </div>
           <div class="part-body">
             <h3>I2S MEMS 마이크</h3>
-            <p>주변음 L/R 2개와 붐 마이크 1개, 총 3개 사용. 주요 핀은 3V, GND, BCLK, DOUT, LRCLK, SEL이다.</p>
+            <p>주변음 L/R 2개 사용. 주요 핀은 3V, GND, BCLK, DOUT, LRCLK, SEL이다.</p>
             <a href="https://www.adafruit.com/product/3421">Adafruit 제품 페이지</a>
           </div>
         </article>
         <article class="part-card">
           <div class="part-image">
-            <img src="https://cdn-shop.adafruit.com/970x728/3006-04.jpg" alt="MAX98357A I2S 앰프 이미지">
+            <img src="https://cdn-shop.adafruit.com/970x728/1713-00.jpg" alt="MAX9814 마이크 프리앰프 이미지">
           </div>
           <div class="part-body">
-            <h3>MAX98357A I2S Amp</h3>
-            <p>초기 시연용 좌/우 스피커 출력 후보. stereo 출력이면 mono amp 2개를 쓴다.</p>
-            <a href="https://www.adafruit.com/product/3006">Adafruit 제품 페이지</a>
+            <h3>MAX9814 Mic Preamp</h3>
+            <p>시중 analog electret boom mic에 bias와 증폭, AGC를 제공하고 ESP32 ADC1로 넘긴다.</p>
+            <a href="https://www.adafruit.com/product/1713">Adafruit 제품 페이지</a>
           </div>
         </article>
         <article class="part-card">
@@ -776,8 +795,17 @@
           </div>
           <div class="part-body">
             <h3>PCM5102 I2S Stereo DAC</h3>
-            <p>헤드폰 회로 확장을 위한 stereo line output 후보. 실제 헤드폰 구동에는 headphone amp 추가 검토가 필요하다.</p>
+            <p>ESP32 I2S stereo 출력을 analog L/R로 변환해 보유 중인 PAM8403 stereo amp 입력으로 보낸다.</p>
             <a href="https://www.adafruit.com/product/6250">Adafruit 제품 페이지</a>
+          </div>
+        </article>
+        <article class="part-card">
+          <div class="part-image">
+            <div style="font-weight:700;color:#5d6975;text-align:center;">PAM8403 Stereo Amp<br>보유 부품</div>
+          </div>
+          <div class="part-body">
+            <h3>PAM8403 + 8Ω 3W 스피커</h3>
+            <p>이미 보유한 출력 부품. PAM8403 1개가 PCM5102A의 analog L/R 출력을 받아 귀컵 내부 스피커 2개를 구동한다.</p>
           </div>
         </article>
         <article class="part-card">
@@ -796,18 +824,19 @@
       <h2>다음 확인 체크리스트</h2>
       <div class="card">
         <ul class="checklist">
-          <li><span class="box-mark" aria-hidden="true"></span><span>ESP32-WROOM-32D에서 I2S0 RX와 I2S1 full-duplex를 동시에 사용할 수 있는지 확인</span></li>
+          <li><span class="box-mark" aria-hidden="true"></span><span>ESP32-WROOM-32D에서 I2S0 RX, I2S1 TX, ADC1 샘플링을 동시에 사용할 수 있는지 확인</span></li>
           <li><span class="box-mark" aria-hidden="true"></span><span>Raspberry Pi SPI master와 ESP32 SPI slave 통신 예제 확인</span></li>
-          <li><span class="box-mark" aria-hidden="true"></span><span>주변음 L/R, 붐 마이크, 출력 L/R 기준 실제 핀맵 확정</span></li>
+          <li><span class="box-mark" aria-hidden="true"></span><span>주변음 L/R, MAX9814 붐 입력, PCM5102A/PAM8403 출력 기준 실제 핀맵 확정</span></li>
           <li><span class="box-mark" aria-hidden="true"></span><span>AI 모델 입력 샘플레이트와 bit depth 확인</span></li>
           <li><span class="box-mark" aria-hidden="true"></span><span>AI 처리 결과가 PCM 오디오인지 gain/filter 명령인지 확인</span></li>
-          <li><span class="box-mark" aria-hidden="true"></span><span>MAX98357A로 소형 스피커 출력 먼저 검증 후 실제 헤드폰 출력 회로 검토</span></li>
-          <li><span class="box-mark" aria-hidden="true"></span><span>시중 붐 마이크 구매 전 출력 방식, 커넥터, 바이어스 전압, 지향성, 감도 확인</span></li>
+          <li><span class="box-mark" aria-hidden="true"></span><span>PCM5102A -> PAM8403 -> 8Ω 3W 스피커 출력 먼저 검증</span></li>
+          <li><span class="box-mark" aria-hidden="true"></span><span>3M 방음 헤드셋 귀컵 내부에 스피커와 마이크를 넣을 공간 확인</span></li>
+          <li><span class="box-mark" aria-hidden="true"></span><span>시중 붐 마이크 구매 전 analog electret 여부, 커넥터, 바이어스 전압, 지향성, 감도, 분해 가능성 확인</span></li>
         </ul>
       </div>
     </section>
 
-    <p class="footer">작성 기준: docs/audio-bridge-plan.md, 2026-07-14 HTML 요약판</p>
+    <p class="footer">작성 기준: docs/audio-bridge-plan.md, 2026-07-23 갱신 HTML 요약판</p>
   </main>
 </body>
 </html>

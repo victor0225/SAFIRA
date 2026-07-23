@@ -20,13 +20,14 @@ ESP32를 활용하여 헤드셋의 주변 마이크와 붐 마이크에서 들�
 
 ## 3. 선택한 구조
 
-최종 조사 방향은 `ESP32-WROOM-32D 1개 + I2S 오디오 + Raspberry Pi GPIO SPI 연결`이다.
+최종 조사 방향은 `ESP32-WROOM-32D 1개 + 주변 I2S MEMS 마이크 + analog 붐 마이크 + Raspberry Pi GPIO SPI 연결`이다. 베이스 헤드셋은 3M 방음 귀마개형 헤드셋을 구매해 개조하고, 출력은 보유 중인 PAM8403 stereo amp와 8Ω 3W 스피커 2개를 활용한다.
 
 ```text
 주변음 L I2S 마이크 ┐
 주변음 R I2S 마이크 ├─ I2S0 RX ┐
-붐 I2S 마이크 ────── I2S1 RX ├─ ESP32-WROOM-32D ─ SPI ─ Raspberry Pi 5 ─ AI 처리
-스피커 L/R 출력  <──── I2S1 TX ┘
+analog 붐 마이크 ─ MAX9814 ─ ADC1 ├─ ESP32-WROOM-32D ─ SPI ─ Raspberry Pi 5 ─ AI 처리
+스피커 L/R 출력  <─ PCM5102A DAC <- I2S1 TX ┘
+                         └─ PAM8403 stereo amp ─ 8Ω 3W 스피커 2개
 ```
 
 Micro-USB는 ESP32의 본 오디오 통신용 SPI 포트가 아니다. 일반 ESP32-WROOM-32D 개발보드의 Micro-USB는 USB-to-UART bridge를 거쳐 ESP32 UART에 연결된다. 따라서 Micro-USB는 전원, 펌웨어 업로드, UART 디버그/저속 실험용으로 두고, 안정적인 오디오 스트리밍 본 통신은 Raspberry Pi GPIO와 ESP32 GPIO를 직접 연결하는 SPI 방식을 우선 검토한다.
@@ -81,18 +82,20 @@ ESP32 GPIO 사용량은 `BCLK0`, `WS0`, `DIN0` 총 3개다. 전원까지 포함�
 
 ### 6.2 붐 마이크
 
-붐 마이크는 사용자 음성용이므로 mono 1개로 시작한다. 프로토타입 단계에서는 주변음 마이크와 같은 I2S MEMS 마이크를 붐 끝에 배치하는 것이 가장 단순하다.
+붐 마이크는 사용자 음성용이므로 mono 1개로 시작한다. 실제 시연 목표에서는 시중에서 구매 가능한 analog electret boom mic를 사용하는 쪽이 제품 형태에 더 가깝다. 이 경우 ESP32 I2S에 직접 연결하지 않고, mic bias와 증폭을 제공하는 MAX9814 같은 preamp 모듈을 거쳐 ESP32 `ADC1` 핀으로 입력한다.
 
 ```text
-ESP32 I2S1 BCLK  ->  붐 마이크 BCLK
-ESP32 I2S1 WS    ->  붐 마이크 LRCLK
-ESP32 I2S1 DIN   <-  붐 마이크 DOUT
-ESP32 3V3        ->  붐 마이크 3V
-ESP32 GND        ->  붐 마이크 GND
-붐 마이크 SEL    ->  GND
+시중 analog electret boom mic
+-> MAX9814 mic preamp input
+-> MAX9814 OUT
+-> ESP32 ADC1 입력 핀
+
+ESP32 3V3 or 5V  ->  MAX9814 VIN
+ESP32 GND        ->  MAX9814 GND
+MAX9814 OUT      ->  ESP32 ADC1
 ```
 
-ESP32 GPIO 사용량은 `BCLK1`, `WS1`, `DIN1` 총 3개다. 단, `BCLK1`과 `WS1`은 출력 앰프/DAC와 공유할 수 있다.
+ESP32 GPIO 사용량은 analog 붐 입력 기준 `ADC1` 1개다. Wi-Fi 사용 여부와 충돌을 줄이기 위해 ADC2보다 ADC1 핀을 우선 사용한다. 이 경로는 I2S MEMS보다 노이즈와 샘플링 품질 확인이 더 중요하므로, MVP에서는 음성이 들어오는지와 AI 모델 입력 품질이 충분한지를 반드시 측정한다.
 
 ### 6.3 I2S MEMS 마이크 모듈에서 실제로 소리를 모으는 부분
 
@@ -137,31 +140,21 @@ I2S MEMS 마이크:
 | 주파수 응답 | 음성 통신용으로 대략 100Hz~8kHz 이상이면 1차 검토 가능 |
 | 장착 방식 | 헤드셋에 고정 가능한 길이, 각도, 내구성인지 확인 |
 
-정리하면 1차 프로토타입은 I2S MEMS 마이크 3개가 가장 단순하고, 실제 제품형에 가까운 2차 검토에서는 시중 아날로그 붐 마이크와 I2S audio codec 조합을 비교한다.
+정리하면 주변음은 I2S MEMS 마이크 2개가 가장 단순하고, 사용자 붐 마이크는 시중 analog electret 제품을 MAX9814 같은 preamp와 조합해 제품형에 가깝게 검증한다. 음질이 부족하면 후속으로 WM8960, ES8388 같은 I2S audio codec을 검토한다.
 
 ## 7. 출력 구성
 
-초기 실험은 두 가지 후보가 있다.
-
-### 후보 A: MAX98357A I2S mono amp 2개
-
-- 장점: 작은 스피커를 바로 울릴 수 있어 시연이 쉽다.
-- 단점: 헤드폰 드라이버라기보다 스피커 앰프에 가깝다.
-- 구성: 왼쪽용 1개, 오른쪽용 1개.
+현재 보유한 PAM8403 stereo amp 2개와 8Ω 3W 스피커 2개를 활용한다. PAM8403은 analog audio 입력 앰프이므로 ESP32의 I2S 디지털 출력을 바로 연결할 수 없고, 중간에 PCM5102A 같은 stereo I2S DAC가 필요하다.
 
 ```text
-ESP32 I2S1 BCLK  ->  왼쪽 앰프 BCLK + 오른쪽 앰프 BCLK
-ESP32 I2S1 WS    ->  왼쪽 앰프 LRC + 오른쪽 앰프 LRC
-ESP32 I2S1 DOUT  ->  왼쪽 앰프 DIN + 오른쪽 앰프 DIN
-5V or 3V3        ->  앰프 VIN
-GND              ->  앰프 GND
-앰프 OUT+/-       ->  각 스피커
+ESP32 I2S1 BCLK  ->  PCM5102A BCLK
+ESP32 I2S1 WS    ->  PCM5102A LRCLK/WSEL
+ESP32 I2S1 DOUT  ->  PCM5102A DIN
+PCM5102A L/R OUT ->  PAM8403 L/R IN
+PAM8403 L/R OUT  ->  8Ω 3W 스피커 2개
 ```
 
-### 후보 B: PCM5102 계열 stereo I2S DAC
-
-- 장점: stereo line output이 깔끔하고 헤드폰/오디오 회로 확장성이 좋다.
-- 단점: DAC 출력만으로는 일반적으로 헤드폰을 직접 강하게 구동하기 어렵고, 별도 headphone amp가 필요할 수 있다.
+이 구조는 stereo 출력 검증이 쉽고 보유 부품을 재사용할 수 있다는 장점이 있다. 단, PAM8403은 스피커 앰프이므로 실제 헤드폰 드라이버를 그대로 구동할지, 귀컵 내부에 보유 스피커를 장착할지는 기구 설계에서 확인해야 한다.
 
 ## 8. Raspberry Pi 5와 ESP32 SPI 연결
 
@@ -183,7 +176,8 @@ SPI 통신에서는 Raspberry Pi를 master, ESP32를 slave로 두는 구성이 �
 | 용도 | ESP32 GPIO 수 | 설명 |
 |---|---:|---|
 | I2S0 주변음 stereo 입력 | 3 | `BCLK0`, `WS0`, `DIN0` |
-| I2S1 붐 입력 + stereo 출력 | 4 | `BCLK1`, `WS1`, `DIN1`, `DOUT1` |
+| I2S1 stereo 출력 | 3 | `BCLK1`, `WS1`, `DOUT1` |
+| analog 붐 입력 | 1 | `ADC1` |
 | SPI 통신 | 4 | `SCLK`, `MOSI`, `MISO`, `CS` |
 | READY/IRQ 선택선 | 1 | 버퍼 준비 상태 알림용, 선택 |
 | 합계 | 11-12 | WROOM-32D 1개로 핀 수는 가능 범위 |
@@ -214,40 +208,40 @@ SPI 통신에서는 Raspberry Pi를 master, ESP32를 slave로 두는 구성이 �
 - 관련 사양: 40-pin header, USB, Wi-Fi/Bluetooth, 8GB RAM 모델 지원.
 - 출처: [Raspberry Pi 5 product page](https://www.raspberrypi.com/products/raspberry-pi-5/)
 
-### 10.3 I2S MEMS 마이크: SPH0645LM4H / ICS-43434 계열
+### 10.3 I2S MEMS 마이크: INMP441 / SPH0645LM4H / ICS-43434 계열
 
 <img src="https://cdn-shop.adafruit.com/970x728/3421-03.jpg" alt="Adafruit I2S MEMS microphone breakout" width="320">
 
-- 역할: 주변음 L/R 마이크, 붐 마이크 프로토타입.
-- 필요 수량: 총 3개.
+- 역할: 주변음 L/R 마이크.
+- 필요 수량: 총 2개.
 - 주요 핀: `3V`, `GND`, `BCLK`, `DOUT`, `LRCLK`, `SEL`.
 - 주변음 stereo 구성: 2개 마이크가 `BCLK`, `LRCLK`, `DOUT`를 공유하고 `SEL`만 다르게 묶는다.
 - 출처: [Adafruit I2S MEMS Microphone Breakout](https://www.adafruit.com/product/3421), [Pinout Guide](https://learn.adafruit.com/adafruit-i2s-mems-microphone-breakout/pinouts)
 
-### 10.4 MAX98357A I2S Class-D Mono Amp
+### 10.4 MAX9814 Electret Mic Preamp
 
-<img src="https://cdn-shop.adafruit.com/970x728/3006-04.jpg" alt="Adafruit MAX98357A I2S amp" width="320">
+<img src="https://cdn-shop.adafruit.com/970x728/1713-00.jpg" alt="Adafruit MAX9814 microphone amplifier" width="320">
 
-- 역할: 초기 시연용 왼쪽/오른쪽 스피커 출력.
-- 필요 수량: stereo 출력이면 2개.
-- 주요 핀: `LRC`, `BCLK`, `DIN`, `VIN`, `GND`, `GAIN`, `SD/MODE`.
-- 장점: I2S 입력을 바로 speaker output으로 증폭한다.
-- 주의: 헤드폰 직접 구동용보다는 작은 스피커 구동용에 가깝다.
-- 출처: [Adafruit MAX98357A Product Page](https://www.adafruit.com/product/3006), [Pinout Guide](https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/pinouts)
+- 역할: 시중 analog electret boom mic를 ESP32 ADC1에 넣기 위한 mic bias/preamp.
+- 필요 수량: 1개.
+- 주요 핀: `VIN`, `GND`, `OUT`, `GAIN`, `AR`.
+- 장점: electret mic bias와 자동 gain control을 제공해 사용자 목소리 크기 변화에 대응하기 쉽다.
+- 주의: ESP32 ADC 입력 품질과 노이즈를 실제로 측정해야 한다.
+- 출처: [Adafruit MAX9814 Product Page](https://www.adafruit.com/product/1713), [Analog Devices MAX9814](https://www.analog.com/en/products/max9814.html)
 
 ### 10.5 PCM5102 I2S Stereo DAC
 
 <img src="https://cdn-shop.adafruit.com/970x728/6250-00.jpg" alt="Adafruit PCM5102 I2S DAC" width="320">
 
-- 역할: stereo line output 후보.
+- 역할: ESP32 I2S stereo 출력을 PAM8403 analog 입력으로 넘기기 위한 DAC.
 - 주요 핀: `BCLK`, `WSEL/LRCLK`, `DIN`, `VIN`, `GND`.
-- 장점: stereo DAC 출력이 깔끔하고 헤드폰 앰프와 조합하기 좋다.
-- 주의: line-level 출력이므로 헤드폰을 직접 강하게 구동하는 용도로는 별도 headphone amp가 필요할 수 있다.
+- 장점: stereo DAC 출력이 깔끔하고 보유 중인 PAM8403 stereo amp와 조합하기 좋다.
+- 주의: DAC 출력만으로 스피커를 구동하지 않고 PAM8403 입력으로 넣는다.
 - 출처: [Adafruit PCM5102 I2S DAC](https://www.adafruit.com/product/6250)
 
 ### 10.6 I2S Audio Codec 보드
 
-- 역할: 시중 아날로그 붐 마이크를 사용할 때 마이크 입력을 디지털 I2S 신호로 바꾸는 후보.
+- 역할: MAX9814 + ESP32 ADC1 방식의 음질이 부족할 때, 시중 아날로그 붐 마이크 입력을 디지털 I2S 신호로 바꾸는 후속 후보.
 - 예시 계열: WM8960, ES8388, TLV320 계열 codec 보드.
 - 장점: 아날로그 마이크 입력, ADC, DAC, headphone amp 기능을 한 보드에서 처리할 수 있는 제품이 있다.
 - 주의: I2S MEMS 마이크보다 회로와 설정이 복잡하므로 1차 프로토타입보다는 2차 제품형 검토에 적합하다.
@@ -258,26 +252,30 @@ SPI 통신에서는 Raspberry Pi를 master, ESP32를 slave로 두는 구성이 �
 |---|---:|---|
 | ESP32-WROOM-32D 개발보드 | 보유 1개 | 오디오 허브 |
 | Raspberry Pi 5 8GB | 보유/팀 장비 | AI 처리 |
-| I2S MEMS 마이크 | 3개 | 주변음 L/R + 붐 마이크 |
-| MAX98357A I2S amp | 2개 | 좌/우 스피커 출력 시연 |
-| 4-8Ω 소형 스피커 | 2개 | MAX98357A 테스트용 |
+| 3M 방음 귀마개형 헤드셋 | 1개 | 개조 베이스, 물리 방음 담당 |
+| I2S MEMS 마이크 | 2개 | 주변음 L/R |
+| 시중 analog electret boom mic | 1개 | 사용자 음성 입력 |
+| MAX9814 mic preamp | 1개 | analog 붐 마이크 bias/증폭 |
+| PCM5102A I2S stereo DAC | 1개 | ESP32 I2S 출력 -> PAM8403 analog 입력 변환 |
+| PAM8403 stereo amp | 보유 2개, 1개 사용 | 좌/우 스피커 출력 시연 |
+| 8Ω 3W 스피커 | 보유 2개 | 헤드셋 내부 출력 테스트 |
 | 점퍼선 | 충분히 | I2S/SPI 배선 |
 | 브레드보드 또는 만능기판 | 1개 | 초기 배선 |
 | 5V 전원 | 1개 | ESP32/앰프 전원 안정화 |
-| I2S audio codec 보드 | 후속 후보 | 시중 아날로그 붐 마이크 사용 시 필요 |
+| I2S audio codec 보드 | 후속 후보 | MAX9814 + ADC1 음질이 부족할 때 검토 |
 
-헤드폰 실제 유닛을 바로 연결하기 전에는 작은 스피커로 출력 경로를 먼저 검증한다.
+출력 쪽은 이미 보유한 스피커와 PAM8403을 쓰되, ESP32 I2S 출력과 PAM8403 사이의 PCM5102A DAC는 새로 구매해야 한다. 헤드셋 본체는 3M 방음 귀마개형 제품을 구매해 귀컵 내부에 스피커와 마이크를 장착할 공간을 확인한다.
 
 ## 12. 다음 확인 항목
 
-- ESP32-WROOM-32D에서 I2S0 RX와 I2S1 full-duplex 구성이 동시에 안정적으로 동작하는지 확인한다.
+- ESP32-WROOM-32D에서 I2S0 RX, I2S1 TX, ADC1 샘플링이 동시에 안정적으로 동작하는지 확인한다.
 - Raspberry Pi와 ESP32 사이 SPI 통신에서 필요한 실효 대역폭을 측정한다.
 - AI 모델이 입력으로 요구하는 샘플레이트와 bit depth를 확인한다.
 - AI 처리 결과가 PCM 오디오인지, gain/filter 명령인지 확인한다.
 - 주변음 stereo 방향감이 필요한지, 단순 탐지만 필요한지 팀과 합의한다.
-- 붐 마이크는 I2S MEMS로 충분한지, 실제로는 지향성 마이크 + codec이 필요한지 후속 검토한다.
-- 시중 붐 마이크를 구매한다면 analog/USB/Bluetooth/I2S 중 어떤 출력 방식인지 먼저 확인한다.
+- analog 붐 마이크 + MAX9814 + ESP32 ADC1 음질이 AI 입력에 충분한지 확인한다.
+- 시중 붐 마이크를 구매한다면 analog electret인지, 3.5mm TRS/TRRS 핀맵이 무엇인지, 분해/납땜이 가능한지 먼저 확인한다.
 
 ## 13. Slack 공유용 요약
 
-오늘 ESP32 오디오 브릿지 구조를 정리했습니다. 보유 중인 ESP32-WROOM-32D 1개로 `주변음 L/R I2S 마이크 2개 + 붐 I2S 마이크 1개 + stereo 출력` 구성이 핀 수상 가능하다고 판단했습니다. Raspberry Pi와 ESP32 사이의 본 오디오 통신은 Micro-USB가 아니라 GPIO SPI로 연결하는 방향이 안정적입니다. Micro-USB는 전원/업로드/UART 디버그용으로 사용합니다. 초기 출력은 MAX98357A I2S amp 2개로 소형 스피커 좌/우를 울려보고, 실제 헤드폰 출력은 stereo DAC + headphone amp 후보를 후속 검토하는 방향이 좋겠습니다. 또한 I2S MEMS 마이크 모듈에서 실제 소리를 감지하는 부분은 MEMS 마이크 칩이며, 시중 붐 마이크는 대부분 아날로그 출력일 수 있으므로 구매 전 출력 방식, 커넥터, 바이어스 전압, 지향성, 감도, 임피던스를 확인해야 합니다.
+오늘 ESP32 오디오 브릿지 구조를 실제 시연 목표에 맞춰 갱신했습니다. 베이스는 3M 방음 귀마개형 헤드셋을 구매해 개조하고, 보유 중인 ESP32-WROOM-32D 1개가 헤드셋 오디오 허브 역할을 맡습니다. 주변음은 좌/우 I2S MEMS 마이크 2개로 받고, 사용자 음성은 시중 analog electret boom mic를 MAX9814 preamp와 ESP32 ADC1로 받는 방향을 우선 검토합니다. 출력은 보유 중인 PAM8403 stereo amp와 8Ω 3W 스피커 2개를 활용하고, ESP32 I2S 출력과 PAM8403 사이에는 PCM5102A 같은 stereo I2S DAC가 필요합니다. Raspberry Pi와 ESP32 사이 본 통신은 Micro-USB가 아니라 GPIO SPI로 연결하는 방향이 안정적입니다.

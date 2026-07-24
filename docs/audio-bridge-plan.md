@@ -20,7 +20,7 @@ ESP32를 활용하여 헤드셋의 주변 마이크와 붐 마이크에서 들�
 
 ## 3. 선택한 구조
 
-최종 조사 방향은 `ESP32-WROOM-32D 1개 + 주변 I2S MEMS 마이크 + analog 붐 마이크 + Raspberry Pi GPIO SPI 연결`이다. 베이스 헤드셋은 3M 방음 귀마개형 헤드셋을 구매해 개조하고, 출력은 보유 중인 PAM8403 stereo amp와 8Ω 3W 스피커 2개를 활용한다.
+최종 조사 방향은 `ESP32-WROOM-32D 1개 + 주변 I2S MEMS 마이크 + analog 붐 마이크 + Raspberry Pi GPIO SPI 연결`이다. 베이스 헤드셋은 `3M PELTOR Optime 105 / H10A`를 우선 구매 후보로 두고, 출력은 보유 중인 PAM8403 stereo amp와 8Ω 3W 스피커 2개를 활용한다.
 
 ```text
 주변음 L I2S 마이크 ┐
@@ -31,6 +31,18 @@ analog 붐 마이크 ─ MAX9814 ─ ADC1 ├─ ESP32-WROOM-32D ─ SPI ─ Ras
 ```
 
 Micro-USB는 ESP32의 본 오디오 통신용 SPI 포트가 아니다. 일반 ESP32-WROOM-32D 개발보드의 Micro-USB는 USB-to-UART bridge를 거쳐 ESP32 UART에 연결된다. 따라서 Micro-USB는 전원, 펌웨어 업로드, UART 디버그/저속 실험용으로 두고, 안정적인 오디오 스트리밍 본 통신은 Raspberry Pi GPIO와 ESP32 GPIO를 직접 연결하는 SPI 방식을 우선 검토한다.
+
+### 3.1 방음 헤드셋 선택
+
+`Optime 105`는 제품 라인명이고 `H10A`는 헤드밴드형 모델명이다. H10A는 3M 공식 자료 기준 차음률 `NRR 30dB`이며, H6/H7/H9보다 하우징이 크고 차음 성능이 높아 내부 스피커와 마이크를 장착하는 개조 베이스로 적합하다.
+
+| 모델 | 제품 라인 | 차음 성능 | 판단 |
+|---|---|---:|---|
+| `H10A` | Optime 105 | NRR 30dB | 우선 구매 후보 |
+| `H9A` | Optime 98 | NRR 25dB | 가능하지만 H10A보다 공간/차음이 아쉬움 |
+| `H7A` | Optime 101 | NRR 25dB | 가능하지만 H10A보다 우선도 낮음 |
+| `H6A` | Optime 95 | NRR 21dB | 얇고 차음이 낮아 비추천 |
+| `H8A` | headgear | 해당 없음 | 귀덮개가 아니라 안면보호구용 헤드기어 |
 
 ## 4. 무선 대신 유선을 우선하는 이유
 
@@ -139,12 +151,15 @@ I2S MEMS 마이크:
 | 임피던스 | 프리앰프 또는 codec 입력과 맞는지 확인 |
 | 주파수 응답 | 음성 통신용으로 대략 100Hz~8kHz 이상이면 1차 검토 가능 |
 | 장착 방식 | 헤드셋에 고정 가능한 길이, 각도, 내구성인지 확인 |
+| 분해/납땜 가능성 | 완제품 케이블을 자르거나 3.5mm 암잭 breakout으로 MIC/GND를 빼낼 수 있는지 확인 |
 
 정리하면 주변음은 I2S MEMS 마이크 2개가 가장 단순하고, 사용자 붐 마이크는 시중 analog electret 제품을 MAX9814 같은 preamp와 조합해 제품형에 가깝게 검증한다. 음질이 부족하면 후속으로 WM8960, ES8388 같은 I2S audio codec을 검토한다.
 
 ## 7. 출력 구성
 
 현재 보유한 PAM8403 stereo amp 2개와 8Ω 3W 스피커 2개를 활용한다. PAM8403은 analog audio 입력 앰프이므로 ESP32의 I2S 디지털 출력을 바로 연결할 수 없고, 중간에 PCM5102A 같은 stereo I2S DAC가 필요하다.
+
+PAM8403에는 `BCLK`, `LRCLK`, `DATA`를 해석하는 I2S 수신 회로가 없다. 따라서 `ESP32 I2S -> PAM8403` 직접 연결은 불가능하고, `ESP32 I2S -> PCM5102A -> PAM8403` 순서로 디지털 오디오를 analog L/R 신호로 바꿔야 한다.
 
 ```text
 ESP32 I2S1 BCLK  ->  PCM5102A BCLK
@@ -155,6 +170,8 @@ PAM8403 L/R OUT  ->  8Ω 3W 스피커 2개
 ```
 
 이 구조는 stereo 출력 검증이 쉽고 보유 부품을 재사용할 수 있다는 장점이 있다. 단, PAM8403은 스피커 앰프이므로 실제 헤드폰 드라이버를 그대로 구동할지, 귀컵 내부에 보유 스피커를 장착할지는 기구 설계에서 확인해야 한다.
+
+스테레오 출력 기준으로 PCM5102A와 PAM8403을 각각 2개씩 살 필요는 없다. PCM5102A 1개가 L/R analog 출력을 만들고, PAM8403 1개가 L/R 스피커 2개를 구동한다.
 
 ## 8. Raspberry Pi 5와 ESP32 SPI 연결
 
@@ -252,10 +269,11 @@ SPI 통신에서는 Raspberry Pi를 master, ESP32를 slave로 두는 구성이 �
 |---|---:|---|
 | ESP32-WROOM-32D 개발보드 | 보유 1개 | 오디오 허브 |
 | Raspberry Pi 5 8GB | 보유/팀 장비 | AI 처리 |
-| 3M 방음 귀마개형 헤드셋 | 1개 | 개조 베이스, 물리 방음 담당 |
+| 3M PELTOR Optime 105 / H10A | 1개 | 개조 베이스, NRR 30dB 물리 방음 담당 |
 | I2S MEMS 마이크 | 2개 | 주변음 L/R |
-| 시중 analog electret boom mic | 1개 | 사용자 음성 입력 |
-| MAX9814 mic preamp | 1개 | analog 붐 마이크 bias/증폭 |
+| 시중 analog electret boom mic 또는 직접 구현 붐마이크 | 1개 | 사용자 음성 입력 |
+| 3.5mm 암잭 breakout 또는 연장선 | 1-2개 | 시중 붐마이크 MIC/GND 확인 및 납땜 |
+| MAX9814 mic preamp | 1-2개 | analog 붐 마이크 bias/증폭, 개조 실패 대비 |
 | PCM5102A I2S stereo DAC | 1개 | ESP32 I2S 출력 -> PAM8403 analog 입력 변환 |
 | PAM8403 stereo amp | 보유 2개, 1개 사용 | 좌/우 스피커 출력 시연 |
 | 8Ω 3W 스피커 | 보유 2개 | 헤드셋 내부 출력 테스트 |
@@ -264,11 +282,29 @@ SPI 통신에서는 Raspberry Pi를 master, ESP32를 slave로 두는 구성이 �
 | 5V 전원 | 1개 | ESP32/앰프 전원 안정화 |
 | I2S audio codec 보드 | 후속 후보 | MAX9814 + ADC1 음질이 부족할 때 검토 |
 
-출력 쪽은 이미 보유한 스피커와 PAM8403을 쓰되, ESP32 I2S 출력과 PAM8403 사이의 PCM5102A DAC는 새로 구매해야 한다. 헤드셋 본체는 3M 방음 귀마개형 제품을 구매해 귀컵 내부에 스피커와 마이크를 장착할 공간을 확인한다.
+출력 쪽은 이미 보유한 스피커와 PAM8403을 쓰되, ESP32 I2S 출력과 PAM8403 사이의 PCM5102A DAC는 새로 구매해야 한다. 헤드셋 본체는 3M Optime 105 / H10A를 구매해 귀컵 내부에 스피커와 마이크를 장착할 공간을 확인한다.
+
+## 11.1 전원 계획
+
+5V 2A 보조배터리 하나를 전원 원천으로 쓰되, PAM8403의 큰 스피커 전류가 ESP32 보드를 통과하지 않게 분기한다.
+
+```text
+5V 2A 보조배터리
+├─ ESP32 Micro-USB
+├─ PAM8403 VCC
+├─ PCM5102A VIN
+└─ MAX9814 VIN
+
+GND는 ESP32, PAM8403, PCM5102A, MAX9814, Raspberry Pi 사이에서 공통 연결
+```
+
+INMP441, MAX9814, PCM5102A처럼 전류가 작은 부품은 ESP32 보드에서 전원을 따도 되지만, PAM8403은 볼륨이 커질 때 전류가 튈 수 있으므로 배터리 5V에서 직접 분기하는 것이 안정적이다.
 
 ## 12. 다음 확인 항목
 
 - ESP32-WROOM-32D에서 I2S0 RX, I2S1 TX, ADC1 샘플링이 동시에 안정적으로 동작하는지 확인한다.
+- H10A 귀컵 내부에 보유 8Ω 3W 스피커와 주변 마이크를 넣을 수 있는지 확인한다.
+- 5V 2A 보조배터리에서 ESP32와 PAM8403을 병렬 분기했을 때 전압 강하와 잡음이 없는지 확인한다.
 - Raspberry Pi와 ESP32 사이 SPI 통신에서 필요한 실효 대역폭을 측정한다.
 - AI 모델이 입력으로 요구하는 샘플레이트와 bit depth를 확인한다.
 - AI 처리 결과가 PCM 오디오인지, gain/filter 명령인지 확인한다.
@@ -278,4 +314,4 @@ SPI 통신에서는 Raspberry Pi를 master, ESP32를 slave로 두는 구성이 �
 
 ## 13. Slack 공유용 요약
 
-오늘 ESP32 오디오 브릿지 구조를 실제 시연 목표에 맞춰 갱신했습니다. 베이스는 3M 방음 귀마개형 헤드셋을 구매해 개조하고, 보유 중인 ESP32-WROOM-32D 1개가 헤드셋 오디오 허브 역할을 맡습니다. 주변음은 좌/우 I2S MEMS 마이크 2개로 받고, 사용자 음성은 시중 analog electret boom mic를 MAX9814 preamp와 ESP32 ADC1로 받는 방향을 우선 검토합니다. 출력은 보유 중인 PAM8403 stereo amp와 8Ω 3W 스피커 2개를 활용하고, ESP32 I2S 출력과 PAM8403 사이에는 PCM5102A 같은 stereo I2S DAC가 필요합니다. Raspberry Pi와 ESP32 사이 본 통신은 Micro-USB가 아니라 GPIO SPI로 연결하는 방향이 안정적입니다.
+오늘 ESP32 오디오 브릿지 구조를 실제 시연 목표에 맞춰 갱신했습니다. 베이스는 3M Optime 105 / H10A 방음 귀덮개를 구매해 개조하고, 보유 중인 ESP32-WROOM-32D 1개가 헤드셋 오디오 허브 역할을 맡습니다. 주변음은 좌/우 I2S MEMS 마이크 2개로 받고, 사용자 음성은 시중 analog electret boom mic 또는 직접 구현한 electret 붐마이크를 MAX9814 preamp와 ESP32 ADC1로 받습니다. 출력은 PCM5102A 1개, 보유 PAM8403 stereo amp 1개, 보유 8Ω 3W 스피커 2개를 활용합니다. 전원은 5V 2A 보조배터리에서 ESP32와 PAM8403을 병렬 분기하고, Raspberry Pi와 ESP32 사이 본 통신은 Micro-USB가 아니라 GPIO SPI로 연결합니다.

@@ -17,7 +17,7 @@
 
 ## 2. 결론 요약
 
-MVP 1차 검증은 `ESP32-WROOM-32D 1개 + 주변 I2S MEMS 마이크 2개 + analog 붐 마이크/MAX9814 + PCM5102A DAC + 보유 PAM8403 amp/8Ω 3W 스피커 2개 + Raspberry Pi GPIO SPI` 구성을 우선한다.
+MVP 1차 검증은 `3M PELTOR Optime 105 / H10A + ESP32-WROOM-32D 1개 + 주변 I2S MEMS 마이크 2개 + analog 붐 마이크/MAX9814 + PCM5102A DAC + 보유 PAM8403 amp/8Ω 3W 스피커 2개 + Raspberry Pi GPIO SPI` 구성을 우선한다.
 
 ```mermaid
 flowchart LR
@@ -43,6 +43,8 @@ flowchart LR
 - ESP32 개발보드의 Micro-USB는 전원, 업로드, UART 디버그용으로 남기고, 본 오디오 통신은 GPIO SPI로 검토한다.
 - 시중 analog 붐 마이크는 바로 ESP32 I2S에 연결하지 않고, MAX9814 preamp를 거쳐 ESP32 ADC1로 입력한다.
 - 출력은 이미 보유한 PAM8403 stereo amp와 8Ω 3W 스피커 2개를 쓰며, ESP32 I2S와 PAM8403 사이에 PCM5102A stereo DAC가 필요하다.
+- PCM5102A와 PAM8403은 stereo 기준 각각 1개씩만 필요하다. PCM5102A가 L/R analog 출력을 만들고, PAM8403 1개가 스피커 2개를 구동한다.
+- 전원은 5V 2A 보조배터리 하나에서 쓰되, PAM8403은 ESP32 5V 핀을 거치지 않고 배터리 5V에서 직접 분기한다.
 
 ## 3. MVP 최소 구성
 
@@ -50,7 +52,7 @@ flowchart LR
 |---|---|---:|---|---|
 | 제어/브릿지 | ESP32-WROOM-32D 개발보드 | 보유 1개 | I2S, SPI | 헤드셋 오디오 허브 |
 | AI 처리 | Raspberry Pi 5 8GB | 보유/팀 장비 | SPI | AI 모델 처리 및 오디오 프레임 송수신 |
-| 기구 베이스 | 3M 방음 귀마개형 헤드셋 | 1개 | 물리 장착 | 방음 보장, 스피커/마이크 장착 베이스 |
+| 기구 베이스 | 3M PELTOR Optime 105 / H10A | 1개 | 물리 장착 | NRR 30dB 방음, 스피커/마이크 장착 베이스 |
 | 주변음 입력 | I2S MEMS 마이크 | 2개 | I2S0 RX | 좌/우 외부 소리 수집 |
 | 사용자 음성 입력 | 시중 analog electret boom mic | 1개 | MAX9814 -> ADC1 | 실제 제품형 붐 마이크 역할 |
 | 붐 마이크 preamp | MAX9814 mic amplifier | 1개 | analog -> ADC1 | mic bias/증폭/AGC |
@@ -88,9 +90,13 @@ flowchart LR
 
 시중 붐 마이크 구매 시에는 USB/Bluetooth 제품보다 3.5mm 또는 납땜 가능한 analog electret 제품을 우선한다. TRS/TRRS 핀맵, mic bias 필요 여부, 지향성, 감도, 임피던스, 분해 가능 여부를 확인한다.
 
+직접 구현하는 경우에는 electret mic capsule을 구부러지는 붐대나 튜브 끝에 고정하고, 케이블을 MAX9814 mic input으로 넣는다. 시중 3.5mm 붐마이크를 쓰는 경우에는 선을 바로 자르기보다 3.5mm 암잭 breakout 또는 연장선을 이용해 MIC/GND를 확인한 뒤 MAX9814에 연결하는 편이 안전하다.
+
 ### 4.3 내부 스피커 출력
 
 MVP에서는 보유 중인 PAM8403 stereo amp와 8Ω 3W 스피커 2개를 사용한다. PAM8403은 analog 입력이므로 ESP32 I2S 출력과 PAM8403 사이에 PCM5102A stereo DAC를 둔다.
+
+`ESP32 I2S -> PAM8403` 직접 연결은 불가능하다. ESP32 I2S 출력은 `BCLK`, `LRCLK`, `DATA` 디지털 신호이고, PAM8403 입력은 analog `L`, `R`, `GND` 신호이기 때문이다.
 
 | ESP32 / 전원 | PCM5102A / PAM8403 | 설명 |
 |---|---|---|
@@ -102,7 +108,23 @@ MVP에서는 보유 중인 PAM8403 stereo amp와 8Ω 3W 스피커 2개를 사용
 
 PAM8403은 스피커 구동용 class-D amp이므로 귀컵 내부에 보유 스피커를 장착하는 방식이 현재 시연 목표와 맞다.
 
-### 4.4 Raspberry Pi 5와 ESP32 송수신
+### 4.4 전원 분배
+
+5V 2A 보조배터리 하나를 쓰되, 전류가 큰 PAM8403은 ESP32 보드의 5V 핀에서 따지 않고 배터리 5V에서 직접 분기한다.
+
+```text
+5V 2A 보조배터리
+├─ ESP32 Micro-USB
+├─ PAM8403 VCC
+├─ PCM5102A VIN
+└─ MAX9814 VIN
+
+모든 GND 공통
+```
+
+PAM8403을 ESP32 5V/VIN 핀 뒤에 매달면 볼륨이 커질 때 ESP32 리셋, 전압 강하, 오디오 잡음이 생길 수 있다.
+
+### 4.5 Raspberry Pi 5와 ESP32 송수신
 
 Raspberry Pi와 ESP32 사이의 본 통신은 GPIO SPI로 검토한다. Raspberry Pi는 SPI master, ESP32는 SPI slave가 되는 구성이 자연스럽다.
 
@@ -146,6 +168,8 @@ Micro-USB는 보통 USB-to-UART bridge를 거쳐 ESP32 UART에 연결된다. 따
 | Pi AI 모델 입력 형식 | sample rate, bit depth, mono/stereo 요구사항 확인 | 모델 담당과 협의 |
 | AI 처리 결과 형식 | PCM 출력인지 gain/filter 명령인지에 따라 ESP32 출력 방식이 달라짐 | 모델 담당과 협의 |
 | 보유 스피커 장착 가능성 | 3M 귀마개형 헤드셋 귀컵 내부에 8Ω 3W 스피커를 넣을 수 있는지 확인 | 하드웨어 확인 |
+| H10A 내부 공간 | H10A 귀컵 내부에 스피커, 주변 마이크, 배선을 넣을 수 있는지 확인 | 하드웨어 확인 |
+| 전원 분배 | 5V 2A 배터리에서 ESP32와 PAM8403을 병렬 분기했을 때 리셋/잡음이 없는지 확인 | 실험 시 확인 |
 | 시중 붐 마이크 출력 방식 | analog electret 제품이면 MAX9814와 조합 가능 | 구매 전 확인 |
 | 전원/노이즈/GND | 마이크 잡음, amp 잡음, SPI 오류에 영향 | 실험 시 확인 |
 
@@ -175,7 +199,7 @@ I2S MEMS 마이크 1개
 
 ## 9. Slack 공유용 정리
 
-오늘 ESP32-헤드셋 기본 오디오 입출력 경로를 MVP 기준으로 갱신했습니다. 1차 구조는 `ESP32-WROOM-32D 1개 + 주변 I2S MEMS 마이크 2개 + 시중 analog 붐 마이크/MAX9814 + PCM5102A DAC + 보유 PAM8403 amp/8Ω 3W 스피커 2개 + Raspberry Pi GPIO SPI`입니다. 주변음은 좌/우 I2S 마이크 2개로 stereo 입력, 사용자 음성은 시중 analog electret boom mic를 MAX9814 preamp와 ESP32 ADC1로 입력, 출력은 ESP32 I2S -> PCM5102A -> PAM8403 -> 내부 스피커 순서로 구성합니다. Raspberry Pi와 ESP32 사이 본 통신은 Micro-USB가 아니라 GPIO SPI를 우선 검토합니다.
+오늘 ESP32-헤드셋 기본 오디오 입출력 경로를 MVP 기준으로 갱신했습니다. 1차 구조는 `3M PELTOR Optime 105 / H10A + ESP32-WROOM-32D 1개 + 주변 I2S MEMS 마이크 2개 + analog 붐 마이크/MAX9814 + PCM5102A DAC + 보유 PAM8403 amp/8Ω 3W 스피커 2개 + Raspberry Pi GPIO SPI`입니다. 주변음은 좌/우 I2S 마이크 2개로 stereo 입력, 사용자 음성은 시중 analog electret boom mic 또는 직접 구현한 electret 붐마이크를 MAX9814 preamp와 ESP32 ADC1로 입력합니다. 출력은 ESP32 I2S -> PCM5102A -> PAM8403 -> 내부 스피커 순서이며, PCM5102A와 PAM8403은 stereo 기준 각각 1개씩만 필요합니다. Raspberry Pi와 ESP32 사이 본 통신은 Micro-USB가 아니라 GPIO SPI를 우선 검토합니다.
 
 ## 10. 참고한 공식/제조사 자료
 

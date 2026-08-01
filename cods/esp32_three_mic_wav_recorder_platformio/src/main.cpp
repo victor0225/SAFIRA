@@ -1,6 +1,11 @@
 #include <Arduino.h>
 #include <driver/i2s.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/queue.h>
+#include <freertos/task.h>
 #include <string.h>
+
+#include "../include/recorder_timing.h"
 
 #ifndef I2S_COMM_FORMAT_STAND_I2S
 #define I2S_COMM_FORMAT_STAND_I2S I2S_COMM_FORMAT_I2S
@@ -12,6 +17,7 @@ static constexpr uint32_t RECORD_SECONDS = 30;
 static constexpr size_t FRAME_SAMPLES = 128;
 static constexpr size_t AMBIENT_CHANNELS = 2;
 static constexpr uint32_t TOTAL_SAMPLES = SAMPLE_RATE_HZ * RECORD_SECONDS;
+static constexpr size_t PACKET_BUFFER_COUNT = 8;
 
 static constexpr i2s_port_t I2S_AMBIENT_PORT = I2S_NUM_0;
 
@@ -29,9 +35,18 @@ struct __attribute__((packed)) PacketHeader {
   uint32_t sequence;
 };
 
+struct PacketBuffer {
+  size_t sample_count;
+  uint32_t sequence;
+  int16_t pcm[FRAME_SAMPLES * 3];
+};
+
 static int32_t ambientRaw[FRAME_SAMPLES * AMBIENT_CHANNELS];
-static int16_t pcmPacket[FRAME_SAMPLES * 3];
 static uint16_t voiceAdc[FRAME_SAMPLES];
+static PacketBuffer packetBuffers[PACKET_BUFFER_COUNT];
+static QueueHandle_t freePacketQueue = nullptr;
+static QueueHandle_t readyPacketQueue = nullptr;
+static TaskHandle_t producerTaskHandle = nullptr;
 
 static void failFast(const char *label, esp_err_t err) {
   if (err == ESP_OK) {
@@ -57,6 +72,12 @@ static int16_t clamp16(int32_t sample) {
 
 static int16_t scaleI2sMicSample(int32_t raw) {
   return clamp16(raw >> 14);
+}
+
+static void waitUntilMicros(uint32_t dueAtUs) {
+  while (static_cast<int32_t>(micros() - dueAtUs) < 0) {
+    delayMicroseconds(5);
+  }
 }
 
 static void configureAmbientI2s() {
@@ -106,9 +127,12 @@ static size_t readAmbientFrames(size_t maxSamples) {
   return framesRead == 0 ? requestedSamples : framesRead;
 }
 
-static void readVoiceSamples(size_t sampleCount) {
+static void readVoiceSamples(PacketBuffer *packet, size_t sampleCount) {
   uint32_t sum = 0;
+  const uint32_t frameStartedAtUs = micros();
+
   for (size_t i = 0; i < sampleCount; ++i) {
+    waitUntilMicros(sampleDueAtUs(frameStartedAtUs, i, SAMPLE_RATE_HZ));
     voiceAdc[i] = static_cast<uint16_t>(analogRead(PIN_VOICE_ADC));
     sum += voiceAdc[i];
   }
@@ -116,23 +140,74 @@ static void readVoiceSamples(size_t sampleCount) {
   const int32_t mean = static_cast<int32_t>(sum / sampleCount);
   for (size_t i = 0; i < sampleCount; ++i) {
     const int32_t centered = static_cast<int32_t>(voiceAdc[i]) - mean;
-    pcmPacket[(i * 3) + 2] = clamp16(centered << 4);
+    packet->pcm[(i * 3) + 2] = clamp16(centered << 4);
   }
 }
 
-static void fillPcmPacket(size_t sampleCount) {
-  readVoiceSamples(sampleCount);
-
+static void fillAmbientSamples(PacketBuffer *packet, size_t sampleCount) {
   for (size_t i = 0; i < sampleCount; ++i) {
-    pcmPacket[(i * 3) + 0] = scaleI2sMicSample(ambientRaw[(i * AMBIENT_CHANNELS) + AMBIENT_LEFT_CHANNEL_INDEX]);
-    pcmPacket[(i * 3) + 1] = scaleI2sMicSample(ambientRaw[(i * AMBIENT_CHANNELS) + AMBIENT_RIGHT_CHANNEL_INDEX]);
+    packet->pcm[(i * 3) + 0] = scaleI2sMicSample(ambientRaw[(i * AMBIENT_CHANNELS) + AMBIENT_LEFT_CHANNEL_INDEX]);
+    packet->pcm[(i * 3) + 1] = scaleI2sMicSample(ambientRaw[(i * AMBIENT_CHANNELS) + AMBIENT_RIGHT_CHANNEL_INDEX]);
   }
 }
 
-static void writePacket(size_t sampleCount, uint32_t sequence) {
-  PacketHeader header = {{'S', '3', 'P', '1'}, static_cast<uint16_t>(sampleCount), sequence};
+static void writePacket(const PacketBuffer *packet) {
+  PacketHeader header = {{'S', '3', 'P', '1'}, static_cast<uint16_t>(packet->sample_count), packet->sequence};
   Serial.write(reinterpret_cast<const uint8_t *>(&header), sizeof(header));
-  Serial.write(reinterpret_cast<const uint8_t *>(pcmPacket), sampleCount * 3 * sizeof(int16_t));
+  Serial.write(reinterpret_cast<const uint8_t *>(packet->pcm), packet->sample_count * 3 * sizeof(int16_t));
+}
+
+static void recorderProducerTask(void *) {
+  uint32_t samplesProduced = 0;
+  uint32_t sequence = 0;
+
+  while (samplesProduced < TOTAL_SAMPLES) {
+    PacketBuffer *packet = nullptr;
+    xQueueReceive(freePacketQueue, &packet, portMAX_DELAY);
+
+    const size_t remaining = TOTAL_SAMPLES - samplesProduced;
+    const size_t sampleCount = remaining < FRAME_SAMPLES ? remaining : FRAME_SAMPLES;
+
+    packet->sample_count = sampleCount;
+    packet->sequence = sequence++;
+    readVoiceSamples(packet, sampleCount);
+    const size_t ambientFrames = readAmbientFrames(sampleCount);
+    fillAmbientSamples(packet, ambientFrames);
+    packet->sample_count = ambientFrames;
+
+    xQueueSend(readyPacketQueue, &packet, portMAX_DELAY);
+    samplesProduced += ambientFrames;
+  }
+
+  PacketBuffer *done = nullptr;
+  xQueueSend(readyPacketQueue, &done, portMAX_DELAY);
+  vTaskDelete(nullptr);
+}
+
+static void startProducerTask() {
+  freePacketQueue = xQueueCreate(PACKET_BUFFER_COUNT, sizeof(PacketBuffer *));
+  readyPacketQueue = xQueueCreate(PACKET_BUFFER_COUNT, sizeof(PacketBuffer *));
+  if (freePacketQueue == nullptr || readyPacketQueue == nullptr) {
+    Serial.println("queue allocation failed");
+    while (true) {
+      delay(1000);
+    }
+  }
+
+  for (size_t i = 0; i < PACKET_BUFFER_COUNT; ++i) {
+    PacketBuffer *packet = &packetBuffers[i];
+    xQueueSend(freePacketQueue, &packet, portMAX_DELAY);
+  }
+
+  xTaskCreatePinnedToCore(recorderProducerTask, "recorderProducer", 4096, nullptr, 3, &producerTaskHandle, 0);
+}
+
+static void stopQueues() {
+  vQueueDelete(freePacketQueue);
+  vQueueDelete(readyPacketQueue);
+  freePacketQueue = nullptr;
+  readyPacketQueue = nullptr;
+  producerTaskHandle = nullptr;
 }
 
 static void recordOnce() {
@@ -144,16 +219,20 @@ static void recordOnce() {
   Serial.print(" frame_samples=");
   Serial.println(FRAME_SAMPLES);
 
-  uint32_t samplesSent = 0;
-  uint32_t sequence = 0;
-  while (samplesSent < TOTAL_SAMPLES) {
-    const size_t remaining = TOTAL_SAMPLES - samplesSent;
-    const size_t framesRead = readAmbientFrames(remaining);
-    fillPcmPacket(framesRead);
-    writePacket(framesRead, sequence++);
-    samplesSent += framesRead;
+  startProducerTask();
+
+  while (true) {
+    PacketBuffer *packet = nullptr;
+    xQueueReceive(readyPacketQueue, &packet, portMAX_DELAY);
+    if (packet == nullptr) {
+      break;
+    }
+
+    writePacket(packet);
+    xQueueSend(freePacketQueue, &packet, portMAX_DELAY);
   }
 
+  stopQueues();
   Serial.println();
   Serial.println("DONE");
 }

@@ -1,5 +1,6 @@
 #include <Arduino.h>
 #include <driver/i2s.h>
+#include <esp_log.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
 #include <freertos/task.h>
@@ -177,6 +178,7 @@ static void recorderProducerTask(void *) {
 
     xQueueSend(readyPacketQueue, &packet, portMAX_DELAY);
     samplesProduced += ambientFrames;
+    vTaskDelay(1);
   }
 
   PacketBuffer *done = nullptr;
@@ -238,6 +240,7 @@ static void recordOnce() {
 }
 
 void setup() {
+  esp_log_level_set("*", ESP_LOG_NONE);
   Serial.begin(SERIAL_BAUD);
   Serial.setTimeout(100);
   delay(500);

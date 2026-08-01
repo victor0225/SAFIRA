@@ -1,6 +1,7 @@
 import argparse
 import struct
 import sys
+import time
 import wave
 from pathlib import Path
 
@@ -50,12 +51,39 @@ def write_wavs(paths, sample_rate, ambient_left, ambient_right, voice):
             wav.writeframes(payload)
 
 
-def read_recording(serial_port):
-    serial_port.reset_input_buffer()
-    serial_port.write(b"REC\n")
+def print_recording_start():
+    print("START")
 
+
+def print_recording_done():
+    print("DONE")
+
+
+def read_recording(
+    serial_port,
+    header_timeout_seconds=20,
+    command_interval_seconds=1,
+    monotonic=time.monotonic,
+):
+    serial_port.reset_input_buffer()
+
+    started_at = monotonic()
+    last_command_at = None
     while True:
+        now = monotonic()
+        if last_command_at is None or now - last_command_at >= command_interval_seconds:
+            serial_port.write(b"REC\n")
+            last_command_at = now
+
+        if now - started_at > header_timeout_seconds:
+            raise TimeoutError(
+                "ESP32 did not start recording. Upload the three mic recorder firmware, "
+                "close PlatformIO Monitor, and check the COM port."
+            )
+
         line = serial_port.readline().decode("ascii", errors="ignore").strip()
+        if line == "START":
+            print_recording_start()
         if line.startswith(HEADER_PREFIX):
             header = parse_header_line(line)
             break
@@ -117,6 +145,7 @@ def main():
     write_wavs(paths, header["sample_rate"], channels[0], channels[1], channels[2])
     for path in paths.values():
         print(path)
+    print_recording_done()
     return 0
 
 

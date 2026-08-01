@@ -49,6 +49,8 @@ python tools\record_three_wav.py --port COM3 --out recordings
 
 30초가 끝나면 `recordings` 폴더에 WAV 파일 3개가 생깁니다.
 
+녹음이 시작되면 콘솔에 `START`, WAV 저장이 끝나면 `DONE`이 표시됩니다.
+
 ## 현재 설정
 
 | 항목 | 값 |

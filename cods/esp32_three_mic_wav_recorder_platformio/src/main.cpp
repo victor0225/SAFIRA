@@ -136,6 +136,7 @@ static void writePacket(size_t sampleCount, uint32_t sequence) {
 }
 
 static void recordOnce() {
+  Serial.println("START");
   Serial.print("SAFIRA_PCM3_V1 sample_rate=");
   Serial.print(SAMPLE_RATE_HZ);
   Serial.print(" channels=3 bits=16 frames=");

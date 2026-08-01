@@ -15,6 +15,18 @@ Arduino IDE용 `.ino` 버전은 `../esp32_mic_serial_probe`에 있습니다.
 6. ESP32를 Micro-USB로 연결한 뒤 `Upload`를 누른다.
 7. `Monitor`를 열고 `115200 baud`에서 `Probe ready.`를 확인한다.
 
+## 테스트 실행 방법
+
+ESP32를 USB로 연결한 뒤 이 폴더에서 실행합니다.
+
+```powershell
+pio test -e esp32dev
+```
+
+VS Code에서는 PlatformIO 탭에서 `esp32dev > Advanced > Test`를 눌러도 됩니다.
+
+테스트 파일은 `test/test_mic_level_stats.cpp`에 있고, 마이크 RMS / peak-to-peak 계산 로직만 먼저 확인합니다.
+
 ## 확인 목표
 
 이 코드는 라즈베리파이 연결 전에 ESP32가 마이크 입력을 읽는지 먼저 확인합니다.

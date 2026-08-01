@@ -64,5 +64,3 @@ python tools\record_three_wav.py --port COM3 --out recordings
 8 kHz로 잡은 이유는 USB Serial 921600 baud에서 3채널 16-bit PCM을 안정적으로 보내기 위해서입니다.
 
 MAX9814 음성 마이크는 `micros()` 기준으로 125 us마다 샘플링해 8 kHz에 맞춥니다. 녹음 producer task와 Serial 전송을 분리해, Serial 전송 때문에 음성 샘플링이 크게 끊기는 문제를 줄였습니다.
-
-`voice.wav`에는 약 180 Hz high-pass 필터를 적용해 MAX9814의 저음 먹먹함을 줄입니다. INMP441 주변음 파일에는 이 필터를 적용하지 않습니다.

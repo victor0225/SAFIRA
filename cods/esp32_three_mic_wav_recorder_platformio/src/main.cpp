@@ -6,7 +6,6 @@
 #include <freertos/task.h>
 #include <string.h>
 
-#include "../include/audio_filter.h"
 #include "../include/recorder_timing.h"
 
 #ifndef I2S_COMM_FORMAT_STAND_I2S
@@ -45,7 +44,6 @@ struct PacketBuffer {
 
 static int32_t ambientRaw[FRAME_SAMPLES * AMBIENT_CHANNELS];
 static uint16_t voiceAdc[FRAME_SAMPLES];
-static HighPassFilterState voiceHighPassState = {};
 static PacketBuffer packetBuffers[PACKET_BUFFER_COUNT];
 static QueueHandle_t freePacketQueue = nullptr;
 static QueueHandle_t readyPacketQueue = nullptr;
@@ -64,7 +62,13 @@ static void failFast(const char *label, esp_err_t err) {
 }
 
 static int16_t clamp16(int32_t sample) {
-  return clampAudio16(sample);
+  if (sample > 32767) {
+    return 32767;
+  }
+  if (sample < -32768) {
+    return -32768;
+  }
+  return static_cast<int16_t>(sample);
 }
 
 static int16_t scaleI2sMicSample(int32_t raw) {
@@ -137,8 +141,7 @@ static void readVoiceSamples(PacketBuffer *packet, size_t sampleCount) {
   const int32_t mean = static_cast<int32_t>(sum / sampleCount);
   for (size_t i = 0; i < sampleCount; ++i) {
     const int32_t centered = static_cast<int32_t>(voiceAdc[i]) - mean;
-    const int16_t boosted = clamp16(centered << 4);
-    packet->pcm[(i * 3) + 2] = highPassSampleQ15(&voiceHighPassState, boosted, VOICE_HIGHPASS_ALPHA_Q15);
+    packet->pcm[(i * 3) + 2] = clamp16(centered << 4);
   }
 }
 
@@ -210,7 +213,6 @@ static void stopQueues() {
 }
 
 static void recordOnce() {
-  voiceHighPassState = {};
   Serial.println("START");
   Serial.print("SAFIRA_PCM3_V1 sample_rate=");
   Serial.print(SAMPLE_RATE_HZ);

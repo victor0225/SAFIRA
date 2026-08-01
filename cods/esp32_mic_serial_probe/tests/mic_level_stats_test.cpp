@@ -35,8 +35,22 @@ static void adc_stats_ignore_dc_offset_and_detect_voice_level() {
   assert(voiceStats.active);
 }
 
+static void rms_active_ignores_peak_to_peak_spikes() {
+  SignalStats noisyIdle = {};
+  noisyIdle.rms = 279;
+  noisyIdle.peak_to_peak = 1535;
+
+  SignalStats speech = {};
+  speech.rms = 650;
+  speech.peak_to_peak = 1700;
+
+  assert(!isRmsActive(noisyIdle, 500));
+  assert(isRmsActive(speech, 500));
+}
+
 int main() {
   interleaved_channels_are_measured_separately();
   adc_stats_ignore_dc_offset_and_detect_voice_level();
+  rms_active_ignores_peak_to_peak_spikes();
   return 0;
 }

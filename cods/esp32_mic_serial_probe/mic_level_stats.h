@@ -140,4 +140,8 @@ static inline SignalStats computeAdcStats(const uint16_t *samples, size_t count,
   return stats;
 }
 
+static inline bool isRmsActive(const SignalStats &stats, uint32_t threshold) {
+  return stats.rms >= threshold;
+}
+
 #endif

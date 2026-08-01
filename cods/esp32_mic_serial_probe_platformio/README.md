@@ -46,7 +46,7 @@ Serial Monitor에는 200 ms마다 다음 값이 출력됩니다.
 ambL_rms=... ambL_pp=... ambR_rms=... ambR_pp=... voice_rms=... voice_pp=... voice=0|1
 ```
 
-`voice=1`이면 MAX9814 음성 마이크 입력이 임계값보다 크다는 뜻입니다.
+`voice=1`이면 MAX9814 음성 마이크 입력의 RMS 레벨이 `VOICE_RMS_ACTIVE_THRESHOLD`보다 크다는 뜻입니다.
 
 ## 핀맵
 

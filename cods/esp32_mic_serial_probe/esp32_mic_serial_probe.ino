@@ -27,7 +27,8 @@ static constexpr size_t AMBIENT_LEFT_CHANNEL_INDEX = 0;
 static constexpr size_t AMBIENT_RIGHT_CHANNEL_INDEX = 1;
 
 static constexpr uint32_t AMBIENT_ACTIVE_THRESHOLD = 400;
-static constexpr uint32_t VOICE_ACTIVE_THRESHOLD = 120;
+static constexpr uint32_t VOICE_STATS_THRESHOLD = 120;
+static constexpr uint32_t VOICE_RMS_ACTIVE_THRESHOLD = 500;
 
 static int32_t ambientRaw[AMBIENT_FRAMES * AMBIENT_CHANNELS];
 static int16_t ambientPcm[AMBIENT_FRAMES * AMBIENT_CHANNELS];
@@ -118,7 +119,11 @@ static void readVoiceAdc() {
   }
 }
 
-static void printStats(const SignalStats &ambientLeft, const SignalStats &ambientRight, const SignalStats &voice) {
+static void printStats(
+    const SignalStats &ambientLeft,
+    const SignalStats &ambientRight,
+    const SignalStats &voice,
+    bool voiceActive) {
   Serial.print("ambL_rms=");
   Serial.print(ambientLeft.rms);
   Serial.print(" ambL_pp=");
@@ -132,7 +137,7 @@ static void printStats(const SignalStats &ambientLeft, const SignalStats &ambien
   Serial.print(" voice_pp=");
   Serial.print(voice.peak_to_peak);
   Serial.print(" voice=");
-  Serial.println(voice.active ? 1 : 0);
+  Serial.println(voiceActive ? 1 : 0);
 }
 
 void setup() {
@@ -166,11 +171,12 @@ void loop() {
       AMBIENT_CHANNELS,
       AMBIENT_RIGHT_CHANNEL_INDEX,
       AMBIENT_ACTIVE_THRESHOLD);
-  const SignalStats voice = computeAdcStats(voiceAdc, VOICE_ADC_SAMPLES, VOICE_ACTIVE_THRESHOLD);
+  const SignalStats voice = computeAdcStats(voiceAdc, VOICE_ADC_SAMPLES, VOICE_STATS_THRESHOLD);
+  const bool voiceActive = isRmsActive(voice, VOICE_RMS_ACTIVE_THRESHOLD);
 
   const uint32_t now = millis();
   if (now - lastReportMs >= REPORT_INTERVAL_MS) {
     lastReportMs = now;
-    printStats(ambientLeft, ambientRight, voice);
+    printStats(ambientLeft, ambientRight, voice, voiceActive);
   }
 }

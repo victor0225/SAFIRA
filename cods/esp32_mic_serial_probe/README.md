@@ -16,10 +16,10 @@ Serial Monitor에는 200ms마다 다음 형식으로 출력됩니다.
 
 ```text
 ambL_rms=123 ambL_pp=240 ambR_rms=118 ambR_pp=230 voice_rms=32 voice_pp=70 voice=0
-ambL_rms=140 ambL_pp=280 ambR_rms=132 ambR_pp=260 voice_rms=260 voice_pp=820 voice=1
+ambL_rms=140 ambL_pp=280 ambR_rms=132 ambR_pp=260 voice_rms=650 voice_pp=1600 voice=1
 ```
 
-`voice=1`이면 MAX9814 음성 입력 레벨이 threshold를 넘었다는 뜻입니다. 처음에는 말할 때 `voice_pp`가 얼마나 올라가는지 보고 `VOICE_ACTIVE_THRESHOLD` 값을 조절합니다.
+`voice=1`이면 MAX9814 음성 입력의 RMS 레벨이 threshold를 넘었다는 뜻입니다. 처음에는 조용할 때와 말할 때의 `voice_rms` 차이를 보고 `VOICE_RMS_ACTIVE_THRESHOLD` 값을 조절합니다.
 
 ## 배선
 
@@ -65,7 +65,7 @@ MAX9814는 INMP441처럼 I2S 디지털 마이크가 아닙니다. `OUT`은 analo
 3. 업로드합니다.
 4. Serial Monitor를 `115200 baud`로 엽니다.
 5. 왼쪽/오른쪽 주변 마이크를 각각 두드려 `ambL_*`, `ambR_*`가 따로 반응하는지 봅니다.
-6. 붐마이크에 말해서 `voice_pp`가 올라가고 `voice=1`로 바뀌는지 봅니다.
+6. 붐마이크에 말해서 `voice_rms`가 올라가고 `voice=1`로 바뀌는지 봅니다.
 
 ## 튜닝 값
 
@@ -73,10 +73,10 @@ MAX9814는 INMP441처럼 I2S 디지털 마이크가 아닙니다. `OUT`은 analo
 
 ```cpp
 static constexpr uint32_t AMBIENT_ACTIVE_THRESHOLD = 400;
-static constexpr uint32_t VOICE_ACTIVE_THRESHOLD = 120;
+static constexpr uint32_t VOICE_RMS_ACTIVE_THRESHOLD = 500;
 ```
 
-주변이 조용한 상태의 `voice_pp`보다 충분히 크고, 말할 때의 `voice_pp`보다 낮게 `VOICE_ACTIVE_THRESHOLD`를 잡으면 됩니다.
+주변이 조용한 상태의 `voice_rms`보다 충분히 크고, 말할 때의 `voice_rms`보다 낮게 `VOICE_RMS_ACTIVE_THRESHOLD`를 잡으면 됩니다.
 
 ## 다음 단계
 

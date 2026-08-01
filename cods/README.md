@@ -7,6 +7,7 @@ ESP32-WROOM-32D에 올릴 MVP 오디오 브릿지 코드 모음입니다.
 | 폴더 | 사용할 도구 | 설명 |
 |---|---|---|
 | `esp32_mic_serial_probe` | Arduino IDE | 주변음 L/R I2S 마이크와 MAX9814 음성 마이크 입력을 USB Serial로 먼저 확인 |
+| `esp32_mic_serial_probe_platformio` | VS Code + PlatformIO | 같은 마이크 입력 확인 코드를 VS Code/PlatformIO에서 Build/Upload |
 | `esp32_audio_bridge_mvp` | Arduino IDE | `.ino`를 바로 열어 업로드하는 형식 |
 | `esp32_audio_bridge_platformio` | VS Code + PlatformIO | VS Code에서 프로젝트 폴더로 열고 Build/Upload하는 형식 |
 

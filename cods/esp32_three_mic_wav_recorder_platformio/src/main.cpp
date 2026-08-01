@@ -141,7 +141,7 @@ static void readVoiceSamples(PacketBuffer *packet, size_t sampleCount) {
   const int32_t mean = static_cast<int32_t>(sum / sampleCount);
   for (size_t i = 0; i < sampleCount; ++i) {
     const int32_t centered = static_cast<int32_t>(voiceAdc[i]) - mean;
-    packet->pcm[(i * 3) + 2] = clamp16(centered << 4);
+    packet->pcm[(i * 3) + 2] = clamp16(centered << 2);
   }
 }
 

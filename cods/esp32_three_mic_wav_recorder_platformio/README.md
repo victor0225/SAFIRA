@@ -60,6 +60,7 @@ python tools\record_three_wav.py --port COM3 --out recordings
 | duration | 30 sec |
 | channels | 3개를 각각 mono WAV로 저장 |
 | serial baud | 921600 |
+| voice software gain | 4x |
 
 8 kHz로 잡은 이유는 USB Serial 921600 baud에서 3채널 16-bit PCM을 안정적으로 보내기 위해서입니다.
 

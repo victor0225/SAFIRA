@@ -1,0 +1,4 @@
+.pio/
+recordings/
+__pycache__/
+*.pyc

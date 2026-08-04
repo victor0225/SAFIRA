@@ -1,4 +1,5 @@
 import argparse
+import math
 import struct
 import time
 import wave
@@ -6,8 +7,33 @@ import wave
 
 SPK_MAGIC = b"SPK0"
 SAMPLE_RATE = 8000
-FRAME_SAMPLES = 80
+FRAME_SAMPLES = 160
 HEADER = struct.Struct("<4sHH")
+
+
+class LowPassFilter:
+    def __init__(self, cutoff_hz):
+        self.prev = 0.0
+        self.enabled = cutoff_hz > 0
+        if self.enabled:
+            rc = 1.0 / (2.0 * math.pi * cutoff_hz)
+            dt = 1.0 / SAMPLE_RATE
+            self.alpha = dt / (rc + dt)
+        else:
+            self.alpha = 1.0
+
+    def apply(self, payload):
+        if not self.enabled:
+            return payload
+        sample_count = len(payload) // 2
+        samples = struct.unpack("<" + ("h" * sample_count), payload)
+        filtered = []
+        y = self.prev
+        for sample in samples:
+            y += self.alpha * (sample - y)
+            filtered.append(max(-32768, min(32767, int(y))))
+        self.prev = y
+        return struct.pack("<" + ("h" * sample_count), *filtered)
 
 
 def start_bridge(port):
@@ -46,15 +72,26 @@ def read_wav_mono_16(path):
     return struct.pack("<" + ("h" * len(mono)), *mono)
 
 
+def scale_pcm16(payload, volume):
+    volume = max(0.0, min(1.0, volume))
+    sample_count = len(payload) // 2
+    samples = struct.unpack("<" + ("h" * sample_count), payload)
+    scaled = [max(-32768, min(32767, int(sample * volume))) for sample in samples]
+    return struct.pack("<" + ("h" * sample_count), *scaled)
+
+
 def main():
     import serial
 
     parser = argparse.ArgumentParser(description="Play an 8 kHz 16-bit WAV through ESP32 -> PCM5102A -> PAM8403.")
     parser.add_argument("wav")
     parser.add_argument("--port", default="COM3")
+    parser.add_argument("--volume", type=float, default=0.01)
+    parser.add_argument("--lowpass", type=float, default=2400.0)
     args = parser.parse_args()
 
-    audio = read_wav_mono_16(args.wav)
+    lowpass = LowPassFilter(args.lowpass)
+    audio = lowpass.apply(scale_pcm16(read_wav_mono_16(args.wav), args.volume))
     frame_bytes = FRAME_SAMPLES * 2
     sequence = 0
 

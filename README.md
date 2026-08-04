@@ -8,8 +8,8 @@
 2. 베이스 헤드셋은 `3M PELTOR Optime 105 / H10A`를 우선 구매 후보로 둔다.
 3. Raspberry Pi 5와 ESP32 사이의 본 통신은 `SPI`를 우선 검토한다.
 4. ESP32의 Micro-USB는 전원, 펌웨어 업로드, UART 디버그용으로 남긴다.
-5. 주변음은 좌/우 `I2S MEMS 마이크` 2개로 구성한다.
-6. 사용자 붐 마이크는 시중 `analog electret boom mic` 또는 직접 구현한 electret mic를 쓰고, `MAX9814` preamp를 거쳐 ESP32 `ADC1`로 입력한다.
+5. 주변음은 좌/우 `INMP441 I2S MEMS 마이크` 2개로 구성한다.
+6. 사용자 음성 마이크도 MVP에서는 `INMP441 I2S MEMS 마이크`를 우선 검토한다. `MAX9814 + ESP32 ADC` 구조는 잡음과 live 안정성 문제가 있어 보조 후보로 내린다.
 7. 출력은 `PCM5102A stereo DAC` 1개와 보유 중인 `PAM8403 stereo amp` 1개, `8Ω 3W 스피커` 2개를 사용한다.
 8. 전원은 5V 2A 보조배터리를 쓰되, PAM8403은 ESP32 5V 핀을 거치지 않고 배터리 5V에서 직접 분기한다.
 
@@ -20,6 +20,8 @@
 - [2026-07-23 ESP32-헤드셋 기본 오디오 입출력 경로 MVP 초안](docs/mvp-audio-io-path-2026-07-23.md)
 - [2026-07-24 구매 및 구현 결정 정리](docs/purchase-and-integration-plan-2026-07-24.md)
 - [2026-07-13 오늘 한 일 정리](docs/today-summary-2026-07-13.md)
+- [2026-08-01 3마이크 WAV 녹음 실험 정리](docs/today-summary-2026-08-01.md)
+- [2026-08-05 live 오디오 브릿지 실험 및 INMP441 3개 결론](docs/today-summary-2026-08-05.md)
 
 ## 코드
 

@@ -16,14 +16,32 @@
 
 | 블록 | 1차 추천 | 상태 |
 |---|---|---|
-| MCU | ESPRESSIF `ESP32-S3-MINI-1-N8`, LCSC `C2913206` | 유지 추천 |
-| 3.3V 전원 | TI `TLV62569PDDCR`, LCSC `C398365` | 승인 필요 |
+| MCU | ESPRESSIF `ESP32-S3-MINI-1-N8`, LCSC `C2913206` | 승인 |
+| 3.3V 전원 | TI `TLV62569PDDCR`, LCSC `C398365` | 승인 |
 | USB-C | Hroparts `TYPE-C-31-M-31`, LCSC `C2760486` 또는 동급 16P | 1차 승인 |
-| DAC | TI `PCM5102APWR`, LCSC `C107671` | 유지 추천 |
-| AMP | DIODES `PAM8403DR-H`, LCSC `C17337` | 유지 추천 |
-| USB ESD | ST `USBLC6-2SC6`, LCSC `C7519` | 유지 추천 |
-| X1200 전원 입력 | XH2.54 2P through-hole header | 승인 필요 |
-| 헤드셋 마이크 커넥터 | JST-GH 5P 또는 XH2.54 5P | 사용자 선택 필요 |
+| DAC | TI `PCM5102APWR`, LCSC `C107671` | 승인 |
+| AMP | DIODES `PAM8403DR-H`, LCSC `C17337` | v1 승인 |
+| USB ESD | ST `USBLC6-2SC6`, LCSC `C7519` | 승인 |
+| X1200 전원 입력 | XH2.54 2P through-hole header | 승인 |
+| 헤드셋 마이크 커넥터 | XH2.54 5P through-hole | 승인 |
+
+TLV62569 3.3V 전원부 주변 부품은 [2026-08-09 TLV62569 3.3V 전원부 주변 부품 검토](custom-pcb-v1-tlv62569-power-rail-2026-08-09.md)를 따른다.
+
+ESP32-S3-MINI의 USB/BOOT/RESET 주변 부품은 [2026-08-09 ESP32-S3-MINI USB/BOOT 주변 부품 검토](custom-pcb-v1-esp32-usb-boot-2026-08-09.md)를 따른다.
+
+PCM5102A DAC 주변 부품은 [2026-08-09 PCM5102A DAC 주변 부품 검토](custom-pcb-v1-pcm5102a-dac-2026-08-09.md)를 따른다.
+
+PAM8403 amp 주변 부품은 [2026-08-09 PAM8403 amp 주변 부품 검토](custom-pcb-v1-pam8403-amp-2026-08-09.md)를 따른다.
+
+PAM8403은 Diodes 공식 페이지 기준 `NRND` 표시가 있으므로 장기 양산용으로는 v2에서 대안을 다시 본다. 다만 v1 1장 MVP 검증에서는 LCSC `C17337` 재고가 있고 이미 모듈 실험으로 출력이 확인되어 승인한다.
+
+INMP441 3마이크/헤드셋 커넥터 주변 부품은 [2026-08-09 INMP441 3마이크/헤드셋 커넥터 주변 회로 검토](custom-pcb-v1-inmp441-headset-connectors-2026-08-09.md)를 따른다.
+
+INMP441도 TDK 공식 페이지 기준 `Production (NRND)` 표시가 있으므로 장기 양산용으로는 v2에서 대안을 다시 본다. 다만 v1은 INMP441 raw IC를 PCB에 올리는 것이 아니라 구매한 INMP441 모듈을 하네스로 연결하는 구조이므로, 현재 테스트 성공 구조를 유지한다.
+
+회로도 작성 직전 전체 점검은 [2026-08-09 커스텀 PCB v1 회로도 전 점검](custom-pcb-v1-pre-schematic-audit-2026-08-09.md)을 따른다.
+
+주요 IC/커넥터의 symbol/footprint pin 대조는 [2026-08-09 커스텀 PCB v1 symbol/footprint pin 대조표](custom-pcb-v1-symbol-footprint-pin-check-2026-08-09.md)를 따른다.
 
 ## 부품 이미지 요약
 
@@ -63,9 +81,9 @@
 - 5V 직접 입력은 불가하므로 3.3V regulator가 필수다.
 - 안테나 keepout을 지켜야 한다.
 
-결정 후보:
+결정:
 
-`ESP32-S3-MINI-1-N8` 유지.
+`ESP32-S3-MINI-1-N8` 승인.
 
 ## 3.3V regulator
 
@@ -135,11 +153,9 @@ v1의 3.3V rail은 다음 부품을 같이 먹인다.
 
 `TLV62569PDDCR`을 1차 추천한다. 단, buck converter layout을 제대로 할 자신이 없으면 `AMS1117-3.3`으로 단순화하는 선택지도 있다.
 
-사용자 승인 필요:
+승인:
 
-**3.3V 전원은 buck converter로 갈지, 단순 LDO로 갈지 결정해야 한다.**
-
-내 추천은 `TLV62569PDDCR` buck converter다.
+3.3V 전원은 `TLV62569PDDCR` buck converter로 간다.
 
 ## USB-C connector
 
@@ -201,9 +217,9 @@ v1의 3.3V rail은 다음 부품을 같이 먹인다.
 - v1에서는 mono speaker 1개만 쓰더라도 stereo DAC를 그대로 사용해도 된다.
 - PCM5102A는 주변 capacitor와 설정 핀 처리를 정확히 해야 한다.
 
-결정 후보:
+결정:
 
-`PCM5102APWR C107671` 유지.
+`PCM5102APWR C107671` 승인.
 
 ## AMP
 
@@ -239,9 +255,9 @@ v1의 3.3V rail은 다음 부품을 같이 먹인다.
 - v1에서는 가격보다 불확실성 감소가 중요하므로 DIODES를 우선한다.
 - `SPK-`는 GND가 아니다. bridge output이다.
 
-결정 후보:
+결정:
 
-`PAM8403DR-H C17337` 유지.
+`PAM8403DR-H C17337` v1 승인.
 
 ## USB ESD protection
 
@@ -266,9 +282,9 @@ v1의 3.3V rail은 다음 부품을 같이 먹인다.
 - 없어도 동작은 가능하지만, 외부 USB를 자주 꽂고 뺄 v1 보드에서는 넣는 편이 낫다.
 - 비용과 면적이 작고 리스크를 줄인다.
 
-결정 후보:
+결정:
 
-`USBLC6-2SC6 C7519` 유지.
+`USBLC6-2SC6 C7519` 승인.
 
 ## X1200 5V 입력 커넥터
 
@@ -289,11 +305,9 @@ v1의 3.3V rail은 다음 부품을 같이 먹인다.
 - 다만 JLC SMT assembly에서 자동 실장 대상이 아닐 수 있다. 손납땜 전제로 보면 괜찮다.
 - 2A 정격이므로 보드 전체를 매우 큰 스피커 볼륨으로 밀어붙이는 설계에는 여유가 크지 않다. 현재 MVP 볼륨에서는 충분할 가능성이 높다.
 
-승인 필요:
+승인:
 
-**전원 입력 커넥터는 XH2.54 2P through-hole로 가도 되는지 확인 필요.**
-
-내 추천은 XH2.54 2P through-hole이다.
+전원 입력 커넥터는 XH2.54 2P through-hole로 간다.
 
 ## 헤드셋 마이크 커넥터
 
@@ -323,38 +337,54 @@ v1의 3.3V rail은 다음 부품을 같이 먹인다.
 | 단점 | 보드 면적 큼, 헤드셋 배선이 투박해짐 |
 | 근거 | [LCSC C53201004](https://www.lcsc.com/product-detail/C53201004.html) |
 
+JLCPCB 조립 대체 후보:
+
+| 항목 | 내용 |
+|---|---|
+| Board header | Megastar `ZX-XH2.54-5PZZ` |
+| JLCPCB | `C7429635` |
+| pitch | 2.5mm 계열 XH2.54 호환 후보 |
+| 조립 | JLCPCB page 기준 wave soldering 지원 |
+| 근거 | [JLCPCB C7429635](https://jlcpcb.com/partdetail/ZX-XH2.54-5PZZ/C7429635) |
+
+`C53201004`를 우선으로 두되, JLCPCB BOM/CPL 업로드 화면에서 조립 대상으로 바로 잡히지 않으면 `C7429635` 같은 wave soldering 지원 5P XH 커넥터로 바꾼다. 이때 footprint 치수와 pin 1 방향은 반드시 preview로 확인한다.
+
 판단:
 
 - v1 외부 보드이고 직접 배선을 많이 만질 가능성이 높으면 XH2.54가 작업 난이도는 낮다.
 - 헤드셋 착용 상태에서 선이 움직이면 JST-GH가 더 안정적이다.
 - JST-GH는 케이블/크림프 작업이 어려울 수 있으므로, JLC custom cable 또는 이미 만들어진 cable assembly를 같이 봐야 한다.
 
-사용자 선택 필요:
+승인:
 
-1. 쉬운 제작 우선: XH2.54 5P
-2. 작고 잠금 있는 구조 우선: JST-GH 5P
+v1에서는 `XH2.54 5P`, v2에서는 `JST-GH 5P` 축소를 검토한다.
 
-내 추천은 v1에서는 `XH2.54 5P`, v2에서는 `JST-GH 5P`다.
+## 주문 전 확인 항목
 
-## 보류 항목
+아래는 "부품 선택이 안 됨"이 아니라, JLCPCB 주문/BOM 업로드 화면에서 실제 assembly 가능 여부를 다시 확인해야 하는 항목이다.
 
-아래는 다음 라운드에서 정확한 부품 번호를 잡는다.
+- through-hole XH2.54 2P/5P connector가 조립 포함 가능한지
+- `TYPE-C-31-M-31 / C2760486` footprint와 BOM 매칭
+- `ESP32-S3-MINI-1-N8 / C2913206` footprint와 BOM 매칭
+- `PAM8403DR-H / C17337` assembly 가능 여부
+- `RT0603BRD07453KL / C861412` 453k feedback resistor assembly 가능 여부
+- `RC0603FR-07499KL / C131054` 499k PG pull-up resistor assembly 가능 여부
+- test pad footprint는 JLC assembly 부품이 아니라 PCB footprint로 처리
 
-- buck converter용 inductor
-- buck converter feedback resistor
-- buck converter input/output capacitor
+아래 항목은 별도 문서에서 v1 기준을 정했다.
+
+- TLV62569 buck converter용 inductor/input/output capacitor/feedback resistor
 - PCM5102A 주변 capacitor
-- PAM8403 입력 capacitor/gain 저항
 - 5V fuse/polyfuse
-- 0603 resistor/capacitor 기본값
-- test pad footprint
-- speaker connector 2P
+- 0.1uF/10uF/22R/100k 등 반복 수동소자 기본값
+- PAM8403 입력 capacitor/gain 저항: `R_AMP_ATT_TOP 10k`, `R_AMP_ATT_BOTTOM DNP`, `C_INL 0.47uF`
+- speaker connector 2P: XH2.54 2P, `SPK- NOT GND` 실크 필수
 
 ## 2026-08-09 1차 승인 결과
 
 주요 부품은 v1 기준을 만족하는 것으로 1차 승인한다.
 
-단, 이 승인은 "회로도에 넣을 주요 IC/커넥터 후보 승인"이다. buck converter 주변 inductor, feedback resistor, capacitor, fuse, PCM5102A 주변 capacitor 같은 보조 부품은 아직 별도 확정이 필요하다.
+이 승인은 "회로도에 넣을 주요 IC/커넥터 후보 승인"에서 시작했지만, 현재는 buck converter 주변 inductor, feedback resistor, capacitor, fuse, PCM5102A/PAM8403/INMP441 주변 부품도 블록별 문서에서 v1 기준으로 정리되어 있다. 남은 일은 주로 주문 직전 JLCPCB BOM 매칭과 KiCad symbol/footprint pin 대조다. pin 대조 기준은 별도 문서 `custom-pcb-v1-symbol-footprint-pin-check-2026-08-09.md`로 정리한다.
 
 | 항목 | 결정 |
 |---|---|
@@ -365,7 +395,7 @@ v1의 3.3V rail은 다음 부품을 같이 먹인다.
 | AMP | `PAM8403DR-H / C17337` 승인 |
 | USB ESD | `USBLC6-2SC6 / C7519` 승인 |
 | 5V input connector | XH2.54 2P through-hole 승인. JLC 조립 가능 여부는 BOM 단계에서 확인 |
-| Mic connector | v1은 XH2.54 5P through-hole 승인. v2에서 JST-GH 축소 검토 |
+| Mic connector | v1은 XH2.54 5P through-hole 승인. `C53201004` 우선, JLC 조립 시 `C7429635` 대체 가능. v2에서 JST-GH 축소 검토 |
 
 ## 1차 추천 결정안
 

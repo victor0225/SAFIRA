@@ -23,6 +23,13 @@
 6. [KiCad 회로도 net list 초안](./carrier-kicad-netlist-draft-2026-08-09.md)
 7. [제작 전 bring-up checklist](./carrier-bringup-checklist-2026-08-09.md)
 
+## 업로드 코드
+
+- PlatformIO 프로젝트: `C:\Users\C\SAFIRA\_github_sync\cods\01-wroom32d-carrier-inmp3-bridge_platformio`
+- 기준 입력: INMP441 3개
+- 기준 출력: PCM5102A -> PAM8403 -> speaker 1개
+- USB 연결: ESP32-WROOM-32D 개발보드 Micro USB
+
 ## 가장 중요한 결정
 
 - `SPK-`는 GND가 아니다. 스피커 커넥터 실크는 `SPK+ / SPK-`로 쓰고, `SPK-`를 `GND`로 표기하지 않는다.

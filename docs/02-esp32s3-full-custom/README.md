@@ -26,6 +26,13 @@
 
 현재 full custom 검토 문서는 `C:\Users\C\SAFIRA\docs` 루트에 작성되어 있다. carrier board와 구분하기 위해 새 검토는 이 폴더에서 이어간다.
 
+## 업로드 코드
+
+- PlatformIO 프로젝트: `C:\Users\C\SAFIRA\_github_sync\cods\02-esp32s3-full-custom-inmp3-bridge_platformio`
+- 기준 입력: INMP441 3개
+- 기준 출력: PCM5102A -> PAM8403 -> speaker 1개
+- USB 연결: ESP32-S3 native USB CDC
+
 관련 문서:
 
 - `C:\Users\C\SAFIRA\docs\custom-pcb-v1-requirements-2026-08-09.md`
@@ -50,4 +57,3 @@
 - 3V3 source 별 잡음 차이
 - 스피커 출력 볼륨/노이즈 한계
 - Raspberry Pi USB serial bridge realtime 성능
-

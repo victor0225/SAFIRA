@@ -25,7 +25,7 @@
 
 ## 업로드 코드
 
-- PlatformIO 프로젝트: `C:\Users\C\SAFIRA\_github_sync\cods\01-wroom32d-carrier-inmp3-bridge_platformio`
+- PlatformIO 프로젝트: `C:\Users\C\SAFIRA\_github_sync\cods\esp32_inmp3_usb_speaker_bridge_platformio`
 - 기준 입력: INMP441 3개
 - 기준 출력: PCM5102A -> PAM8403 -> speaker 1개
 - USB 연결: ESP32-WROOM-32D 개발보드 Micro USB
@@ -35,4 +35,4 @@
 - `SPK-`는 GND가 아니다. 스피커 커넥터 실크는 `SPK+ / SPK-`로 쓰고, `SPK-`를 `GND`로 표기하지 않는다.
 - 3V3 전원은 개발보드 3V3 또는 carrier regulator 3V3 중 하나만 선택한다. 두 3V3 출력을 직접 묶지 않는다.
 - 기존 테스트 성공 GPIO는 우선 유지한다.
-- 사용자용 3번째 INMP441은 `AUD_BCLK/AUD_WS/VOICE_SD` 구조로 확정한다. `AUD_BCLK/AUD_WS`는 PCM5102A와 공유하며, WROOM-32D에서 I2S1 TX+RX full-duplex 펌웨어 검증이 필요하다.
+- 사용자용 3번째 INMP441은 `AUD_BCLK/AUD_WS/VOICE_SD` 구조로 확정한다. `AUD_BCLK/AUD_WS`는 PCM5102A와 공유하며, 현재 기준 코드는 WROOM-32D에서 I2S1 TX+RX full-duplex 후보 구조로 작성되어 있다.

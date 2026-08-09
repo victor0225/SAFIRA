@@ -6,8 +6,8 @@
 
 1. 보유 중인 `ESP32-WROOM-32D` 1개를 우선 사용한다.
 2. 베이스 헤드셋은 `3M PELTOR Optime 105 / H10A`를 우선 구매 후보로 둔다.
-3. Raspberry Pi 5와 ESP32 사이의 본 통신은 `SPI`를 우선 검토한다.
-4. ESP32의 Micro-USB는 전원, 펌웨어 업로드, UART 디버그용으로 남긴다.
+3. Raspberry Pi 5와 ESP32 사이의 MVP 통신은 우선 `Micro USB serial`로 검증한다.
+4. ESP32의 Micro-USB는 전원, 펌웨어 업로드, serial audio bridge에 사용한다.
 5. 주변음은 좌/우 `INMP441 I2S MEMS 마이크` 2개로 구성한다.
 6. 사용자 음성 마이크도 MVP에서는 `INMP441 I2S MEMS 마이크`를 우선 검토한다. `MAX9814 + ESP32 ADC` 구조는 잡음과 live 안정성 문제가 있어 보조 후보로 내린다.
 7. 출력은 `PCM5102A stereo DAC` 1개와 보유 중인 `PAM8403 stereo amp` 1개, `8Ω 3W 스피커` 2개를 사용한다.
@@ -25,6 +25,4 @@
 
 ## 코드
 
-- [ESP32 코드 폴더 안내](cods/README.md)
-- [Arduino IDE용 ESP32 Audio Bridge MVP 스케치](cods/esp32_audio_bridge_mvp/README.md)
-- [VS Code / PlatformIO용 ESP32 Audio Bridge MVP 프로젝트](cods/esp32_audio_bridge_platformio/README.md)
+- [ESP32 INMP441x3 USB Speaker Bridge 코드](cods/esp32_inmp3_usb_speaker_bridge_platformio/README.md)

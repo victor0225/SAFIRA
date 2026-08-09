@@ -28,10 +28,10 @@
 
 ## 업로드 코드
 
-- PlatformIO 프로젝트: `C:\Users\C\SAFIRA\_github_sync\cods\02-esp32s3-full-custom-inmp3-bridge_platformio`
+- 현재 별도 업로드 코드는 유지하지 않는다. 먼저 WROOM-32D 기준 코드 `C:\Users\C\SAFIRA\_github_sync\cods\esp32_inmp3_usb_speaker_bridge_platformio`로 오디오 경로를 검증하고, full custom PCB 제작 시점에 S3 핀맵으로 분기한다.
 - 기준 입력: INMP441 3개
 - 기준 출력: PCM5102A -> PAM8403 -> speaker 1개
-- USB 연결: ESP32-S3 native USB CDC
+- USB 연결: full custom PCB 제작 시 ESP32-S3 native USB CDC로 전환 예정
 
 관련 문서:
 

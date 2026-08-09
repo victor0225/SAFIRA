@@ -1,6 +1,6 @@
-# 1번 WROOM-32D Carrier INMP441x3 USB Speaker Bridge
+# ESP32 INMP441x3 USB Speaker Bridge
 
-ESP32-WROOM-32D 개발보드를 carrier PCB에 꽂아 쓰는 1번 보드용 PlatformIO 프로젝트다.
+지금 ESP32-WROOM-32D 개발보드에 올릴 기준 PlatformIO 프로젝트다.
 
 목표:
 
@@ -16,7 +16,7 @@ INMP441 주변음 L/R + INMP441 사용자 음성
 
 ## 핀맵
 
-| 기능 | ESP32 GPIO | carrier net | 연결 |
+| 기능 | ESP32 GPIO | net | 연결 |
 |---|---:|---|---|
 | 주변음 BCLK | GPIO26 | `MIC_BCLK` | ambient L/R INMP441 BCLK |
 | 주변음 WS/LRCLK | GPIO25 | `MIC_WS` | ambient L/R INMP441 WS |
@@ -36,7 +36,7 @@ INMP441 주변음 L/R + INMP441 사용자 음성
 | ambient R | 3V3 |
 | voice | GND |
 
-SEL/LR은 carrier PCB까지 끌고 오지 않고 마이크 모듈 쪽에서 고정한다.
+SEL/LR은 ESP32까지 끌고 오지 않고 마이크 모듈 쪽에서 고정한다.
 
 ## 오디오 packet
 
@@ -55,7 +55,7 @@ PC/Raspberry Pi가 ESP32로 보내는 `SPK0` packet은 8 kHz, 16-bit, 20 ms fram
 VS Code에서 이 폴더를 연다.
 
 ```text
-C:\Users\C\SAFIRA\_github_sync\cods\01-wroom32d-carrier-inmp3-bridge_platformio
+C:\Users\C\SAFIRA\_github_sync\cods\esp32_inmp3_usb_speaker_bridge_platformio
 ```
 
 PlatformIO에서 `Upload`를 실행한다. 기본 포트는 `COM3`이다.
@@ -65,22 +65,22 @@ PlatformIO에서 `Upload`를 실행한다. 기본 포트는 `COM3`이다.
 PlatformIO Monitor는 닫고 실행한다.
 
 ```powershell
-cd C:\Users\C\SAFIRA\_github_sync\cods\01-wroom32d-carrier-inmp3-bridge_platformio
-python tools\voice_loopback.py --port COM3 --seconds 20 --volume 0.01 --lowpass 2400 --output ambient --save carrier_inmp3.wav
+cd C:\Users\C\SAFIRA\_github_sync\cods\esp32_inmp3_usb_speaker_bridge_platformio
+python tools\voice_loopback.py --port COM3 --seconds 20 --volume 0.01 --lowpass 2400 --output ambient --save inmp3_loopback.wav
 ```
 
 사용자 voice만 스피커로 돌려보낼 때:
 
 ```powershell
-python tools\voice_loopback.py --port COM3 --seconds 20 --volume 0.01 --lowpass 2400 --output voice --save carrier_voice.wav
+python tools\voice_loopback.py --port COM3 --seconds 20 --volume 0.01 --lowpass 2400 --output voice --save voice_loopback.wav
 ```
 
 저장 파일:
 
 ```text
-carrier_inmp3_ambient_left.wav
-carrier_inmp3_ambient_right.wav
-carrier_inmp3_voice.wav
+inmp3_loopback_ambient_left.wav
+inmp3_loopback_ambient_right.wav
+inmp3_loopback_voice.wav
 ```
 
 ## 현재 유지한 안정 설정

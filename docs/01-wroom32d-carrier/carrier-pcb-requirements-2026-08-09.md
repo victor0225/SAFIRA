@@ -65,10 +65,10 @@ INMP441 주변음 L/R + INMP441 사용자 음성
 | audio/DAC WS/LRCLK | GPIO14 | `PIN_I2S_SPK_WS` |
 | PCM5102A DIN | GPIO22 | `PIN_I2S_SPK_DOUT` |
 
-기존 테스트 성공 코드 위치:
+현재 기준 코드 위치:
 
-- `C:\Users\C\SAFIRA\_github_sync\cods\esp32_voice_usb_speaker_bridge_platformio\src\main.cpp`
-- `C:\Users\C\SAFIRA\_github_sync\cods\esp32_voice_usb_speaker_bridge_platformio\README.md`
+- `C:\Users\C\SAFIRA\_github_sync\cods\esp32_inmp3_usb_speaker_bridge_platformio\src\main.cpp`
+- `C:\Users\C\SAFIRA\_github_sync\cods\esp32_inmp3_usb_speaker_bridge_platformio\README.md`
 
 ## 3번째 INMP441 clock/data 결정
 
@@ -110,7 +110,7 @@ carrier v1 pin 기준:
 
 ## 참고 출처
 
-- 기존 테스트 코드: `C:\Users\C\SAFIRA\_github_sync\cods\esp32_voice_usb_speaker_bridge_platformio\src\main.cpp`
+- 현재 기준 코드: `C:\Users\C\SAFIRA\_github_sync\cods\esp32_inmp3_usb_speaker_bridge_platformio\src\main.cpp`
 - Espressif ESP32-WROOM-32 datasheet: https://documentation.espressif.com/esp32-wroom-32_datasheet_en.html
 - Espressif ESP32 hardware design guidelines: https://documentation.espressif.com/esp-hardware-design-guidelines/en/latest/esp32/index.html
 - Espressif ESP-IDF I2S programming guide: https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/i2s.html

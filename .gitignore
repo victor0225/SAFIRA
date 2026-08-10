@@ -9,6 +9,7 @@
 **/__pycache__/
 prototype/cods/**/*.wav
 **/*.kicad_prl
+**/~*.kicad_pro.lck
 
 # Local nested Git snapshots; their useful layout files are copied to an archive.
 **/.history/

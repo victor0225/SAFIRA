@@ -1,0 +1,306 @@
+** Drc report for safira_mvp_module_carrier_url_layout.kicad_pcb **
+** Created on 2026-08-10T19:26:31 **
+** Report includes: Errors, Warnings **
+
+** Found 14 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: 기판 구성 제약 실크; warning
+    @(11.1320 mm, 12.3607 mm): Rectangle on Edge.Cuts
+    @(81.5000 mm, 16.0000 mm): PCB text 'SAFIRA 01 MVP URL MODULE CARRIER - COMPACT V2' on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: 기판 구성 제약 실크; warning
+    @(11.1320 mm, 12.3607 mm): Rectangle on Edge.Cuts
+    @(97.5000 mm, 54.2300 mm): PCB text 'SPK- NOT GND' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(73.8900 mm, 15.1500 mm): Rectangle of J_SPK_L on F.Silkscreen
+    @(77.5000 mm, 17.8000 mm): Reference field of J_PAM_MODULE
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(73.8900 mm, 15.1500 mm): Rectangle of J_SPK_L on F.Silkscreen
+    @(81.5000 mm, 16.0000 mm): PCB text 'SAFIRA 01 MVP URL MODULE CARRIER - COMPACT V2' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(81.1900 mm, 18.3500 mm): Rectangle of J_SPK_R_OPT on F.Silkscreen
+    @(81.5000 mm, 16.0000 mm): PCB text 'SAFIRA 01 MVP URL MODULE CARRIER - COMPACT V2' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(81.1900 mm, 18.3500 mm): Rectangle of J_SPK_R_OPT on F.Silkscreen
+    @(77.5000 mm, 17.8000 mm): Reference field of J_PAM_MODULE
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(83.6400 mm, 48.8500 mm): Rectangle of C_PCM_VIN_0U1 on F.Silkscreen
+    @(81.9600 mm, 48.7500 mm): Reference field of JP_DAC_VIN
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(81.5000 mm, 16.0000 mm): PCB text 'SAFIRA 01 MVP URL MODULE CARRIER - COMPACT V2' on F.Silkscreen
+    @(70.0000 mm, 16.5000 mm): PTH pad 2 [SPK_L_MINUS_NOT_GND] of J_SPK_L
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(81.5000 mm, 16.0000 mm): PCB text 'SAFIRA 01 MVP URL MODULE CARRIER - COMPACT V2' on F.Silkscreen
+    @(72.5400 mm, 16.5000 mm): PTH pad 1 [SPK_L_PLUS] of J_SPK_L
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(81.5000 mm, 16.0000 mm): PCB text 'SAFIRA 01 MVP URL MODULE CARRIER - COMPACT V2' on F.Silkscreen
+    @(82.5400 mm, 17.0000 mm): PTH pad 1 [SPK_R_PLUS] of J_SPK_R_OPT
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(81.5000 mm, 16.0000 mm): PCB text 'SAFIRA 01 MVP URL MODULE CARRIER - COMPACT V2' on F.Silkscreen
+    @(85.0800 mm, 17.0000 mm): PTH pad 2 [SPK_R_MINUS_NOT_GND] of J_SPK_R_OPT
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(77.5000 mm, 17.8000 mm): Reference field of J_PAM_MODULE
+    @(72.5400 mm, 16.5000 mm): PTH pad 1 [SPK_L_PLUS] of J_SPK_L
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(77.5000 mm, 17.8000 mm): Reference field of J_PAM_MODULE
+    @(82.5400 mm, 17.0000 mm): PTH pad 1 [SPK_R_PLUS] of J_SPK_R_OPT
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(81.9600 mm, 48.7500 mm): Reference field of JP_DAC_VIN
+    @(84.5400 mm, 48.0000 mm): Pad 1 [PCM_VIN] of C_PCM_VIN_0U1 on F.Cu
+
+** Found 58 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(79.0000 mm, 68.0000 mm): Pad 1 [5V_IN] of C_AMP_5V_0U1 on F.Cu
+    @(89.0000 mm, 68.0000 mm): Pad 1 [5V_IN] of C_AMP_5V_BULK on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(79.0000 mm, 68.0000 mm): Pad 1 [5V_IN] of C_AMP_5V_0U1 on F.Cu
+    @(81.9600 mm, 51.0000 mm): PTH pad 1 [5V_IN] of JP_DAC_VIN
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(82.2700 mm, 43.0000 mm): PTH pad 1 [5V_IN] of J_5V_IN
+    @(81.9600 mm, 51.0000 mm): PTH pad 1 [5V_IN] of JP_DAC_VIN
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(82.4600 mm, 38.0000 mm): PTH pad 4 [5V_IN] of J_PAM_MODULE
+    @(82.2700 mm, 43.0000 mm): PTH pad 1 [5V_IN] of J_5V_IN
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(15.4600 mm, 72.0000 mm): Pad 2 [GND] of R_AMB_SD_PD on F.Cu
+    @(15.4600 mm, 80.0000 mm): Pad 2 [GND] of C_MIC_3V3_0U1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(15.4600 mm, 80.0000 mm): Pad 2 [GND] of C_MIC_3V3_0U1 on F.Cu
+    @(25.4600 mm, 80.0000 mm): Pad 2 [GND] of C_MIC_3V3_1U on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(16.5000 mm, 21.0400 mm): PTH pad 2 [GND] of J_AMB_L
+    @(16.5000 mm, 39.0400 mm): PTH pad 2 [GND] of J_AMB_R
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(16.5000 mm, 39.0400 mm): PTH pad 2 [GND] of J_AMB_R
+    @(16.5000 mm, 57.0400 mm): PTH pad 2 [GND] of J_VOICE
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(16.5000 mm, 57.0400 mm): PTH pad 2 [GND] of J_VOICE
+    @(15.4600 mm, 72.0000 mm): Pad 2 [GND] of R_AMB_SD_PD on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(25.4600 mm, 72.0000 mm): Pad 2 [GND] of R_VOICE_SD_PD on F.Cu
+    @(25.4600 mm, 80.0000 mm): Pad 2 [GND] of C_MIC_3V3_1U on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(31.6000 mm, 50.9000 mm): PTH pad 14 [GND] of J2_ESP
+    @(16.5000 mm, 57.0400 mm): PTH pad 2 [GND] of J_VOICE
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(43.9200 mm, 82.1600 mm): PTH pad GND [GND] of J_PCM_MODULE
+    @(25.4600 mm, 80.0000 mm): Pad 2 [GND] of C_MIC_3V3_1U on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(57.0000 mm, 17.8800 mm): PTH pad 1 [GND] of J3_ESP
+    @(57.0000 mm, 33.1200 mm): PTH pad 7 [GND] of J3_ESP
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(57.0000 mm, 33.1200 mm): PTH pad 7 [GND] of J3_ESP
+    @(72.5400 mm, 38.0000 mm): PTH pad 2 [GND] of J_PAM_MODULE
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(62.4200 mm, 72.0000 mm): PTH pad G1 [GND] of J_PCM_MODULE
+    @(43.9200 mm, 82.1600 mm): PTH pad GND [GND] of J_PCM_MODULE
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(67.5000 mm, 72.0000 mm): PTH pad G2 [GND] of J_PCM_MODULE
+    @(62.4200 mm, 72.0000 mm): PTH pad G1 [GND] of J_PCM_MODULE
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(67.5000 mm, 72.0000 mm): PTH pad G2 [GND] of J_PCM_MODULE
+    @(72.0000 mm, 65.0000 mm): Pad 2 [GND] of C_PCM_VIN_10U on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(72.0000 mm, 65.0000 mm): Pad 2 [GND] of C_PCM_VIN_10U on F.Cu
+    @(81.0000 mm, 62.0000 mm): Pad 2 [GND] of R_AMP_INL_PD on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(72.5400 mm, 38.0000 mm): PTH pad 2 [GND] of J_PAM_MODULE
+    @(85.0000 mm, 38.0000 mm): PTH pad 5 [GND] of J_PAM_MODULE
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(81.0000 mm, 62.0000 mm): Pad 2 [GND] of R_AMP_INL_PD on F.Cu
+    @(81.0000 mm, 68.0000 mm): Pad 2 [GND] of C_AMP_5V_0U1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(84.5400 mm, 46.0000 mm): Pad 2 [GND] of C_PCM_VIN_0U1 on F.Cu
+    @(84.8100 mm, 43.0000 mm): PTH pad 2 [GND] of J_5V_IN
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(84.5400 mm, 46.0000 mm): Pad 2 [GND] of C_PCM_VIN_0U1 on F.Cu
+    @(81.0000 mm, 62.0000 mm): Pad 2 [GND] of R_AMP_INL_PD on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(85.0000 mm, 38.0000 mm): PTH pad 5 [GND] of J_PAM_MODULE
+    @(84.8100 mm, 43.0000 mm): PTH pad 2 [GND] of J_5V_IN
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(91.0000 mm, 62.0000 mm): Pad 2 [GND] of R_AMP_INR_PD on F.Cu
+    @(81.0000 mm, 62.0000 mm): Pad 2 [GND] of R_AMP_INL_PD on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(91.0000 mm, 68.0000 mm): Pad 2 [GND] of C_AMP_5V_BULK on F.Cu
+    @(91.0000 mm, 62.0000 mm): Pad 2 [GND] of R_AMP_INR_PD on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(30.9200 mm, 71.5000 mm): PTH pad 1 [DEV_3V3] of JP_3V3_SRC
+    @(31.6000 mm, 17.8800 mm): PTH pad 1 [DEV_3V3] of J2_ESP
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(13.4600 mm, 80.0000 mm): Pad 1 [3V3_AUDIO] of C_MIC_3V3_0U1 on F.Cu
+    @(23.4600 mm, 80.0000 mm): Pad 1 [3V3_AUDIO] of C_MIC_3V3_1U on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(16.5000 mm, 18.5000 mm): PTH pad 1 [3V3_AUDIO] of J_AMB_L
+    @(16.5000 mm, 36.5000 mm): PTH pad 1 [3V3_AUDIO] of J_AMB_R
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(16.5000 mm, 36.5000 mm): PTH pad 1 [3V3_AUDIO] of J_AMB_R
+    @(16.5000 mm, 54.5000 mm): PTH pad 1 [3V3_AUDIO] of J_VOICE
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(23.4600 mm, 80.0000 mm): Pad 1 [3V3_AUDIO] of C_MIC_3V3_1U on F.Cu
+    @(33.4600 mm, 71.5000 mm): PTH pad 2 [3V3_AUDIO] of JP_3V3_SRC
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(33.4600 mm, 71.5000 mm): PTH pad 2 [3V3_AUDIO] of JP_3V3_SRC
+    @(16.5000 mm, 54.5000 mm): PTH pad 1 [3V3_AUDIO] of J_VOICE
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(33.4600 mm, 71.5000 mm): PTH pad 2 [3V3_AUDIO] of JP_3V3_SRC
+    @(87.0400 mm, 54.5000 mm): Pad 2 [3V3_AUDIO] of R_PCM_XSMT_PU on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(87.0400 mm, 54.5000 mm): Pad 2 [3V3_AUDIO] of R_PCM_XSMT_PU on F.Cu
+    @(87.0400 mm, 51.0000 mm): PTH pad 3 [3V3_AUDIO] of JP_DAC_VIN
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(43.9200 mm, 84.7000 mm): PTH pad VIN [PCM_VIN] of J_PCM_MODULE
+    @(70.0000 mm, 65.0000 mm): Pad 1 [PCM_VIN] of C_PCM_VIN_10U on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(70.0000 mm, 65.0000 mm): Pad 1 [PCM_VIN] of C_PCM_VIN_10U on F.Cu
+    @(84.5000 mm, 51.0000 mm): PTH pad 2 [PCM_VIN] of JP_DAC_VIN
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(84.5000 mm, 51.0000 mm): PTH pad 2 [PCM_VIN] of JP_DAC_VIN
+    @(84.5400 mm, 48.0000 mm): Pad 1 [PCM_VIN] of C_PCM_VIN_0U1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(43.9200 mm, 77.0800 mm): PTH pad DIN [DAC_DIN] of J_PCM_MODULE
+    @(57.0000 mm, 22.9600 mm): PTH pad 3 [DAC_DIN] of J3_ESP
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(70.0400 mm, 72.0000 mm): PTH pad L [AMP_INL] of J_PCM_MODULE
+    @(79.0000 mm, 62.0000 mm): Pad 1 [AMP_INL] of R_AMP_INL_PD on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(79.0000 mm, 62.0000 mm): Pad 1 [AMP_INL] of R_AMP_INL_PD on F.Cu
+    @(70.0000 mm, 38.0000 mm): PTH pad 1 [AMP_INL] of J_PAM_MODULE
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(64.9600 mm, 72.0000 mm): PTH pad R [AMP_INR] of J_PCM_MODULE
+    @(89.0000 mm, 62.0000 mm): Pad 1 [AMP_INR] of R_AMP_INR_PD on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(89.0000 mm, 62.0000 mm): Pad 1 [AMP_INR] of R_AMP_INR_PD on F.Cu
+    @(75.0800 mm, 38.0000 mm): PTH pad 3 [AMP_INR] of J_PAM_MODULE
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(70.0000 mm, 16.5000 mm): PTH pad 2 [SPK_L_MINUS_NOT_GND] of J_SPK_L
+    @(70.0000 mm, 22.0000 mm): PTH pad 6 [SPK_L_MINUS_NOT_GND] of J_PAM_MODULE
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(72.5400 mm, 16.5000 mm): PTH pad 1 [SPK_L_PLUS] of J_SPK_L
+    @(72.5400 mm, 22.0000 mm): PTH pad 7 [SPK_L_PLUS] of J_PAM_MODULE
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(82.4600 mm, 22.0000 mm): PTH pad 8 [SPK_R_PLUS] of J_PAM_MODULE
+    @(82.5400 mm, 17.0000 mm): PTH pad 1 [SPK_R_PLUS] of J_SPK_R_OPT
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(85.0000 mm, 22.0000 mm): PTH pad 9 [SPK_R_MINUS_NOT_GND] of J_PAM_MODULE
+    @(85.0800 mm, 17.0000 mm): PTH pad 2 [SPK_R_MINUS_NOT_GND] of J_SPK_R_OPT
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(13.4600 mm, 72.0000 mm): Pad 1 [AMB_SD] of R_AMB_SD_PD on F.Cu
+    @(16.5000 mm, 46.6600 mm): PTH pad 5 [AMB_SD] of J_AMB_R
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(16.5000 mm, 28.6600 mm): PTH pad 5 [AMB_SD] of J_AMB_L
+    @(16.5000 mm, 46.6600 mm): PTH pad 5 [AMB_SD] of J_AMB_R
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(31.6000 mm, 28.0400 mm): PTH pad 5 [AMB_SD] of J2_ESP
+    @(16.5000 mm, 28.6600 mm): PTH pad 5 [AMB_SD] of J_AMB_L
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(16.5000 mm, 64.6600 mm): PTH pad 5 [VOICE_SD] of J_VOICE
+    @(23.4600 mm, 72.0000 mm): Pad 1 [VOICE_SD] of R_VOICE_SD_PD on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(31.6000 mm, 30.5800 mm): PTH pad 6 [VOICE_SD] of J2_ESP
+    @(16.5000 mm, 64.6600 mm): PTH pad 5 [VOICE_SD] of J_VOICE
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(16.5000 mm, 26.1200 mm): PTH pad 4 [MIC_WS] of J_AMB_L
+    @(16.5000 mm, 44.1200 mm): PTH pad 4 [MIC_WS] of J_AMB_R
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(16.5000 mm, 44.1200 mm): PTH pad 4 [MIC_WS] of J_AMB_R
+    @(31.6000 mm, 38.2000 mm): PTH pad 9 [MIC_WS] of J2_ESP
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(16.5000 mm, 23.5800 mm): PTH pad 3 [MIC_BCLK] of J_AMB_L
+    @(16.5000 mm, 41.5800 mm): PTH pad 3 [MIC_BCLK] of J_AMB_R
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(16.5000 mm, 41.5800 mm): PTH pad 3 [MIC_BCLK] of J_AMB_R
+    @(31.6000 mm, 40.7400 mm): PTH pad 10 [MIC_BCLK] of J2_ESP
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(16.5000 mm, 59.5800 mm): PTH pad 3 [AUD_BCLK] of J_VOICE
+    @(43.9200 mm, 74.5400 mm): PTH pad BCK [AUD_BCLK] of J_PCM_MODULE
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(31.6000 mm, 43.2800 mm): PTH pad 11 [AUD_BCLK] of J2_ESP
+    @(16.5000 mm, 59.5800 mm): PTH pad 3 [AUD_BCLK] of J_VOICE
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(16.5000 mm, 62.1200 mm): PTH pad 4 [AUD_WS] of J_VOICE
+    @(43.9200 mm, 79.6200 mm): PTH pad LCK [AUD_WS] of J_PCM_MODULE
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(31.6000 mm, 45.8200 mm): PTH pad 12 [AUD_WS] of J2_ESP
+    @(16.5000 mm, 62.1200 mm): PTH pad 4 [AUD_WS] of J_VOICE
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

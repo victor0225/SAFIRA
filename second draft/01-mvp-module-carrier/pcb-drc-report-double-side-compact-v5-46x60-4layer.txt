@@ -1,0 +1,66 @@
+** Drc report for safira_mvp_module_carrier_double_side_compact_v5_46x60_4layer.kicad_pcb **
+** Created on 2026-08-10T21:45:53 **
+** Report includes: Errors, Warnings **
+
+** Found 12 DRC violations **
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트  와 SPK_L_MINUS_NOT_GND)
+    Local override; error
+    @(50.4000 mm, 49.5600 mm): PTH pad 15 [<no net>] of J3_ESP
+    @(53.0000 mm, 49.5000 mm): Track [SPK_L_MINUS_NOT_GND] on In2.Cu, length 3.5000 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 SPK_L_PLUS 와 )
+    Local override; error
+    @(50.0000 mm, 60.0000 mm): Track [SPK_L_PLUS] on B.Cu, length 4.0000 mm
+    @(50.4000 mm, 59.7200 mm): PTH pad 19 [<no net>] of J3_ESP
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트  와 SPK_L_MINUS_NOT_GND)
+    Local override; error
+    @(50.4000 mm, 49.5600 mm): PTH pad 15 [<no net>] of J3_ESP
+    @(49.5000 mm, 49.5000 mm): Track [SPK_L_MINUS_NOT_GND] on In2.Cu, length 13.5000 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트  와 SPK_L_PLUS)
+    Local override; error
+    @(50.4000 mm, 52.1000 mm): PTH pad 16 [<no net>] of J3_ESP
+    @(53.0000 mm, 52.0400 mm): Track [SPK_L_PLUS] on B.Cu, length 3.0000 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트  와 SPK_L_PLUS)
+    Local override; error
+    @(50.4000 mm, 54.6400 mm): PTH pad 17 [<no net>] of J3_ESP
+    @(50.0000 mm, 52.0400 mm): Track [SPK_L_PLUS] on B.Cu, length 7.9600 mm
+[starved_thermal]: 불완전한 영역에 대한 열 방출 연결 (레이어 B.Cu, 고립된 섬에 연결된 3 스포크)
+    Local override; error
+    @(10.5000 mm, 10.5000 mm): Zone [GND] on B.Cu, priority 0
+    @(12.0000 mm, 68.0400 mm): PTH pad 2 [GND] of J_5V_IN
+[solder_mask_bridge]: 후면 솔더 마스크 조리개는 다른 네트를 가진 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(50.0000 mm, 52.0400 mm): Track [SPK_L_PLUS] on B.Cu, length 7.9600 mm
+    @(50.4000 mm, 52.1000 mm): PTH pad 16 [<no net>] of J3_ESP
+[solder_mask_bridge]: 후면 솔더 마스크 조리개는 다른 네트를 가진 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(50.0000 mm, 60.0000 mm): Track [SPK_L_PLUS] on B.Cu, length 4.0000 mm
+    @(50.4000 mm, 59.7200 mm): PTH pad 19 [<no net>] of J3_ESP
+[solder_mask_bridge]: 후면 솔더 마스크 조리개는 다른 네트를 가진 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(50.0000 mm, 52.0400 mm): Track [SPK_L_PLUS] on B.Cu, length 7.9600 mm
+    @(50.4000 mm, 54.6400 mm): PTH pad 17 [<no net>] of J3_ESP
+[solder_mask_bridge]: 후면 솔더 마스크 조리개는 다른 네트를 가진 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(53.0000 mm, 52.0400 mm): Track [SPK_L_PLUS] on B.Cu, length 3.0000 mm
+    @(50.4000 mm, 52.1000 mm): PTH pad 16 [<no net>] of J3_ESP
+[solder_mask_bridge]: 후면 솔더 마스크 조리개는 다른 네트를 가진 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(50.0000 mm, 52.0400 mm): Track [SPK_L_PLUS] on B.Cu, length 7.9600 mm
+    @(50.4000 mm, 57.1800 mm): PTH pad 18 [<no net>] of J3_ESP
+[solder_mask_bridge]: 후면 솔더 마스크 조리개는 다른 네트를 가진 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(50.0000 mm, 52.0400 mm): Track [SPK_L_PLUS] on B.Cu, length 7.9600 mm
+    @(50.4000 mm, 59.7200 mm): PTH pad 19 [<no net>] of J3_ESP
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

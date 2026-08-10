@@ -1,0 +1,277 @@
+** Drc report for safira_mvp_module_carrier_double_side_compact_v4_46x60_4layer.kicad_pcb **
+** Created on 2026-08-10T21:31:37 **
+** Report includes: Errors, Warnings **
+
+** Found 68 DRC violations **
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 SPK_L_MINUS_NOT_GND 와 )
+    Local override; error
+    @(54.5000 mm, 55.0000 mm): Track [SPK_L_MINUS_NOT_GND] on In2.Cu, length 11.5000 mm
+    @(50.4000 mm, 54.6400 mm): PTH pad 17 [<no net>] of J3_ESP
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(25.0000 mm, 41.9400 mm): Track [AUD_WS] on B.Cu, length 5.0000 mm
+    @(28.0000 mm, 67.5000 mm): Track [PCM_VIN] on B.Cu, length 51.0000 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 DEV_3V3 와 MIC_BCLK)
+    Local override; error
+    @(18.0000 mm, 27.0000 mm): PTH pad 1 [DEV_3V3] of JP_3V3_SRC
+    @(18.0000 mm, 19.0800 mm): Track [MIC_BCLK] on In2.Cu, length 17.7800 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트  와 SPK_L_PLUS)
+    Local override; error
+    @(50.4000 mm, 57.1800 mm): PTH pad 18 [<no net>] of J3_ESP
+    @(54.0000 mm, 57.0000 mm): Track [SPK_L_PLUS] on B.Cu, length 9.0000 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 VOICE_SD 와 )
+    Local override; error
+    @(23.0000 mm, 26.7000 mm): Track [VOICE_SD] on B.Cu, length 34.3000 mm
+    @(23.0800 mm, 27.0000 mm): PTH pad 3 [<no net>] of JP_3V3_SRC
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 GND 와 AUD_BCLK)
+    Local override; error
+    @(31.8400 mm, 16.5000 mm): PTH pad GND [GND] of J_PCM_MODULE
+    @(32.0000 mm, 39.4000 mm): Track [AUD_BCLK] on In2.Cu, length 22.9000 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 GND 와 5V_IN)
+    Local override; error
+    @(12.0000 mm, 68.0400 mm): PTH pad 2 [GND] of J_5V_IN
+    @(12.0000 mm, 69.0000 mm): Track [5V_IN] on B.Cu, length 23.0000 mm
+[clearance]: 공간거리 위반 ( 공간거리 0.2000 mm; 실제값 0.1300 mm)
+    Local override; error
+    @(23.0800 mm, 27.0000 mm): PTH pad 3 [<no net>] of JP_3V3_SRC
+    @(22.0000 mm, 24.1600 mm): Track [AMB_SD] on F.Cu, length 17.0000 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 AUD_BCLK 와 DAC_DIN)
+    Local override; error
+    @(32.0000 mm, 16.5000 mm): Track [AUD_BCLK] on In2.Cu, length 7.4600 mm
+    @(36.9200 mm, 16.5000 mm): PTH pad DIN [DAC_DIN] of J_PCM_MODULE
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 PCM_VIN 와 AUD_WS)
+    Local override; error
+    @(29.3000 mm, 16.5000 mm): PTH pad VIN [PCM_VIN] of J_PCM_MODULE
+    @(30.0000 mm, 41.9400 mm): Track [AUD_WS] on B.Cu, length 25.4400 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 3V3_AUDIO 와 PCM_VIN)
+    Local override; error
+    @(16.0000 mm, 66.0000 mm): Track [3V3_AUDIO] on In1.Cu, length 9.0800 mm
+    @(22.5400 mm, 66.0000 mm): PTH pad 2 [PCM_VIN] of JP_DAC_VIN
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 VOICE_SD 와 )
+    Local override; error
+    @(25.0000 mm, 26.7000 mm): Track [VOICE_SD] on B.Cu, length 2.0000 mm
+    @(23.0800 mm, 27.0000 mm): PTH pad 3 [<no net>] of JP_3V3_SRC
+[clearance]: 공간거리 위반 ( 공간거리 0.2000 mm; 실제값 0.1300 mm)
+    Local override; error
+    @(23.0800 mm, 27.0000 mm): PTH pad 3 [<no net>] of JP_3V3_SRC
+    @(22.0000 mm, 32.0000 mm): Track [AMB_SD] on F.Cu, length 7.8400 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 5V_IN 와 GND)
+    Local override; error
+    @(12.0000 mm, 65.5000 mm): Track [5V_IN] on B.Cu, length 3.5000 mm
+    @(12.0000 mm, 68.0400 mm): PTH pad 2 [GND] of J_5V_IN
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(23.0000 mm, 26.7000 mm): Track [VOICE_SD] on B.Cu, length 34.3000 mm
+    @(20.0000 mm, 34.3200 mm): Track [MIC_WS] on B.Cu, length 5.0000 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 PCM_VIN 와 AUD_WS)
+    Local override; error
+    @(29.3000 mm, 16.5000 mm): PTH pad VIN [PCM_VIN] of J_PCM_MODULE
+    @(30.0000 mm, 16.5000 mm): Track [AUD_WS] on B.Cu, length 4.3800 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 3V3_AUDIO 와 MIC_WS)
+    Local override; error
+    @(20.5400 mm, 27.0000 mm): PTH pad 2 [3V3_AUDIO] of JP_3V3_SRC
+    @(20.0000 mm, 21.6200 mm): Track [MIC_WS] on B.Cu, length 17.0000 mm
+[clearance]: 공간거리 위반 ( 공간거리 0.2000 mm; 실제값 0.0750 mm)
+    Local override; error
+    @(42.0000 mm, 23.5400 mm): PTH pad 2 [<no net>] of J_PCM_MODULE
+    @(48.0000 mm, 22.5000 mm): Track [DAC_DIN] on F.Cu, length 11.0800 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 SPK_L_PLUS 와 GND)
+    Local override; error
+    @(45.0000 mm, 65.0000 mm): PTH pad 1 [SPK_L_PLUS] of J_SPK_L
+    @(44.0000 mm, 64.0000 mm): Pad 2 [GND] of C_AMP_5V_BULK on F.Cu
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 GND 와 AMP_INL)
+    Local override; error
+    @(38.0000 mm, 49.5000 mm): Pad 2 [GND] of R_AMP_INL_PD on F.Cu
+    @(37.0000 mm, 49.5000 mm): PTH pad 1 [AMP_INL] of J_PAM_MODULE
+[starved_thermal]: 불완전한 영역에 대한 열 방출 연결 (레이어 F.Cu; 구역 최소 스포크 수 2; 실제 1)
+    Local override; error
+    @(10.5000 mm, 10.5000 mm): Zone [GND] on F.Cu, priority 0
+    @(44.0000 mm, 64.0000 mm): Pad 2 [GND] of C_AMP_5V_BULK on F.Cu
+[starved_thermal]: 불완전한 영역에 대한 열 방출 연결 (레이어 B.Cu; 구역 최소 스포크 수 2; 실제 1)
+    Local override; error
+    @(10.5000 mm, 10.5000 mm): Zone [GND] on B.Cu, priority 0
+    @(12.0000 mm, 68.0400 mm): PTH pad 2 [GND] of J_5V_IN
+[starved_thermal]: 불완전한 영역에 대한 열 방출 연결 (레이어 F.Cu; 구역 최소 스포크 수 2; 실제 1)
+    Local override; error
+    @(10.5000 mm, 10.5000 mm): Zone [GND] on F.Cu, priority 0
+    @(38.0000 mm, 49.5000 mm): Pad 2 [GND] of R_AMP_INL_PD on F.Cu
+[solder_mask_bridge]: 후면 솔더 마스크 조리개는 다른 네트를 가진 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(30.0000 mm, 41.9400 mm): Track [AUD_WS] on B.Cu, length 25.4400 mm
+    @(29.3000 mm, 16.5000 mm): PTH pad VIN [PCM_VIN] of J_PCM_MODULE
+[solder_mask_bridge]: 후면 솔더 마스크 조리개는 다른 네트를 가진 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(12.0000 mm, 65.5000 mm): Track [5V_IN] on B.Cu, length 3.5000 mm
+    @(12.0000 mm, 68.0400 mm): PTH pad 2 [GND] of J_5V_IN
+[solder_mask_bridge]: 후면 솔더 마스크 조리개는 다른 네트를 가진 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(23.0000 mm, 26.7000 mm): Track [VOICE_SD] on B.Cu, length 34.3000 mm
+    @(23.0800 mm, 27.0000 mm): PTH pad 3 [<no net>] of JP_3V3_SRC
+[solder_mask_bridge]: 후면 솔더 마스크 조리개는 다른 네트를 가진 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(30.0000 mm, 16.5000 mm): Track [AUD_WS] on B.Cu, length 4.3800 mm
+    @(31.8400 mm, 16.5000 mm): PTH pad GND [GND] of J_PCM_MODULE
+[solder_mask_bridge]: 후면 솔더 마스크 조리개는 다른 네트를 가진 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(12.0000 mm, 69.0000 mm): Track [5V_IN] on B.Cu, length 23.0000 mm
+    @(12.0000 mm, 68.0400 mm): PTH pad 2 [GND] of J_5V_IN
+[solder_mask_bridge]: 후면 솔더 마스크 조리개는 다른 네트를 가진 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(30.0000 mm, 16.5000 mm): Track [AUD_WS] on B.Cu, length 4.3800 mm
+    @(29.3000 mm, 16.5000 mm): PTH pad VIN [PCM_VIN] of J_PCM_MODULE
+[solder_mask_bridge]: 후면 솔더 마스크 조리개는 다른 네트를 가진 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(25.0000 mm, 26.7000 mm): Track [VOICE_SD] on B.Cu, length 2.0000 mm
+    @(23.0800 mm, 27.0000 mm): PTH pad 3 [<no net>] of JP_3V3_SRC
+[solder_mask_bridge]: 후면 솔더 마스크 조리개는 다른 네트를 가진 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(20.0000 mm, 21.6200 mm): Track [MIC_WS] on B.Cu, length 17.0000 mm
+    @(20.5400 mm, 27.0000 mm): PTH pad 2 [3V3_AUDIO] of JP_3V3_SRC
+[solder_mask_bridge]: 후면 솔더 마스크 조리개는 다른 네트를 가진 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(54.0000 mm, 57.0000 mm): Track [SPK_L_PLUS] on B.Cu, length 9.0000 mm
+    @(50.4000 mm, 57.1800 mm): PTH pad 18 [<no net>] of J3_ESP
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(44.0000 mm, 64.0000 mm): Pad 2 [GND] of C_AMP_5V_BULK on F.Cu
+    @(45.0000 mm, 65.0000 mm): PTH pad 1 [SPK_L_PLUS] of J_SPK_L
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(37.0000 mm, 49.5000 mm): PTH pad 1 [AMP_INL] of J_PAM_MODULE
+    @(38.0000 mm, 49.5000 mm): Pad 2 [GND] of R_AMP_INL_PD on F.Cu
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: 기판 구성 제약 실크; warning
+    @(56.0000 mm, 10.0000 mm): Segment on Edge.Cuts
+    @(52.5000 mm, 59.0000 mm): PCB text 'SPK- IS NOT GND' on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: 기판 구성 제약 실크; warning
+    @(10.0000 mm, 70.0000 mm): Segment on Edge.Cuts
+    @(12.0000 mm, 63.2500 mm): Reference field of J_5V_IN
+[text_height]: 텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.7500 mm)
+    Rule: 보드의 최대 실크 텍스트 높이 제한; warning
+    @(34.0000 mm, 68.2000 mm): PCB text 'TOP: ESP32 DEVKITC + INMP441 HARNESS' on F.Silkscreen
+[text_height]: 텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.7500 mm)
+    Rule: 보드의 최대 실크 텍스트 높이 제한; warning
+    @(52.5000 mm, 59.0000 mm): PCB text 'SPK- IS NOT GND' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(34.0000 mm, 68.2000 mm): PCB text 'TOP: ESP32 DEVKITC + INMP441 HARNESS' on F.Silkscreen
+    @(43.6500 mm, 63.6500 mm): Rectangle of J_SPK_L on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(41.1500 mm, 63.1000 mm): Rectangle of C_AMP_5V_BULK on F.Silkscreen
+    @(43.6500 mm, 63.6500 mm): Rectangle of J_SPK_L on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(52.5000 mm, 59.0000 mm): PCB text 'SPK- IS NOT GND' on F.Silkscreen
+    @(49.0500 mm, 12.6500 mm): Rectangle of J3_ESP on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(33.0000 mm, 11.8000 mm): PCB text 'SAFIRA MVP 01 | 4L DOUBLE-SIDE MODULE CARRIER | 46 x 60 mm' on F.Silkscreen
+    @(13.0000 mm, 11.7500 mm): Reference field of J_AMB_L
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(33.0000 mm, 11.8000 mm): PCB text 'SAFIRA MVP 01 | 4L DOUBLE-SIDE MODULE CARRIER | 46 x 60 mm' on F.Silkscreen
+    @(25.0000 mm, 11.7500 mm): Reference field of J2_ESP
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(28.1000 mm, 14.8500 mm): Rectangle of C_PCM_VIN_0U1 on F.Silkscreen
+    @(33.0000 mm, 11.8000 mm): PCB text 'SAFIRA MVP 01 | 4L DOUBLE-SIDE MODULE CARRIER | 46 x 60 mm' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(32.1000 mm, 14.8500 mm): Rectangle of C_PCM_VIN_10U on F.Silkscreen
+    @(33.0000 mm, 11.8000 mm): PCB text 'SAFIRA MVP 01 | 4L DOUBLE-SIDE MODULE CARRIER | 46 x 60 mm' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(33.0000 mm, 11.8000 mm): PCB text 'SAFIRA MVP 01 | 4L DOUBLE-SIDE MODULE CARRIER | 46 x 60 mm' on F.Silkscreen
+    @(50.4000 mm, 11.7500 mm): Reference field of J3_ESP
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(16.6500 mm, 25.6500 mm): Rectangle of JP_3V3_SRC on F.Silkscreen
+    @(23.6500 mm, 12.6500 mm): Rectangle of J2_ESP on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(37.1500 mm, 61.1000 mm): Rectangle of C_AMP_5V_0U1 on F.Silkscreen
+    @(37.0000 mm, 61.9600 mm): PTH pad 4 [5V_IN] of J_PAM_MODULE
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(41.1500 mm, 63.1000 mm): Rectangle of C_AMP_5V_BULK on F.Silkscreen
+    @(45.0000 mm, 65.0000 mm): PTH pad 1 [SPK_L_PLUS] of J_SPK_L
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(43.6500 mm, 63.6500 mm): Rectangle of J_SPK_L on F.Silkscreen
+    @(44.0000 mm, 64.0000 mm): Pad 2 [GND] of C_AMP_5V_BULK on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(34.0000 mm, 68.2000 mm): PCB text 'TOP: ESP32 DEVKITC + INMP441 HARNESS' on F.Silkscreen
+    @(45.0000 mm, 67.5400 mm): PTH pad 2 [SPK_L_MINUS_NOT_GND] of J_SPK_L
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(52.5000 mm, 59.0000 mm): PCB text 'SPK- IS NOT GND' on F.Silkscreen
+    @(50.4000 mm, 59.7200 mm): PTH pad 19 [<no net>] of J3_ESP
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(33.0000 mm, 11.8000 mm): PCB text 'SAFIRA MVP 01 | 4L DOUBLE-SIDE MODULE CARRIER | 46 x 60 mm' on F.Silkscreen
+    @(29.0000 mm, 12.0000 mm): Pad 2 [GND] of C_PCM_VIN_0U1 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(33.0000 mm, 11.8000 mm): PCB text 'SAFIRA MVP 01 | 4L DOUBLE-SIDE MODULE CARRIER | 46 x 60 mm' on F.Silkscreen
+    @(33.0000 mm, 12.0000 mm): Pad 2 [GND] of C_PCM_VIN_10U on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(23.6500 mm, 12.6500 mm): Rectangle of J2_ESP on F.Silkscreen
+    @(23.0800 mm, 27.0000 mm): PTH pad 3 [<no net>] of JP_3V3_SRC
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(35.1500 mm, 48.6000 mm): Rectangle of R_AMP_INL_PD on F.Silkscreen
+    @(37.0000 mm, 49.5000 mm): PTH pad 1 [AMP_INL] of J_PAM_MODULE
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(16.6500 mm, 25.6500 mm): Rectangle of JP_3V3_SRC on F.Silkscreen
+    @(25.0000 mm, 26.7000 mm): PTH pad 6 [VOICE_SD] of J2_ESP
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(39.0000 mm, 60.4500 mm): Reference field of C_AMP_5V_0U1
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(43.0000 mm, 62.4500 mm): Reference field of C_AMP_5V_BULK
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(27.4500 mm, 13.0000 mm): Reference field of C_PCM_VIN_0U1
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(20.0000 mm, 63.7500 mm): Reference field of JP_DAC_VIN
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(40.0000 mm, 53.0300 mm): Reference field of R_AMP_INR_PD
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(45.0000 mm, 62.7500 mm): Reference field of J_SPK_L
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(31.4500 mm, 13.0000 mm): Reference field of C_PCM_VIN_10U
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(37.0000 mm, 47.9500 mm): Reference field of R_AMP_INL_PD
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(12.0000 mm, 63.2500 mm): Reference field of J_5V_IN
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(57.2000 mm, 57.0000 mm): Reference field of J_PAM_MODULE
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(47.3200 mm, 18.1000 mm): Reference field of J_PCM_MODULE
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

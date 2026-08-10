@@ -1,0 +1,78 @@
+ERC report (2026-08-10T13:03:17, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(35.19 mm, 79.76 mm): Symbol U1 Pin 1 [5V/VIN, Passive, Line]
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(35.19 mm, 84.84 mm): Global Label 'DEV_3V3'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(35.19 mm, 95.00 mm): Global Label 'MIC_BCLK'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(35.19 mm, 100.08 mm): Global Label 'MIC_WS'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(35.19 mm, 105.16 mm): Global Label 'AMB_SD'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(35.19 mm, 110.24 mm): Global Label 'VOICE_SD'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(84.81 mm, 95.00 mm): Global Label 'USB_MICRO_DEVBOARD'
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(127.19 mm, 66.60 mm): Symbol U2 Pin 1 [CPVDD, Passive, Line]
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(176.81 mm, 66.60 mm): Global Label 'DAC_OUTL'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(176.81 mm, 71.68 mm): Global Label 'DAC_OUTR_TP'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(176.81 mm, 76.76 mm): Global Label 'DAC_CAPP'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(176.81 mm, 81.84 mm): Global Label 'DAC_CAPM'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(176.81 mm, 86.92 mm): Global Label 'DAC_VNEG'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(176.81 mm, 92.00 mm): Global Label 'DAC_LDOO'
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(213.19 mm, 70.14 mm): Symbol U3 Pin 4 [PVDD, Passive, Line]
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(213.19 mm, 80.30 mm): Global Label 'AMP_INL'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(213.19 mm, 85.38 mm): Global Label 'AMP_INR_UNUSED'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(213.19 mm, 90.46 mm): Global Label 'AMP_MUTE'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(213.19 mm, 95.54 mm): Global Label 'AMP_SHDN'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(213.19 mm, 100.62 mm): Global Label 'AMP_VREF'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(262.81 mm, 70.14 mm): Global Label 'SPK_PLUS'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(262.81 mm, 75.22 mm): Global Label 'SPK_MINUS_NOT_GND'
+
+ ** ERC messages: 22  Errors 0  Warnings 22
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

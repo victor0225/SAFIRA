@@ -1,0 +1,38 @@
+Designator,Comment,Footprint,Notes
+J_PWR,5V IN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,DNP/verify exact connector
+U_REG,TLV62569PDDCR,Package_TO_SOT_SMD:SOT-23-6,verify exact package
+F1,PTC/FUSE,Resistor_SMD:R_0603_1608Metric,
+CIN_REG,10uF,Capacitor_SMD:C_0603_1608Metric,
+COUT_REG,22uF,Capacitor_SMD:C_0603_1608Metric,
+R_FB_TOP,316k,Resistor_SMD:R_0603_1608Metric,
+R_FB_BOT,100k,Resistor_SMD:R_0603_1608Metric,
+R_EN,100k,Resistor_SMD:R_0603_1608Metric,
+R_PG,499k,Resistor_SMD:R_0603_1608Metric,
+L1,2.2uH,Resistor_SMD:R_0603_1608Metric,
+U_ESP,ESP32-S3-MINI-1-N8,RF_Module:ESP32-S3-MINI-1-N8_DRAFT,DRAFT footprint; replace with official before order
+J_USB,TYPE-C-31-M-31,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,placeholder; replace/verify TYPE-C-31-M-31
+U_ESD,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,verify exact package
+R_USB_DP,22R,Resistor_SMD:R_0603_1608Metric,
+R_USB_DN,22R,Resistor_SMD:R_0603_1608Metric,
+R_CC1,5.1k,Resistor_SMD:R_0603_1608Metric,
+R_CC2,5.1k,Resistor_SMD:R_0603_1608Metric,
+R_EN_ESP,10k,Resistor_SMD:R_0603_1608Metric,
+R_BOOT,10k,Resistor_SMD:R_0603_1608Metric,
+R_GPIO46,10k,Resistor_SMD:R_0603_1608Metric,
+J_AMB_L,AMB_L 5P,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,DNP/verify exact connector
+J_AMB_R,AMB_R 5P,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,DNP/verify exact connector
+J_VOICE,VOICE 5P,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,DNP/verify exact connector
+R_AMB_SD_PD,100k,Resistor_SMD:R_0603_1608Metric,
+R_VOICE_SD_PD,100k,Resistor_SMD:R_0603_1608Metric,
+U_PCM,PCM5102APWR,Package_SO:Texas_PW0020A_TSSOP-20_4.4x6.5mm_P0.65mm,verify TI PW package
+C_CAPP,2.2uF,Capacitor_SMD:C_0603_1608Metric,
+C_VNEG,2.2uF,Capacitor_SMD:C_0603_1608Metric,
+C_LDOO,1uF,Capacitor_SMD:C_0603_1608Metric,
+R_OUTL,470R,Resistor_SMD:R_0603_1608Metric,
+C_INL,1uF,Capacitor_SMD:C_0603_1608Metric,
+U_AMP,PAM8403DR-H,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,verify PAM8403DR-H package
+J_SPK,SPK OUT,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,DNP/verify exact connector
+C_VREF,1uF,Capacitor_SMD:C_0603_1608Metric,
+R_MUTE,100k,Resistor_SMD:R_0603_1608Metric,
+R_SHDN,100k,Resistor_SMD:R_0603_1608Metric,
+C_INR_UNUSED,1uF,Capacitor_SMD:C_0603_1608Metric,

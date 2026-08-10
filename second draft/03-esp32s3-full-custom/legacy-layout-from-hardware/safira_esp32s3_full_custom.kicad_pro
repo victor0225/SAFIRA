@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "version": 1,
+    "filename": "safira_esp32s3_full_custom.kicad_pro"
+  },
+  "name": "safira_esp32s3_full_custom",
+  "schematic": {
+    "drawing": {
+      "default_line_thickness": 6
+    },
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "71082ca8-3874-4502-b180-1559d5f41ce6",
+      "SAFIRA ESP32-S3-MINI Full Custom Schematic"
+    ]
+  ],
+  "text_variables": {}
+}

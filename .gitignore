@@ -3,3 +3,12 @@
 *.obj
 *.o
 
+# Local IDE, PlatformIO and captured audio artifacts
+**/.pio/
+**/.vscode/
+**/__pycache__/
+prototype/cods/**/*.wav
+**/*.kicad_prl
+
+# Local nested Git snapshots; their useful layout files are copied to an archive.
+**/.history/

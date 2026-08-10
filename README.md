@@ -1,28 +1,35 @@
-# SAFIRA Soohyun
+# SAFIRA
 
-방음 헤드셋 기반 ESP32 오디오 브릿지 조사 자료를 모아두는 저장소입니다.
+방음 헤드셋용 ESP32 오디오 브릿지의 프로토타입과 PCB 설계 자료를 정리한 저장소입니다.
 
-## 현재 결론
+## 현재 선택안
 
-1. 보유 중인 `ESP32-WROOM-32D` 1개를 우선 사용한다.
-2. 베이스 헤드셋은 `3M PELTOR Optime 105 / H10A`를 우선 구매 후보로 둔다.
-3. Raspberry Pi 5와 ESP32 사이의 MVP 통신은 우선 `Micro USB serial`로 검증한다.
-4. ESP32의 Micro-USB는 전원, 펌웨어 업로드, serial audio bridge에 사용한다.
-5. 주변음은 좌/우 `INMP441 I2S MEMS 마이크` 2개로 구성한다.
-6. 사용자 음성 마이크도 MVP에서는 `INMP441 I2S MEMS 마이크`를 우선 검토한다. `MAX9814 + ESP32 ADC` 구조는 잡음과 live 안정성 문제가 있어 보조 후보로 내린다.
-7. 출력은 `PCM5102A stereo DAC` 1개와 보유 중인 `PAM8403 stereo amp` 1개, `8Ω 3W 스피커` 2개를 사용한다.
-8. 전원은 5V 2A 보조배터리를 쓰되, PAM8403은 ESP32 5V 핀을 거치지 않고 배터리 5V에서 직접 분기한다.
+`second draft/01-mvp-module-carrier`의 V7이 현재 제작 우선안입니다.
 
-## 문서
+- ESP32-WROOM-32D 개발보드, PCM5102A 모듈, PAM8403 모듈은 소켓에 꽂아 사용
+- INMP441 3개는 헤드셋 쪽에 두고 5P 하네스 3개로 연결
+- PAM8403의 L/R을 각각 스피커 2개에 연결
+- 라즈베리파이와 ESP32는 개발보드의 Micro USB로 전원 및 USB serial audio를 연결
+- carrier 5V는 UPS의 별도 XH 2P 출력에서 받아 PCM/PAM에만 공급
 
-- [ESP32 오디오 브릿지 조사 및 배선안](docs/audio-bridge-plan.md)
-- [ESP32 오디오 브릿지 HTML 요약판](docs/audio-bridge-plan.html)
-- [2026-07-23 ESP32-헤드셋 기본 오디오 입출력 경로 MVP 초안](docs/mvp-audio-io-path-2026-07-23.md)
-- [2026-07-24 구매 및 구현 결정 정리](docs/purchase-and-integration-plan-2026-07-24.md)
-- [2026-07-13 오늘 한 일 정리](docs/today-summary-2026-07-13.md)
-- [2026-08-01 3마이크 WAV 녹음 실험 정리](docs/today-summary-2026-08-01.md)
-- [2026-08-05 live 오디오 브릿지 실험 및 INMP441 3개 결론](docs/today-summary-2026-08-05.md)
+## 폴더
 
-## 코드
+| 폴더 | 내용 |
+|---|---|
+| [prototype](prototype/README.md) | 기존 선 연결, ESP32 firmware, WAV 및 live loopback 실험 자료 |
+| [second draft](second%20draft/README.md) | PCB 제작을 위한 세 가지 설계안 |
 
-- [ESP32 INMP441x3 USB Speaker Bridge 코드](cods/esp32_inmp3_usb_speaker_bridge_platformio/README.md)
+## 설계안
+
+| 번호 | 폴더 | 역할 |
+|---|---|---|
+| 01 | [MVP module carrier](second%20draft/01-mvp-module-carrier/README.md) | 현재 테스트 성공한 모듈 배선을 가장 낮은 위험으로 PCB화 |
+| 02 | [WROOM-32D raw audio carrier](second%20draft/02-wroom32d-raw-audio-carrier/README.md) | ESP 개발보드는 소켓, PCM/PAM은 raw IC 직접 실장 |
+| 03 | [ESP32-S3 full custom](second%20draft/03-esp32s3-full-custom/README.md) | ESP32-S3, USB-C, 전원부, PCM/PAM까지 직접 실장 |
+
+## V7 빠른 확인
+
+- [V7 stereo carrier 기준](second%20draft/01-mvp-module-carrier/v7-stereo-carrier.md)
+- [V7 주변 부품 및 구매 링크](second%20draft/01-mvp-module-carrier/v7-parts-and-purchase-links.md)
+- [V7 KiCad PCB](second%20draft/01-mvp-module-carrier/safira_mvp_module_carrier_stereo_v7_49x68_4layer.kicad_pcb)
+- [V7 DRC report](second%20draft/01-mvp-module-carrier/pcb-drc-report-stereo-v7-49x68-4layer.txt)

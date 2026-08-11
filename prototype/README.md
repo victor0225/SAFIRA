@@ -27,3 +27,128 @@ INMP441 ambient L/R + INMP441 voice
 ```
 
 IDE 설정, `.pio`, `.vscode`, 녹음 WAV는 로컬 실험 산출물이라 Git에는 올리지 않는다.
+
+## 최종 프로토타입 배선
+
+이 배선은 현재 성공한 `esp32_inmp3_usb_speaker_bridge_platformio` 코드 기준이다. PCB 제작 전 선 연결로 다시 테스트할 때 이 표를 기준으로 본다.
+
+### 전체 연결 흐름
+
+```text
+INMP441 주변음 L/R + INMP441 사용자 음성
+-> ESP32-WROOM-32D
+-> Micro USB serial
+-> PC 또는 Raspberry Pi
+-> Micro USB serial
+-> ESP32-WROOM-32D
+-> PCM5102A
+-> PAM8403
+-> 좌/우 스피커
+```
+
+### ESP32와 INMP441 3개
+
+INMP441의 `SEL`은 ESP32까지 끌고 오지 않고, 각 마이크 모듈 쪽에서 `GND` 또는 `3V3`에 고정한다.
+
+| INMP441 | INMP441 pin | ESP32 / 전원 연결 | 설명 |
+|---|---|---|---|
+| 주변음 L | `VDD`, `3V` | ESP32 `3V3` | 마이크 전원 |
+| 주변음 L | `GND` | ESP32 `GND` | 공통 GND |
+| 주변음 L | `SCK`, `BCLK` | ESP32 `GPIO26` | 주변음 I2S0 BCLK |
+| 주변음 L | `WS`, `LRCLK` | ESP32 `GPIO25` | 주변음 I2S0 WS |
+| 주변음 L | `SD`, `DOUT` | ESP32 `GPIO34` | 주변음 shared data |
+| 주변음 L | `SEL`, `L/R` | `GND` | left slot |
+| 주변음 R | `VDD`, `3V` | ESP32 `3V3` | 마이크 전원 |
+| 주변음 R | `GND` | ESP32 `GND` | 공통 GND |
+| 주변음 R | `SCK`, `BCLK` | ESP32 `GPIO26` | 주변음 L과 공유 |
+| 주변음 R | `WS`, `LRCLK` | ESP32 `GPIO25` | 주변음 L과 공유 |
+| 주변음 R | `SD`, `DOUT` | ESP32 `GPIO34` | 주변음 L과 공유 |
+| 주변음 R | `SEL`, `L/R` | `3V3` | right slot |
+| 사용자 음성 | `VDD`, `3V` | ESP32 `3V3` | 마이크 전원 |
+| 사용자 음성 | `GND` | ESP32 `GND` | 공통 GND |
+| 사용자 음성 | `SCK`, `BCLK` | ESP32 `GPIO27` | voice/audio I2S1 BCLK |
+| 사용자 음성 | `WS`, `LRCLK` | ESP32 `GPIO14` | voice/audio I2S1 WS |
+| 사용자 음성 | `SD`, `DOUT` | ESP32 `GPIO35` | voice data |
+| 사용자 음성 | `SEL`, `L/R` | `GND` | 단일 마이크라 GND 고정 |
+
+`GPIO34`와 `GPIO35`는 ESP32 입력 전용 핀이므로 INMP441 `SD/DOUT` 입력으로 쓰기 좋다. `AMB_SD(GPIO34)`와 `VOICE_SD(GPIO35)`에는 10k 또는 100k pulldown을 GND로 걸어도 된다.
+
+### ESP32와 PCM5102A
+
+PCM5102A는 ESP32의 I2S 디지털 출력을 analog L/R로 바꾸는 DAC다. PAM8403에 바로 ESP32를 연결하지 않고, 반드시 `ESP32 -> PCM5102A -> PAM8403` 순서로 연결한다.
+
+| PCM5102A pin | 연결 |
+|---|---|
+| `VIN` | 외부 `5V` 또는 선택한 DAC 전원 |
+| `GND` | 공통 `GND` |
+| `BCK`, `BCLK` | ESP32 `GPIO27` |
+| `LCK`, `LRCK`, `RCK` | ESP32 `GPIO14` |
+| `DIN` | ESP32 `GPIO22` |
+| `SCK` | `GND`에 연결 또는 SCK solder bridge 납땜 |
+| `L`, `LOUT`, `LROUT` | PAM8403 `L` 입력 |
+| `R`, `ROUT` | PAM8403 `R` 입력 |
+| `G`, `AGND` | PAM8403 입력 `G` 또는 공통 `GND` |
+
+PCM5102A 모듈은 설정 납땜이 중요하다. 소리가 안 나면 이 부분을 먼저 본다.
+
+| PCM 설정 | 납땜/연결 기준 | 의미 |
+|---|---|---|
+| `H1L`, `FLT`, `1` | `L` 쪽, `GND` | normal filter |
+| `H2L`, `DEMP`, `2` | `L` 쪽, `GND` | de-emphasis off |
+| `H3L`, `XSMT`, `3` | `H` 쪽, `3V3` | unmute |
+| `H4L`, `FMT`, `4` | `L` 쪽, `GND` | I2S format |
+| `SCK bridge` | `SCK -> GND` | ESP32에서 별도 MCLK를 안 쓰는 3-wire I2S |
+
+위쪽 핀에 직접 선으로 처리한다면 `1 -> GND`, `2 -> GND`, `3 -> 3V3`, `4 -> GND`, `SCK -> GND`로 보면 된다. 다만 이번 프로토타입은 네가 말한 대로 PCM 모듈 자체에서 납땜 처리하는 것을 우선한다.
+
+### PCM5102A와 PAM8403
+
+| PCM5102A | PAM8403 | 설명 |
+|---|---|---|
+| `L`, `LOUT`, `LROUT` | `L` input | 왼쪽 analog 입력 |
+| `G`, `AGND` | `G` input | audio ground |
+| `R`, `ROUT` | `R` input | 오른쪽 analog 입력 |
+
+PAM8403의 입력 쪽 `L G R`은 analog 입력이다. 출력 쪽 `L+/L-`, `R+/R-`와 섞으면 안 된다.
+
+### PAM8403과 스피커 2개
+
+PAM8403은 BTL 출력이라 `L-`, `R-`가 GND가 아니다. 스피커의 `-` 표시는 amp의 음극 출력일 뿐이고, 공통 GND에 묶으면 안 된다.
+
+| PAM8403 | 연결 |
+|---|---|
+| `5V+` | 외부 5V 전원 `+` |
+| `5V-` | 외부 5V 전원 `-`, 공통 `GND` |
+| `L+` | 왼쪽 스피커 `+` |
+| `L-` | 왼쪽 스피커 `-`, GND 아님 |
+| `R+` | 오른쪽 스피커 `+` |
+| `R-` | 오른쪽 스피커 `-`, GND 아님 |
+
+### 전원과 GND
+
+ESP32는 PC 또는 Raspberry Pi와 연결한 Micro USB로 전원과 serial data를 같이 받는다. PAM8403은 스피커 전류가 커질 수 있으므로 ESP32 보드의 5V 핀에서 따지 말고 외부 5V 2A 또는 Raspberry Pi UPS의 별도 5V output에서 직접 받는 쪽을 기준으로 한다.
+
+```text
+PC 또는 Raspberry Pi USB
+-> ESP32 Micro USB
+
+외부 5V 2A 또는 Raspberry Pi UPS 5V OUT
+-> PAM8403 5V+
+-> PCM5102A VIN
+
+공통 GND
+-> ESP32 GND
+-> INMP441 3개 GND
+-> PCM5102A GND
+-> PAM8403 5V-
+```
+
+주의할 점은 `GND`는 모두 공통으로 묶되, PAM8403의 `L-`, `R-` 스피커 출력은 절대 GND에 묶지 않는 것이다.
+
+### 빠른 점검 순서
+
+1. 전원 넣기 전 `5V-GND`, `3V3-GND`가 쇼트가 아닌지 멀티미터로 확인한다.
+2. PCM5102A의 `SCK`, `H1L`, `H2L`, `H3L`, `H4L` 납땜 상태를 확인한다.
+3. ESP32 업로드 후 serial 로그에서 `ambient I2S0 pins: BCLK=26 WS=25 DIN=34`, `audio I2S1 full-duplex pins: BCLK=27 WS=14 DIN=35 DOUT=22`가 뜨는지 확인한다.
+4. `voice_loopback.py`로 INMP441 3개 입력과 스피커 출력을 확인한다.
+5. 스피커에서 고주파음이 나면 PAM8403 입력 `L/G/R`, 전원 GND, 볼륨, PCM 설정 납땜 순서로 확인한다.

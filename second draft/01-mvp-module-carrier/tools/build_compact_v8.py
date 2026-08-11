@@ -188,6 +188,10 @@ def build_layout() -> None:
     board = pcbnew.LoadBoard(str(SOURCE))
     nets = {str(name): net for name, net in board.GetNetsByName().items()}
     footprints = {fp.GetReference(): fp for fp in board.Footprints()}
+    pam = footprints["J_PAM_MODULE"]
+    for pad in pam.Pads():
+        if pad.GetNumber() in ("6", "7", "8", "9"):
+            pad.SetPosition(point(pcbnew.ToMM(pad.GetPosition().x), 34.4))
 
     # Alter pad offsets before KiCad's board mutation APIs are used. The later
     # footprint placement preserves these 2.50 mm relative pad positions.
@@ -244,10 +248,6 @@ def build_layout() -> None:
 
     place(footprints, "J_PCM_MODULE", 43.5, 15, 270, pcbnew.B_Cu)
     place(footprints, "J_PAM_MODULE", 57, 48, 270, pcbnew.B_Cu)
-    pam = footprints["J_PAM_MODULE"]
-    for pad_number in ["6", "7", "8", "9"]:
-        pad = pam.FindPadByNumber(pad_number)
-        pad.SetPosition(point(57.3, pcbnew.ToMM(pad.GetPosition().y)))
     place(footprints, "J_SPK_L", 43, 69, layer=pcbnew.F_Cu)
     place(footprints, "J_SPK_R", 54, 69, layer=pcbnew.F_Cu)
     place(footprints, "J_5V_IN", 12, 73)
@@ -329,10 +329,10 @@ def build_layout() -> None:
     via("AMP_INR", 36, 53.5)
 
     # PAM BTL output: the minus line is explicitly isolated from every GND net.
-    path("SPK_L_PLUS", "B", 1.0, [(57.3, 52.04), (57, 52.04), (57, 67), (43, 67), (43, 69)])
-    path("SPK_L_MINUS_NOT_GND", "I", 1.0, [(57.3, 49.5), (52, 49.5), (52, 72.7), (43, 72.7), (43, 71.5)])
-    path("SPK_R_PLUS", "F", 1.0, [(57.3, 61.96), (52, 61.96), (52, 68), (54, 68), (54, 69)])
-    path("SPK_R_MINUS_NOT_GND", "I", 1.0, [(57.3, 64.5), (57.5, 64.5), (57.5, 74.5), (54, 74.5), (54, 71.5)])
+    path("SPK_L_PLUS", "B", 1.0, [(57.6, 52.04), (57, 52.04), (57, 67), (43, 67), (43, 69)])
+    path("SPK_L_MINUS_NOT_GND", "I", 1.0, [(57.6, 49.5), (52, 49.5), (52, 72.7), (43, 72.7), (43, 71.5)])
+    path("SPK_R_PLUS", "F", 1.0, [(57.6, 61.96), (52, 61.96), (52, 68), (54, 68), (54, 69)])
+    path("SPK_R_MINUS_NOT_GND", "I", 1.0, [(57.6, 64.5), (57.5, 64.5), (57.5, 74.5), (54, 74.5), (54, 71.5)])
 
     pcbnew.SaveBoard(str(OUTPUT), board)
 

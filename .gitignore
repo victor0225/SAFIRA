@@ -13,3 +13,5 @@ prototype/cods/**/*.wav
 
 # Local nested Git snapshots; their useful layout files are copied to an archive.
 **/.history/
+# Local Word lock files
+**/~$*.docx

@@ -1,4 +1,4 @@
-﻿# 01 MVP Module Carrier
+# 01 MVP Module Carrier
 
 01번은 기존 양면/중간 후보를 보관하는 폴더다. 현재 제작 우선안은 `../04-rpi-stack-single-side-module-carrier`로 분리했다.
 
@@ -10,7 +10,7 @@
 
 ## 주의
 
-- 01번의 V8/V9는 PAM8403 실측 row spacing 18.3 mm 기준을 반영했지만, 최신 DRC 리포트상 주문 안전판이 아니다.
+- 01번의 V8/V9는 PAM8403 실측 row spacing 18.6 mm 기준을 반영했지만, 최신 DRC 리포트상 주문 안전판이 아니다.
 - 지금 바로 주문할 파일은 04번의 DRC 0 Gerber/Drill zip을 사용한다.
 - `SPK-`는 모든 후보에서 GND가 아니다.
 

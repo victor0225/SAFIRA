@@ -1,4 +1,4 @@
-﻿# 04 Raspberry Pi Stack Single-Side Module Carrier
+# 04 Raspberry Pi Stack Single-Side Module Carrier
 
 ## 역할
 
@@ -21,7 +21,7 @@
 | KiCad project | `safira_04_rpi_stack_single_side_85x56_4layer_DRC0.kicad_pro` |
 | DRC report | `pcb-drc-report-04-v10-85x56-4layer-drc0.txt` |
 | Gerber/Drill zip | `fabrication/v10-85x56-4layer-drc0/safira-04-v10-85x56-4layer-drc0-gerber-drill.zip` |
-| 1:1 print DOCX | `print-check/v10-85x56/SAFIRA_04_V10_85x56_1to1_module_fit_check_A4.docx` |
+| 1:1 print DOCX | `print-check/v10-85x56/SAFIRA_04_V10_85x56_18p6_1to1_module_fit_check_A4.docx` |
 | 구매/기간 문서 | `parts-order-time-estimate-2026-08-11.md` |
 | 제작 판단 메모 | `fabrication-decision-notes.md` |
 | generator | `tools/build_04_rpi_stack_single_side_85x56_4layer.py` |
@@ -38,7 +38,7 @@
 - [ ] A4 1:1 출력에서 ESP32 DevKitC 양쪽 header 위치가 맞는다.
 - [ ] PCM5102A module top-view 기준 `VIN GND LCK DIN BCK SCK` 세로열과 `1 2 3 4 5 G R G L` 가로열이 맞는다.
 - [ ] PAM8403 module top row `L- L+ R+ R-`, bottom row `L G R 5V+ 5V-` 위치가 맞는다.
-- [ ] PAM8403의 `5V-`와 `R-` pin 중심 간 세로 거리는 실측 기준 약 18.3 mm다.
+- [ ] PAM8403의 `5V-`와 `R-` pin 중심 간 세로 거리는 실측 기준 약 18.6 mm다.
 - [ ] speaker connector의 `SPK-`를 GND로 연결하지 않는다.
 - [ ] Raspberry Pi UPS의 별도 5V output을 carrier 5V input으로 연결한다.
 - [ ] ESP32 DevKitC 전원/데이터는 라즈베리파이와 연결한 Micro USB를 쓴다.

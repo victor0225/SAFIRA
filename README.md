@@ -1,4 +1,4 @@
-﻿# SAFIRA
+# SAFIRA
 
 방음 헤드셋용 ESP32 오디오 브릿지의 프로토타입과 PCB 설계 자료를 정리한 저장소입니다.
 
@@ -35,5 +35,5 @@
 - [04 KiCad PCB](second%20draft/04-rpi-stack-single-side-module-carrier/safira_04_rpi_stack_single_side_85x56_4layer_DRC0.kicad_pcb)
 - [04 DRC report](second%20draft/04-rpi-stack-single-side-module-carrier/pcb-drc-report-04-v10-85x56-4layer-drc0.txt)
 - [04 Gerber/Drill zip](second%20draft/04-rpi-stack-single-side-module-carrier/fabrication/v10-85x56-4layer-drc0/safira-04-v10-85x56-4layer-drc0-gerber-drill.zip)
-- [04 1:1 print check DOCX](second%20draft/04-rpi-stack-single-side-module-carrier/print-check/v10-85x56/SAFIRA_04_V10_85x56_1to1_module_fit_check_A4.docx)
+- [04 1:1 print check DOCX](second%20draft/04-rpi-stack-single-side-module-carrier/print-check/v10-85x56/SAFIRA_04_V10_85x56_18p6_1to1_module_fit_check_A4.docx)
 - [04 필요 물품, 예상 가격, 도착 기간](second%20draft/04-rpi-stack-single-side-module-carrier/parts-order-time-estimate-2026-08-11.md)

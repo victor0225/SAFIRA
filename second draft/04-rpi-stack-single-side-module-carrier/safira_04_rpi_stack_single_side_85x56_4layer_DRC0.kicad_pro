@@ -264,7 +264,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "safira_mvp_module_carrier_rpi_stack_single_side_v10_95x65_4layer.kicad_pro",
+    "filename": "safira_04_rpi_stack_single_side_85x56_4layer_DRC0.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -312,8 +312,8 @@
     "legacy_lib_list": [],
     "top_level_sheets": [
       {
-        "filename": "safira_mvp_module_carrier_rpi_stack_single_side_v10_95x65_4layer.kicad_sch",
-        "name": "safira_mvp_module_carrier_rpi_stack_single_side_v10_95x65_4layer",
+        "filename": "safira_04_rpi_stack_single_side_85x56_4layer_DRC0.kicad_sch",
+        "name": "safira_04_rpi_stack_single_side_85x56_4layer_DRC0",
         "uuid": "00000000-0000-0000-0000-000000000000"
       }
     ]

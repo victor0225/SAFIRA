@@ -1,56 +1,20 @@
 ** Drc report for safira_mvp_module_carrier_stereo_v8_55x74_4layer.kicad_pcb **
-** Created on 2026-08-11T21:18:58 **
+** Created on 2026-08-11T23:28:47 **
 ** Report includes: Errors, Warnings **
 
-** Found 15 DRC violations **
-[zones_intersect]: 구리 영역 교차 (교차하는 영역은 서로 다른 우선순위를 가져야 합니다)
+** Found 3 DRC violations **
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 SPK_R_PLUS 와 SPK_L_PLUS)
     Local override; error
-    @(7.5000 mm, 7.5000 mm): Zone [GND] on F.Cu, priority 0
-    @(7.5000 mm, 7.5000 mm): Zone [GND] on F.Cu, priority 0
-[zones_intersect]: 구리 영역 교차 (교차하는 영역은 서로 다른 우선순위를 가져야 합니다)
-    Local override; error
-    @(7.5000 mm, 7.5000 mm): Zone [GND] on In1.Cu, priority 0
-    @(7.5000 mm, 7.5000 mm): Zone [GND] on In1.Cu, priority 0
-[zones_intersect]: 구리 영역 교차 (교차하는 영역은 서로 다른 우선순위를 가져야 합니다)
-    Local override; error
-    @(7.5000 mm, 7.5000 mm): Zone [GND] on B.Cu, priority 0
-    @(7.5000 mm, 7.5000 mm): Zone [GND] on B.Cu, priority 0
-[isolated_copper]: Isolated copper fill
-    Local override; warning
-    @(7.5000 mm, 7.5000 mm): Zone [GND] on F.Cu, priority 0
-[isolated_copper]: Isolated copper fill
-    Local override; warning
-    @(7.5000 mm, 7.5000 mm): Zone [GND] on F.Cu, priority 0
-[isolated_copper]: Isolated copper fill
-    Local override; warning
-    @(7.5000 mm, 7.5000 mm): Zone [GND] on F.Cu, priority 0
-[isolated_copper]: Isolated copper fill
-    Local override; warning
-    @(7.5000 mm, 7.5000 mm): Zone [GND] on F.Cu, priority 0
-[isolated_copper]: Isolated copper fill
-    Local override; warning
-    @(7.5000 mm, 7.5000 mm): Zone [GND] on F.Cu, priority 0
-[isolated_copper]: Isolated copper fill
-    Local override; warning
-    @(7.5000 mm, 7.5000 mm): Zone [GND] on F.Cu, priority 0
-[isolated_copper]: Isolated copper fill
-    Local override; warning
-    @(7.5000 mm, 7.5000 mm): Zone [GND] on B.Cu, priority 0
-[isolated_copper]: Isolated copper fill
-    Local override; warning
-    @(7.5000 mm, 7.5000 mm): Zone [GND] on B.Cu, priority 0
-[isolated_copper]: Isolated copper fill
-    Local override; warning
-    @(7.5000 mm, 7.5000 mm): Zone [GND] on B.Cu, priority 0
-[isolated_copper]: Isolated copper fill
-    Local override; warning
-    @(7.5000 mm, 7.5000 mm): Zone [GND] on In1.Cu, priority 0
-[isolated_copper]: Isolated copper fill
-    Local override; warning
-    @(7.5000 mm, 7.5000 mm): Zone [GND] on In1.Cu, priority 0
-[isolated_copper]: Isolated copper fill
-    Local override; warning
-    @(7.5000 mm, 7.5000 mm): Zone [GND] on In1.Cu, priority 0
+    @(57.6000 mm, 61.9600 mm): PTH pad 8 [SPK_R_PLUS] of J_PAM_MODULE
+    @(57.0000 mm, 52.0400 mm): Track [SPK_L_PLUS] on B.Cu, length 14.9600 mm
+[solder_mask_bridge]: 후면 솔더 마스크 조리개는 다른 네트를 가진 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(57.0000 mm, 52.0400 mm): Track [SPK_L_PLUS] on B.Cu, length 14.9600 mm
+    @(57.6000 mm, 61.9600 mm): PTH pad 8 [SPK_R_PLUS] of J_PAM_MODULE
+[solder_mask_bridge]: 후면 솔더 마스크 조리개는 다른 네트를 가진 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(57.0000 mm, 52.0400 mm): Track [SPK_L_PLUS] on B.Cu, length 14.9600 mm
+    @(57.6000 mm, 64.5000 mm): PTH pad 9 [SPK_R_MINUS_NOT_GND] of J_PAM_MODULE
 
 ** Found 0 unconnected pads **
 

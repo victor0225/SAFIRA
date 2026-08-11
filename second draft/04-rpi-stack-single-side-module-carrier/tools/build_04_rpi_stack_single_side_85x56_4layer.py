@@ -1,4 +1,4 @@
-﻿r"""Generate the Raspberry Pi stack, single-module-side V10 carrier board.
+r"""Generate the Raspberry Pi stack, single-module-side V10 carrier board.
 
 Run with KiCad's bundled Python:
     "C:\Users\C\AppData\Local\Programs\KiCad\10.0\bin\python.exe" tools\\build_04_rpi_stack_single_side_85x56_4layer.py build
@@ -216,7 +216,7 @@ def add_pam8403_module(board, nets, x, y) -> pcbnew.FOOTPRINT:
     pitch = 2.54
     xs = [x + 1.38 + pitch * index for index in range(7)]
     y_top = y + 0.35
-    y_bottom = y_top + 18.3
+    y_bottom = y_top + 18.6
     pads = [
         ("L-", xs[0], y_top, nets["SPK_L_MINUS_NOT_GND"]),
         ("L+", xs[1], y_top, nets["SPK_L_PLUS"]),
@@ -374,8 +374,8 @@ def build_layout() -> None:
     path("DAC_DIN", "B", 0.25, [(42.4, 10.08), (48, 10.08), (48, 12.33), (53.5, 12.33)])
 
     # PCM and PAM power rails. Keep high-current 5 V paths short and away from speaker outputs.
-    path("5V_IN", "F", 1.0, [(82, 50), (82, 46), (74.08, 46), (74.08, 48.65)])
-    path("5V_IN", "F", 0.8, [(74.08, 48.65), (74.08, 50.5), (75, 50.5), (75, 52)])
+    path("5V_IN", "F", 1.0, [(82, 50), (82, 46), (74.08, 46), (74.08, 48.95)])
+    path("5V_IN", "F", 0.8, [(74.08, 48.95), (74.08, 50.5), (75, 50.5), (75, 52)])
     path("5V_IN", "B", 1.0, [(82, 50), (84, 50), (84, 55), (73, 55), (73, 53)])
     path("5V_IN", "B", 0.6, [(82, 50), (84, 50), (84, 55), (46, 55), (46, 49)])
     path("PCM_VIN", "B", 0.4, [(48.54, 49), (48.54, 24.5), (53.5, 24.5), (53.5, 19.95)])
@@ -383,11 +383,11 @@ def build_layout() -> None:
     path("PCM_VIN", "F", 0.3, [(57, 24), (61, 24)])
 
     # PCM analog outputs to PAM inputs. L/R avoid the PAM speaker-output pads.
-    path("AMP_INL", "G", 0.25, [(80.32, 6.5), (80.32, 23), (58, 23), (58, 48.65), (61.38, 48.65)])
-    path("AMP_INL", "F", 0.25, [(61.38, 48.65), (53, 48.65), (53, 52)])
-    path("AMP_INR", "F", 0.25, [(75.24, 6.5), (75.24, 25.5), (67, 25.5), (67, 48.65), (66.46, 48.65)])
+    path("AMP_INL", "G", 0.25, [(80.32, 6.5), (80.32, 23), (58, 23), (58, 48.95), (61.38, 48.95)])
+    path("AMP_INL", "F", 0.25, [(61.38, 48.95), (53, 48.95), (53, 52)])
+    path("AMP_INR", "F", 0.25, [(75.24, 6.5), (75.24, 25.5), (67, 25.5), (67, 48.95), (66.46, 48.95)])
     add_via(board, nets, "AMP_INR", 53.4, 54)
-    path("AMP_INR", "I", 0.25, [(66.46, 48.65), (66.46, 47.0), (53.4, 47.0), (53.4, 54)])
+    path("AMP_INR", "I", 0.25, [(66.46, 48.95), (66.46, 47.0), (53.4, 47.0), (53.4, 54)])
     path("AMP_INR", "F", 0.25, [(53.4, 54), (53, 54)])
     path("GND", "F", 0.3, [(55, 52), (55, 54)])
     path("GND", "F", 0.3, [(6, 36), (4.5, 36), (4.5, 27.5), (8, 27.5)])

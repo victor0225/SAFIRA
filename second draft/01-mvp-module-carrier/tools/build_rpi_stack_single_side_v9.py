@@ -216,7 +216,7 @@ def add_pam8403_module(board, nets, x, y) -> pcbnew.FOOTPRINT:
     pitch = 2.54
     xs = [x + 1.38 + pitch * index for index in range(7)]
     y_top = y + 0.35
-    y_bottom = y_top + 18.3
+    y_bottom = y_top + 18.6
     pads = [
         ("L-", xs[0], y_top, nets["SPK_L_MINUS_NOT_GND"]),
         ("L+", xs[1], y_top, nets["SPK_L_PLUS"]),

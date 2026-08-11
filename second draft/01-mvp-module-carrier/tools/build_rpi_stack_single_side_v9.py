@@ -1,4 +1,4 @@
-﻿r"""Generate the Raspberry Pi stack, single-module-side V9 carrier board.
+r"""Generate the Raspberry Pi stack, single-module-side V9 carrier board.
 
 Run with KiCad's bundled Python:
     "C:\Users\C\AppData\Local\Programs\KiCad\10.0\bin\python.exe" tools\build_rpi_stack_single_side_v9.py build
@@ -215,8 +215,8 @@ def add_pam8403_module(board, nets, x, y) -> pcbnew.FOOTPRINT:
         add_line(fp, dx1, dy1, dx2, dy2, pcbnew.F_Fab, 0.10)
     pitch = 2.54
     xs = [x + 1.38 + pitch * index for index in range(7)]
-    y_top = y + 2.65
-    y_bottom = y_top + 16.0
+    y_top = y + 0.35
+    y_bottom = y_top + 18.3
     pads = [
         ("L-", xs[0], y_top, nets["SPK_L_MINUS_NOT_GND"]),
         ("L+", xs[1], y_top, nets["SPK_L_PLUS"]),
@@ -387,10 +387,10 @@ def build_layout() -> None:
     path("AMP_INR", "B", 0.25, [(71.46, 47.65), (71.46, 45.5), (59, 45.5), (59, 46.5), (60, 46.5)])
 
     # PAM BTL speaker outputs. Speaker minus nets remain isolated from GND.
-    path("SPK_L_PLUS", "B", 1.0, [(68.92, 31.65), (68.92, 20), (81, 20), (81, 21.5)])
-    path("SPK_L_MINUS_NOT_GND", "I", 1.0, [(66.38, 31.65), (66.38, 25.5), (79, 25.5), (79, 24), (81, 24)])
-    path("SPK_R_PLUS", "B", 1.0, [(79.08, 31.65), (79.08, 37), (81, 37), (81, 39.5)])
-    path("SPK_R_MINUS_NOT_GND", "I", 1.0, [(81.62, 31.65), (83, 31.65), (83, 42), (81, 42)])
+    path("SPK_L_PLUS", "B", 1.0, [(68.92, 29.35), (68.92, 20), (81, 20), (81, 21.5)])
+    path("SPK_L_MINUS_NOT_GND", "I", 1.0, [(66.38, 29.35), (66.38, 25.5), (79, 25.5), (79, 24), (81, 24)])
+    path("SPK_R_PLUS", "B", 1.0, [(79.08, 29.35), (79.08, 37), (81, 37), (81, 39.5)])
+    path("SPK_R_MINUS_NOT_GND", "I", 1.0, [(81.62, 29.35), (83, 29.35), (83, 42), (81, 42)])
 
     pcbnew.SaveBoard(str(OUTPUT), board)
 
@@ -435,5 +435,3 @@ if __name__ == "__main__":
     else:
         add_ground_planes()
     print(OUTPUT)
-
-

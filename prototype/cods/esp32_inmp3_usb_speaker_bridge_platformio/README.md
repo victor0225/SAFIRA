@@ -83,6 +83,40 @@ inmp3_loopback_ambient_right.wav
 inmp3_loopback_voice.wav
 ```
 
+## Raspberry Pi PCM16 수신
+
+ESP32 펌웨어는 이미 3채널 `PCM16` raw frame을 USB serial로 보낸다. Raspberry Pi에서는 같은 Micro USB 케이블을 꽂고 아래처럼 받으면 된다.
+
+배선은 현재 성공한 배선 그대로 둔다. 추가로 연결할 선은 없고, ESP32에는 이 폴더의 펌웨어가 업로드되어 있으면 된다.
+
+```bash
+cd ~/SAFIRA/prototype/cods/esp32_inmp3_usb_speaker_bridge_platformio
+python3 -m pip install pyserial
+python3 tools/raspi_pcm16_stream.py --port /dev/ttyUSB0
+```
+
+녹음 파일을 같이 남길 때:
+
+```bash
+python3 tools/raspi_pcm16_stream.py --port /dev/ttyUSB0 --seconds 20 --save-prefix pi_capture
+```
+
+생성 파일:
+
+```text
+pi_capture_ambient_left.wav
+pi_capture_ambient_right.wav
+pi_capture_voice.wav
+```
+
+라즈베리에서 받은 값을 다시 ESP32 스피커로 돌려보낼 때:
+
+```bash
+python3 tools/raspi_pcm16_stream.py --port /dev/ttyUSB0 --speaker voice --volume 0.01
+```
+
+`--speaker none`은 입력만 받는 모드이고, `--speaker voice`, `ambient`, `mix`는 받은 PCM16 frame에서 해당 소리를 mono speaker packet으로 다시 보낸다. 나중에 AI 모델을 붙일 때는 `payload -> unpack_channels() -> AI 처리 -> write_speaker_packet()` 흐름에 모델 출력을 넣으면 된다.
+
 ## 현재 유지한 안정 설정
 
 | 항목 | 값 |

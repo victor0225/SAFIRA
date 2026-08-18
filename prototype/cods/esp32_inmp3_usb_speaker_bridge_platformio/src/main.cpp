@@ -6,13 +6,20 @@
 #include <freertos/task.h>
 #include <string.h>
 
+#include "audio_rate_bridge.h"
+
 #ifndef I2S_COMM_FORMAT_STAND_I2S
 #define I2S_COMM_FORMAT_STAND_I2S I2S_COMM_FORMAT_I2S
 #endif
 
 static constexpr uint32_t SERIAL_BAUD = 921600;
-static constexpr int SAMPLE_RATE_HZ = 8000;
-static constexpr size_t FRAME_SAMPLES = 160;
+// USB packets stay at 8 kHz. I2S1 runs at 16 kHz so PCM5102A can use its
+// documented 3-wire BCK clock range when SCK is tied low on the module.
+static constexpr int TRANSPORT_SAMPLE_RATE_HZ = 8000;
+static constexpr size_t TRANSPORT_FRAME_SAMPLES = 160;
+static constexpr int AUDIO_I2S_SAMPLE_RATE_HZ = 16000;
+static constexpr size_t AUDIO_I2S_FRAME_SAMPLES = 320;
+static constexpr size_t FRAME_SAMPLES = TRANSPORT_FRAME_SAMPLES;
 static constexpr size_t INPUT_CHANNELS = 3;
 
 static constexpr i2s_port_t I2S_AMB_PORT = I2S_NUM_0;
@@ -45,9 +52,12 @@ enum class InputMode {
   Fake,
 };
 
-static int32_t ambRaw[FRAME_SAMPLES * 2];
-static int32_t voiceRaw[FRAME_SAMPLES * 2];
-static int32_t stereoOut32[FRAME_SAMPLES * 2];
+static int32_t ambRaw[TRANSPORT_FRAME_SAMPLES * 2];
+static int32_t voiceRaw[AUDIO_I2S_FRAME_SAMPLES * 2];
+static int16_t voice16kPcm[AUDIO_I2S_FRAME_SAMPLES];
+static int16_t voice8kPcm[TRANSPORT_FRAME_SAMPLES];
+static int16_t speaker16kPcm[AUDIO_I2S_FRAME_SAMPLES];
+static int32_t stereoOut32[AUDIO_I2S_FRAME_SAMPLES * 2];
 static int16_t mic3Pcm[FRAME_SAMPLES * INPUT_CHANNELS];
 static int16_t silencePcm[FRAME_SAMPLES] = {};
 static uint8_t rxPacket[SPK_PACKET_BYTES];
@@ -105,16 +115,16 @@ static uint16_t readLe16(const uint8_t *src) {
   return static_cast<uint16_t>(src[0]) | (static_cast<uint16_t>(src[1]) << 8);
 }
 
-static i2s_config_t baseI2sConfig(i2s_mode_t mode) {
+static i2s_config_t baseI2sConfig(i2s_mode_t mode, int sampleRate, size_t dmaBufferSamples) {
   i2s_config_t config = {};
   config.mode = mode;
-  config.sample_rate = SAMPLE_RATE_HZ;
+  config.sample_rate = sampleRate;
   config.bits_per_sample = I2S_BITS_PER_SAMPLE_32BIT;
   config.channel_format = I2S_CHANNEL_FMT_RIGHT_LEFT;
   config.communication_format = I2S_COMM_FORMAT_STAND_I2S;
   config.intr_alloc_flags = ESP_INTR_FLAG_LEVEL1;
   config.dma_buf_count = 4;
-  config.dma_buf_len = FRAME_SAMPLES;
+  config.dma_buf_len = dmaBufferSamples;
   config.use_apll = false;
   config.tx_desc_auto_clear = true;
   config.fixed_mclk = 0;
@@ -122,7 +132,10 @@ static i2s_config_t baseI2sConfig(i2s_mode_t mode) {
 }
 
 static void configureAmbientI2s() {
-  i2s_config_t config = baseI2sConfig(static_cast<i2s_mode_t>(I2S_MODE_MASTER | I2S_MODE_RX));
+  i2s_config_t config = baseI2sConfig(
+      static_cast<i2s_mode_t>(I2S_MODE_MASTER | I2S_MODE_RX),
+      TRANSPORT_SAMPLE_RATE_HZ,
+      TRANSPORT_FRAME_SAMPLES);
 
   i2s_pin_config_t pins = {};
   pins.bck_io_num = PIN_AMB_BCLK;
@@ -136,7 +149,10 @@ static void configureAmbientI2s() {
 }
 
 static void configureAudioI2s() {
-  i2s_config_t config = baseI2sConfig(static_cast<i2s_mode_t>(I2S_MODE_MASTER | I2S_MODE_TX | I2S_MODE_RX));
+  i2s_config_t config = baseI2sConfig(
+      static_cast<i2s_mode_t>(I2S_MODE_MASTER | I2S_MODE_TX | I2S_MODE_RX),
+      AUDIO_I2S_SAMPLE_RATE_HZ,
+      AUDIO_I2S_FRAME_SAMPLES);
 
   i2s_pin_config_t pins = {};
   pins.bck_io_num = PIN_AUD_BCLK;
@@ -149,12 +165,12 @@ static void configureAudioI2s() {
   failFast("i2s_zero_dma_buffer audio", i2s_zero_dma_buffer(I2S_AUD_PORT));
 }
 
-static size_t readI2sFrame(i2s_port_t port, int32_t *buffer) {
+static size_t readI2sFrame(i2s_port_t port, int32_t *buffer, size_t frameSamples) {
   size_t bytesRead = 0;
   const esp_err_t err = i2s_read(
       port,
       buffer,
-      FRAME_SAMPLES * 2 * sizeof(int32_t),
+      frameSamples * 2 * sizeof(int32_t),
       &bytesRead,
       pdMS_TO_TICKS(100));
   if (err != ESP_OK || bytesRead == 0) {
@@ -171,18 +187,23 @@ static void readInputFrame() {
     return;
   }
 
-  const size_t ambFrames = readI2sFrame(I2S_AMB_PORT, ambRaw);
-  const size_t voiceFrames = readI2sFrame(I2S_AUD_PORT, voiceRaw);
+  const size_t ambFrames = readI2sFrame(I2S_AMB_PORT, ambRaw, TRANSPORT_FRAME_SAMPLES);
+  const size_t voiceFrames = readI2sFrame(I2S_AUD_PORT, voiceRaw, AUDIO_I2S_FRAME_SAMPLES);
   if (voiceFrames > 0) {
     ++voiceFramesRead;
   }
 
+  memset(voice16kPcm, 0, sizeof(voice16kPcm));
+  for (size_t i = 0; i < voiceFrames && i < AUDIO_I2S_FRAME_SAMPLES; ++i) {
+    voice16kPcm[i] = scaleI2sMicSample(voiceRaw[i * 2]);
+  }
+  safira::downsample2x(voice16kPcm, voice8kPcm, TRANSPORT_FRAME_SAMPLES);
+
   for (size_t i = 0; i < FRAME_SAMPLES; ++i) {
     const bool hasAmb = i < ambFrames;
-    const bool hasVoice = i < voiceFrames;
     mic3Pcm[(i * INPUT_CHANNELS) + 0] = hasAmb ? scaleI2sMicSample(ambRaw[(i * 2) + 0]) : 0;
     mic3Pcm[(i * INPUT_CHANNELS) + 1] = hasAmb ? scaleI2sMicSample(ambRaw[(i * 2) + 1]) : 0;
-    mic3Pcm[(i * INPUT_CHANNELS) + 2] = hasVoice ? scaleI2sMicSample(voiceRaw[(i * 2) + 0]) : 0;
+    mic3Pcm[(i * INPUT_CHANNELS) + 2] = voice8kPcm[i];
   }
 }
 
@@ -263,8 +284,9 @@ static void readAvailableSpeakerBytes() {
 }
 
 static void writeSpeakerFrame(const int16_t *mono) {
-  for (size_t i = 0; i < FRAME_SAMPLES; ++i) {
-    const int32_t sample32 = static_cast<int32_t>(mono[i]) << 16;
+  safira::duplicate2x(mono, speaker16kPcm, TRANSPORT_FRAME_SAMPLES);
+  for (size_t i = 0; i < AUDIO_I2S_FRAME_SAMPLES; ++i) {
+    const int32_t sample32 = static_cast<int32_t>(speaker16kPcm[i]) << 16;
     stereoOut32[(i * 2) + 0] = sample32;
     stereoOut32[(i * 2) + 1] = sample32;
   }
@@ -350,6 +372,7 @@ void setup() {
   Serial.print(PIN_VOICE_DIN);
   Serial.print(" DOUT=");
   Serial.println(PIN_DAC_DOUT);
+  Serial.println("USB PCM16: 8 kHz, 160 samples/20 ms; I2S1 DAC/voice: 16 kHz.");
   Serial.println("Send START to begin binary audio.");
   Serial.println("READY");
 }

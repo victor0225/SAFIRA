@@ -173,7 +173,9 @@ def add_pcm5102a_module(board, nets, x, y) -> pcbnew.FOOTPRINT:
     ]:
         add_line(fp, dx1, dy1, dx2, dy2, pcbnew.F_Fab, 0.10)
     input_pins = [
-        ("SCK", 1.5, 2.25, None),
+        # PCM5102A uses the documented 3-wire clock mode when SCK is held low.
+        # Pads 1-5 remain intentionally unconnected for the module's own setup.
+        ("SCK", 1.5, 2.25, nets["GND"]),
         ("BCK", 1.5, 4.79, nets["AUD_BCLK"]),
         ("DIN", 1.5, 7.33, nets["DAC_DIN"]),
         ("LCK", 1.5, 9.87, nets["AUD_WS"]),
@@ -327,6 +329,7 @@ def build_layout() -> None:
     place(footprints, "C_PCM_VIN_10U", 61.0, 23.0, 90, pcbnew.F_Cu)
     place(footprints, "C_AMP_5V_0U1", 76.0, 52.0, layer=pcbnew.F_Cu)
     footprints["C_AMP_5V_0U1"].SetReference("C_AMP_5V_1U")
+    footprints["C_AMP_5V_0U1"].SetValue("1uF 10V X7R 0805")
     footprints["C_AMP_5V_1U"] = footprints.pop("C_AMP_5V_0U1")
     add_radial_capacitor(board, nets, "C_AMP_5V_100U", "100uF 16V radial 5mm", 73.0, 53.0)
     place(footprints, "R_AMP_INL_PD", 54.0, 52.0, layer=pcbnew.F_Cu)
@@ -339,7 +342,7 @@ def build_layout() -> None:
     add_board_note(board, "5V IN + -", 78.5, 47.5, size=0.8)
     add_board_note(board, "L SPK + -", 78.5, 21.5, size=0.8)
     add_board_note(board, "R SPK + -", 78.5, 34.5, size=0.8)
-    add_board_note(board, "SPK- NOT GND", 72.0, 55.0, size=0.8)
+    add_board_note(board, "SPK- NOT GND", 72.0, 55.0, size=1.0)
     add_board_note(board, "PCM5102A", 68.0, 24.5, size=0.8)
     add_board_note(board, "PAM8403", 69.0, 28.0, size=0.8)
     layers = {"F": pcbnew.F_Cu, "G": pcbnew.In1_Cu, "I": pcbnew.In2_Cu, "B": pcbnew.B_Cu}

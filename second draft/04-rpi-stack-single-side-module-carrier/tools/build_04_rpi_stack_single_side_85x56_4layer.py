@@ -254,13 +254,14 @@ def add_radial_capacitor(board, nets, ref, value, x, y) -> None:
 def add_mounting_hole(board, ref, x, y) -> None:
     fp = pcbnew.FOOTPRINT(board)
     fp.SetReference(ref)
-    fp.SetValue("Raspberry Pi M2.5/M3 clearance 3.2mm")
+    # M2 hardware needs a clearance hole, not a tight 2.0 mm nominal hole.
+    fp.SetValue("Raspberry Pi M2 clearance 2.2mm")
     fp.SetLayer(pcbnew.F_Cu)
     pad = pcbnew.PAD(fp)
     pad.SetAttribute(pcbnew.PAD_ATTRIB_NPTH)
     pad.SetShape(pcbnew.PAD_SHAPE_CIRCLE)
-    pad.SetSize(point(3.2, 3.2))
-    pad.SetDrillSize(point(3.2, 3.2))
+    pad.SetSize(point(2.2, 2.2))
+    pad.SetDrillSize(point(2.2, 2.2))
     pad.SetPosition(point(x, y))
     pad.SetLayerSet(pcbnew.LSET.AllCuMask())
     fp.Add(pad)

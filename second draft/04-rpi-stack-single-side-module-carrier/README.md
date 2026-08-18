@@ -7,9 +7,9 @@
 ## 핵심 결정
 
 - 보드 외형: 85 x 56 mm
-- 고정 구멍: Raspberry Pi mounting hole 패턴 58 x 49 mm
+- 고정 구멍: Raspberry Pi mounting hole 패턴 58 x 49 mm, M2 clearance 2.2 mm NPTH
 - 실장 방향: ESP32, PCM, PAM, 저항, 커패시터, 커넥터는 모두 front 한 면 기준
-- 현재 주문 안전판: 4-layer DRC 0 파일. 2026-08-18에 DRC와 Gerber/Drill export를 다시 확인했다.
+- 현재 주문 안전판: 4-layer DRC 0 파일. 2026-08-19 M2 2.2 mm 고정홀 수정 후 DRC와 Gerber/Drill export를 다시 확인했다.
 - 2-layer 판단: 기능상 4층이 필수는 아니다. 다만 현재 85 x 56 mm 배치에서 2-layer route는 충돌은 정리됐지만 KiCad zone/unconnected 검토가 남아 있어 주문 파일로는 보류한다.
 - `SPK-`는 GND가 아니다. `SPK_L_MINUS_NOT_GND`, `SPK_R_MINUS_NOT_GND` net으로 분리한다.
 
@@ -19,9 +19,9 @@
 |---|---|
 | KiCad board, 주문 안전판 | `safira_04_rpi_stack_single_side_85x56_4layer_DRC0.kicad_pcb` |
 | KiCad project | `safira_04_rpi_stack_single_side_85x56_4layer_DRC0.kicad_pro` |
-| DRC report | `pcb-drc-report-04-v10-85x56-4layer-drc0.txt` |
-| Gerber/Drill zip, 2026-08-18 재검증본 | `fabrication/v10-85x56-4layer-drc0-2026-08-18/safira-04-v10-85x56-4layer-drc0-2026-08-18-gerber-drill.zip` |
-| 1:1 print DOCX | `print-check/v10-85x56/SAFIRA_04_V10_85x56_18p6_1to1_module_fit_check_A4.docx` |
+| DRC report, M2 수정본 | `pcb-drc-report-04-v11-m2-85x56-4layer-drc0.txt` |
+| Gerber/Drill zip, M2 수정본 | `fabrication/v11-m2-85x56-4layer-drc0-2026-08-19/safira-04-v11-m2-85x56-4layer-drc0-2026-08-19-gerber-drill.zip` |
+| 1:1 print DOCX, M2 수정본 | `print-check/v11-m2-85x56/SAFIRA_04_V11_85x56_M2_1to1_module_fit_check_A4.docx` |
 | 구매/기간 문서 | `parts-order-time-estimate-2026-08-11.md` |
 | 제작 판단 메모 | `fabrication-decision-notes.md` |
 | generator | `tools/build_04_rpi_stack_single_side_85x56_4layer.py` |
@@ -36,6 +36,7 @@
 ## 제작 전 확인
 
 - [ ] A4 1:1 출력에서 ESP32 DevKitC 양쪽 header 위치가 맞는다.
+- [ ] Raspberry Pi stack 고정 나사가 네 모서리 2.2 mm PCB hole을 무리 없이 통과한다.
 - [ ] PCM5102A module top-view 기준 `VIN GND LCK DIN BCK SCK` 세로열과 `1 2 3 4 5 G R G L` 가로열이 맞는다.
 - [ ] PCM5102A의 `SCK` socket pad는 GND에 연결된다. `1~5` pad는 module 실물에서 용도를 확인하기 전까지 carrier에서 연결하지 않는다.
 - [ ] PAM8403 module top row `L- L+ R+ R-`, bottom row `L G R 5V+ 5V-` 위치가 맞는다.

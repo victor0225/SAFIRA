@@ -19,6 +19,17 @@ v4는 현재 성공한 ESP32-WROOM-32D, INMP441 3개, PCM5102A, PAM8403 점퍼�
 | speaker negative | GND와 분리 | PAM8403 BTL 출력의 `L-`, `R-`는 증폭 출력이다. |
 | Raspberry Pi 고정홀 | 2.2 mm NPTH | M2 screw가 통과할 조립 여유를 둔다. |
 
+## 결정 기록: PCM 설정 High source (2026-08-19)
+
+**확정: B.** PCM 설정 pin `3`은 carrier `3V3_AUDIO`에 연결하고, `1/2/4`는 GND(L)에 연결한다. `5`는 연결하지 않는다.
+
+| 선택지 | 내용 | 근거 상태 | 판단 |
+|---|---|---|---|
+| A | `3 -> module pin 5` | 문서상 pin `5`는 `A3V3`이며 rear H rail은 `D3.3V`이다. 두 rail이 같은 net이라는 증거가 없다. | 보류 |
+| B | `3 -> carrier 3V3_AUDIO` | 현재 성공한 배선의 H=3.3V, L=GND를 그대로 재현한다. 정확한 module schematic도 rear H rail을 `D3.3V`로 표시한다. | 확정 |
+
+따라서 carrier는 일반적인 "module-local rail을 쓰는 편이 낫다"는 추정보다, 현재 검증된 배선과 module의 실제 rail 구분을 우선한다. 이 선택은 v12 PCB, DRC report, Gerber에 반영돼 있다.
+
 ## 검증된 net 기준
 
 | 경로 | net / 연결 |

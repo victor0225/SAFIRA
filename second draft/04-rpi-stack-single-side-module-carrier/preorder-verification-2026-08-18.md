@@ -13,7 +13,7 @@ v4는 현재 성공한 ESP32-WROOM-32D, INMP441 3개, PCM5102A, PAM8403 점퍼�
 | USB PCM16 transport | 8 kHz, 160 samples, mono speaker return | 현재 ESP32-라즈베리 live serial protocol을 유지한다. |
 | PCM5102A/voice I2S1 | 16 kHz, 320 samples | PCM5102A 3-wire clock 조건을 맞추면서 transport 규격을 바꾸지 않는다. |
 | PCM `SCK` | GND | external system clock 없이 3-wire mode로 사용한다. |
-| PCM `1~5` | `1/2/4=GND`, `3=5(A3V3)` | `5`는 PCM module 자체의 3.3V rail이다. carrier의 5V에 연결하지 않는다. |
+| PCM `1~5` | `1/2/4=GND(L)`, `3=carrier 3V3(H)` | 현재 성공 배선을 PCB로 옮긴다. `5`는 연결하지 않는다. |
 | PAM 5V bulk | 100uF 16V | 출력 변화 시 5V rail 흔들림을 줄인다. |
 | PAM 5V decoupling | 1uF 10V X7R 0805 | PAM 가까이의 고주파 전원 잡음을 낮춘다. |
 | speaker negative | GND와 분리 | PAM8403 BTL 출력의 `L-`, `R-`는 증폭 출력이다. |
@@ -49,14 +49,14 @@ Drill export: success
 1. A4 1:1 출력물에서 ESP32 DevKitC, PCM5102A, PAM8403의 모든 header hole 중심이 실제 module과 일치하는지 확인한다. Raspberry Pi stack의 M2 screw가 네 모서리 2.2 mm hole을 모두 통과하는지 확인한다.
 2. PCM5102A `VIN GND LCK DIN BCK SCK`와 `1 2 3 4 5 G R G L`의 방향은 module 윗면 기준 1:1 출력물과 실물 header로 확인했다.
 3. PAM8403의 top `L- L+ R+ R-`와 bottom `L G R 5V+ 5V-`의 위치, 특히 `R-`와 `5V-` 중심 거리가 약 18.6 mm인지 확인한다.
-4. carrier의 PCM 설정 net은 `1=GND`, `2=GND`, `3=5(A3V3)`, `4=GND`로 확정했다. PCM module 뒷면의 `H1~H4L`은 carrier에 꽂아 쓸 때 납땜하지 않는다. `5`에 외부 5V를 넣지 않는다.
+4. carrier의 PCM 설정 net은 현재 배선과 같이 `1=GND(L)`, `2=GND(L)`, `3=carrier 3V3(H)`, `4=GND(L)`로 확정했다. PCM module 뒷면의 `H1~H4L`은 carrier에 꽂아 쓸 때 납땜하지 않는다. `5`는 연결하지 않는다.
 5. 조립 후 전원 인가 전 멀티미터 continuity mode로 `PAM L- -> GND`, `PAM R- -> GND`를 각각 측정한다. 둘 다 beep가 나면 안 된다. `PAM G -> GND`는 beep가 나야 한다.
 
 ### PCM5102A `1~5` 및 후면 `H1~H4L` 확정 기준
 
-1. carrier socket에서는 `1/2/4`가 GND plane에 연결되고, `3`과 `5`가 `PCM_A3V3` trace로 연결된다.
-2. `PCM_A3V3`는 module이 만든 약 3.3V이며, carrier 5V input과 별도 net이다.
-3. 이는 module rear jumper의 `1-L`, `2-L`, `3-H`, `4-L`을 재현한다.
+1. carrier socket에서는 `1/2/4`가 GND plane에 연결되고, `3`이 carrier `3V3_AUDIO` trace에 연결된다. `5`는 연결하지 않는다.
+2. `3V3_AUDIO`는 ESP32 DevKitC 3V3 source jumper를 통해 공급되는 3.3V이며, carrier 5V input과 별도 net이다.
+3. 이는 현재 점퍼선의 H=3.3V, L=GND와 module rear jumper의 `1-L`, `2-L`, `3-H`, `4-L`을 재현한다.
 4. 이미 rear solder bridge를 했다면 carrier에 꽂기 전 제거하거나, 각 bridge가 같은 상태인지 확인한다. 잘못된 bridge가 있으면 carrier setting과 충돌시킬 수 있다.
 
 ### PAM8403 BTL output 확인 절차
@@ -82,6 +82,6 @@ Drill export: success
 다음 두 조건이 모두 충족되면 fabrication-only 1차 주문을 진행할 수 있다.
 
 - 1:1 출력물에서 세 module의 pin hole 위치가 맞는다.
-- PCM 설정 pin이 `1/2/4=GND`, `3=5(A3V3)`로 고정돼 있으며, rear HxL solder bridge를 사용하지 않는 module 상태와 일치한다.
+- PCM 설정 pin이 `1/2/4=GND(L)`, `3=carrier 3V3(H)`로 고정돼 있으며, rear HxL solder bridge를 사용하지 않는 module 상태와 일치한다.
 
 그 뒤 첫 board는 제품 완성품이 아니라 footprint, 전원, 소켓 조립, 노이즈 경로를 검증하는 MVP carrier 1차 제작으로 다룬다.

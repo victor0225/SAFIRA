@@ -38,7 +38,7 @@
 - [ ] A4 1:1 출력에서 ESP32 DevKitC 양쪽 header 위치가 맞는다.
 - [ ] Raspberry Pi stack 고정 나사가 네 모서리 2.2 mm PCB hole을 무리 없이 통과한다.
 - [x] PCM5102A module top-view 기준 `VIN GND LCK DIN BCK SCK` 세로열과 `1 2 3 4 5 G R G L` 가로열은 1:1 출력물과 실물 header로 확인했다.
-- [x] PCM5102A의 `SCK` socket pad는 GND에 연결된다. 설정 pad는 `1=GND`, `2=GND`, `3=5(A3V3)`, `4=GND`로 고정한다. `5`는 module 내부 A3V3 pad이므로 carrier의 외부 5V와 연결하지 않는다.
+- [x] PCM5102A의 `SCK` socket pad는 GND에 연결된다. 설정 pad는 현재 배선과 같이 `1=GND(L)`, `2=GND(L)`, `3=carrier 3V3(H)`, `4=GND(L)`로 고정한다. `5`는 연결하지 않는다.
 - [ ] PAM8403 module top row `L- L+ R+ R-`, bottom row `L G R 5V+ 5V-` 위치가 맞는다.
 - [ ] PAM8403의 `5V-`와 `R-` pin 중심 간 세로 거리는 실측 기준 약 18.6 mm다.
 - [ ] speaker connector의 `SPK-`를 GND로 연결하지 않는다.
@@ -50,6 +50,6 @@
 - `C_AMP_5V_100U`: PAM8403 가까이의 100uF 16V bulk capacitor다. PAM 출력 변동으로 5V가 흔들리는 것을 줄인다.
 - `C_AMP_5V_1U`: 실제 값이 `1uF 10V X7R 0805`인 고주파 decoupling capacitor다. 이전 파일의 이름과 값이 어긋난 문제를 정정했다.
 - PCM5102A `SCK`: GND에 묶었다. 이 상태에서 PCM5102A와 사용자 INMP441을 공유하는 I2S1은 16 kHz로 운용한다.
-- `PCM 1~5`: module 실물 header와 module 회로 기준을 확인해 고정했다. `1/2/4`는 GND, `3`은 `5`번 A3V3로 연결한다. 이것은 PCM module 뒷면의 `1-L, 2-L, 3-H, 4-L`과 같은 설정이며, carrier를 쓸 때 rear solder bridge가 필요하지 않다.
+- `PCM 1~5`: 현재 성공 배선과 같이 `1/2/4`는 GND(L), `3`은 carrier `3V3_AUDIO`(H)로 연결한다. `5`는 연결하지 않는다. 이것은 PCM module 뒷면의 `1-L, 2-L, 3-H, 4-L`과 같은 설정이며, carrier를 쓸 때 rear solder bridge가 필요하지 않다.
 
 상세 주문 판단과 실물 bring-up 순서는 [preorder-verification-2026-08-18.md](preorder-verification-2026-08-18.md)에 있다.

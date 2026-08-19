@@ -136,5 +136,30 @@ python3 tools/raspi_pcm16_stream.py --port /dev/ttyUSB0 --speaker voice --volume
 | 기본 output volume | 0.01 |
 | 기본 lowpass | 2400 Hz |
 
-20 ms USB frame은 이전 테스트에서 PC serial 왕복 타이밍이 안정적이었던 설정이다. PCM5102A module의 `SCK`는 GND에 연결한 상태로 이 펌웨어를 시험한다. module 상단/후면의 `1~5`는 용도가 실물 기준으로 확정되기 전에는 연결하지 않는다.
+20 ms USB frame은 이전 테스트에서 PC serial 왕복 타이밍이 안정적이었던 설정이다. PCM5102A module의 `SCK`는 GND에 연결한 상태로 이 펌웨어를 시험한다.
+
+## PCM5102A module jumper
+
+보드 뒷면 `H1L`, `H2L`, `H3L`, `H4L`은 각 숫자 설정 pad를 High 또는 Low로 고정하는 solder jumper다. ESP32 I2S 기준으로 아래처럼 납땜한다.
+
+```text
+1 -> L  (FLT: normal-latency filter)
+2 -> L  (DEMP: off)
+3 -> H  (XSMT: soft un-mute)
+4 -> L  (FMT: I2S format)
+```
+
+각 번호 pad는 `H` 또는 `L` 중 한쪽에만 연결한다. `H`와 `L`을 서로 연결하면 안 된다. `5`는 module 내부의 A3V3 test/output pad이므로 외부 5V나 GND에 연결하지 않고 비워 둔다.
+
+## PCM/PAM 무음 점검 순서
+
+1. PCM jumper가 `1-L`, `2-L`, `3-H`, `4-L`인지 육안으로 확인한다.
+2. PCM `SCK`와 `GND`가 연결됐는지 확인한다.
+3. PCM `VIN`은 5V, PCM `GND`와 PAM `G`는 공통 GND인지 확인한다.
+4. PCM `L/G/R`은 PAM `L/G/R` input으로 연결한다. PAM의 speaker output `L+`, `L-`, `R+`, `R-`는 GND가 아니다.
+5. microphone/USB stream과 분리해서 아래 tone command부터 실행한다. tone도 무음이면 PCM, PAM 또는 전원 배선 문제다.
+
+```powershell
+python tools\play_tone_serial.py --port COM3 --seconds 5 --freq 440 --volume 0.01
+```
 

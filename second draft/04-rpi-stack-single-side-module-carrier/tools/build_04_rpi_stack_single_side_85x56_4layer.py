@@ -122,6 +122,14 @@ def set_pad(footprint, number, x, y, net, shape=pcbnew.PAD_SHAPE_CIRCLE, drill=1
     footprint.Add(pad)
 
 
+def ensure_net(board, nets, name):
+    if name not in nets:
+        net = pcbnew.NETINFO_ITEM(board, name)
+        board.Add(net)
+        nets[name] = net
+    return nets[name]
+
+
 def add_line(footprint, x1, y1, x2, y2, layer=pcbnew.F_SilkS, width=0.12) -> None:
     line = pcbnew.PCB_SHAPE(footprint)
     line.SetShape(pcbnew.SHAPE_T_SEGMENT)
@@ -174,7 +182,6 @@ def add_pcm5102a_module(board, nets, x, y) -> pcbnew.FOOTPRINT:
         add_line(fp, dx1, dy1, dx2, dy2, pcbnew.F_Fab, 0.10)
     input_pins = [
         # PCM5102A uses the documented 3-wire clock mode when SCK is held low.
-        # Pads 1-5 remain intentionally unconnected for the module's own setup.
         ("SCK", 1.5, 2.25, nets["GND"]),
         ("BCK", 1.5, 4.79, nets["AUD_BCLK"]),
         ("DIN", 1.5, 7.33, nets["DAC_DIN"]),
@@ -183,11 +190,13 @@ def add_pcm5102a_module(board, nets, x, y) -> pcbnew.FOOTPRINT:
         ("VIN", 1.5, 14.95, nets["PCM_VIN"]),
     ]
     top_pins = [
-        ("1", 8.00, 1.5, None),
-        ("2", 10.54, 1.5, None),
-        ("3", 13.08, 1.5, None),
-        ("4", 15.62, 1.5, None),
-        ("5", 18.16, 1.5, None),
+        # Pad 5 is the PCM module's own A3V3, not carrier 5 V. These nets
+        # reproduce 1-L, 2-L, 3-H, 4-L without the rear HxL solder bridges.
+        ("1", 8.00, 1.5, nets["GND"]),
+        ("2", 10.54, 1.5, nets["GND"]),
+        ("3", 13.08, 1.5, nets["PCM_A3V3"]),
+        ("4", 15.62, 1.5, nets["GND"]),
+        ("5", 18.16, 1.5, nets["PCM_A3V3"]),
         ("G1", 20.70, 1.5, nets["GND"]),
         ("R", 23.24, 1.5, nets["AMP_INR"]),
         ("G2", 25.78, 1.5, nets["GND"]),
@@ -280,6 +289,7 @@ def move_footprint_artwork_to_fab(footprints) -> None:
 def build_layout() -> None:
     board = pcbnew.LoadBoard(str(SOURCE))
     nets = {str(name): net for name, net in board.GetNetsByName().items()}
+    ensure_net(board, nets, "PCM_A3V3")
     footprints = {fp.GetReference(): fp for fp in board.Footprints()}
     for ref in ["J_AMB_L", "J_AMB_R", "J_VOICE", "J_SPK_L", "J_SPK_R_OPT", "J_5V_IN"]:
         footprints[ref].SetOrientationDegrees(0)
@@ -376,6 +386,10 @@ def build_layout() -> None:
     path("VOICE_SD", "F", 0.25, [(17, 17.7), (10.5, 17.7), (10.5, 50), (8, 50)])
     path("VOICE_SD", "F", 0.25, [(8, 50), (8, 54), (12, 54)])
     path("DAC_DIN", "B", 0.25, [(42.4, 10.08), (48, 10.08), (48, 12.33), (53.5, 12.33)])
+
+    # Route PCM module pad 5 (its regulated A3V3) to pad 3 (XSMT high).
+    # The trace uses the signal-only inner layer to pass pad 4 cleanly.
+    path("PCM_A3V3", "I", 0.25, [(65.08, 6.5), (65.08, 9.0), (70.16, 9.0), (70.16, 6.5)])
 
     # PCM and PAM power rails. Keep high-current 5 V paths short and away from speaker outputs.
     path("5V_IN", "F", 1.0, [(82, 50), (82, 46), (74.08, 46), (74.08, 48.95)])

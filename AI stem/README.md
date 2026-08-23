@@ -2,6 +2,11 @@
 
 학습 전 단계에서 16 kHz 3입력 오디오 경로와 맞물리는 AI 코드 골격이다.
 
+## 팀 문서
+
+- [AI 구조 선택 이유](docs/team-ai-structure-rationale.md)
+- [구현 현황](docs/implementation-status.md)
+
 ## 입력과 출력
 
 - 입력: `ambient_left`, `ambient_right`, `mouth_reference`의 float32 waveform `[batch, 3, samples]`

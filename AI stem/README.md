@@ -9,7 +9,7 @@
 - 분리 stem: 위 다섯 class에 대응하는 mono waveform `[batch, 5, samples]`
 - 헤드셋 출력: self voice를 제외한 stem에 gain envelope와 limiter를 적용한 mono PCM16
 
-`MultiTaskSTFTModel`은 3입력 STFT encoder, mouth-reference conditioning, sigmoid 활동 점수 head, mask decoder를 제공한다. `self_voice_hat`은 mouth reference의 mask 추정치이고, 나머지 네 환경 stem은 L/R 평균의 softmax mask 추정치다. 따라서 네 환경 stem의 합은 ambient L/R 평균 파형과 일치한다.
+`MultiTaskSTFTModel`은 3입력 STFT encoder, mouth-reference conditioning, sigmoid 활동 점수 head, mask decoder를 제공한다. `self_voice_hat`은 mouth reference의 mask 추정치이고, 나머지 네 환경 stem은 L/R 평균의 mask 추정치다. 환경 decoder에는 사용자 음성의 L/R 누설을 설명하고 헤드셋 stem에서는 버리는 별도 mask도 있어, 사용자의 발화가 residual에 그대로 섞이는 것을 피하도록 학습한다.
 
 ## 안전한 기본 동작
 
@@ -23,4 +23,27 @@
 python -m unittest discover -s tests -v
 ```
 
-PyTorch가 필요하다. 실제 학습, checkpoint loading, ESP32 flash, Raspberry Pi 실측은 이 폴더의 범위 밖이다.
+PyTorch가 필요하다. ESP32 flash와 Raspberry Pi 실측은 이 폴더의 범위 밖이다.
+
+## 데이터만 준비되면 실행하는 순서
+
+팀원의 개선된 원본 WAV는 복사해 model에 직접 넣는 것이 아니라, source manifest에 등록한다. WAV는 16 kHz mono PCM16이어야 하며 기존 `speech`와 `unknown` class는 각각 `external_speech`, `residual`로 읽힌다.
+
+```json
+{
+  "sources": [
+    {"path": "team-data/gun_001.wav", "class": "gun", "source_id": "gun_001"},
+    {"path": "team-data/drone_001.wav", "class": "drone", "source_id": "drone_001"},
+    {"path": "team-data/speech_001.wav", "class": "speech", "source_id": "speaker_ext_001"}
+  ]
+}
+```
+
+`self_voice`와 검수된 `residual` source를 추가한 뒤 아래 세 명령으로 dataset, checkpoint를 만든다.
+
+```bash
+python -m safira_audio_ai.build_dataset --manifest sources.json --output generated-data
+python -m safira_audio_ai.train --dataset generated-data --output checkpoints/safira-stem.pt --device cpu
+```
+
+Pi 경로는 `StreamAudioPipeline.from_checkpoint("checkpoints/safira-stem.pt", 16000, 320)`로 checkpoint를 로드한다. 브리지에서는 `python tools/raspi_pcm16_stream.py --port /dev/ttyUSB0 --speaker ai-model --model-checkpoint /path/safira-stem.pt`를 사용한다. synthetic scene은 첫 학습용이며, 점프선과 완성 헤드셋의 동시 3채널 녹음으로 반드시 재학습해야 한다.

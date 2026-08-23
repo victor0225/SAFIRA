@@ -37,7 +37,9 @@ class MultiTaskSTFTModel(nn.Module):
             nn.Sigmoid(),
         )
         self.self_mask_head = nn.Conv2d(base_channels, 1, kernel_size=1)
-        self.environment_mask_head = nn.Conv2d(base_channels, len(STEM_NAMES) - 1, kernel_size=1)
+        # The first environmental mask is the portion explained by self-voice
+        # leakage in L/R. It is discarded from the headset stems.
+        self.environment_mask_head = nn.Conv2d(base_channels, len(STEM_NAMES), kernel_size=1)
         self.activity_head = nn.Sequential(
             nn.AdaptiveAvgPool2d(1),
             nn.Flatten(),
@@ -67,14 +69,15 @@ class MultiTaskSTFTModel(nn.Module):
         activity_scores = torch.sigmoid(self.activity_head(features))
         self_mask = torch.sigmoid(self.self_mask_head(features))
         environment_masks = torch.softmax(self.environment_mask_head(features), dim=1)
-        masks = torch.cat((self_mask, environment_masks), dim=1)
+        output_environment_masks = environment_masks[:, 1:]
+        masks = torch.cat((self_mask, output_environment_masks), dim=1)
         ambient_spectrum = self._stft(ambient)
         mouth_reference_spectrum = self._stft(mouth[:, 0, :])
         self_stem = self._istft(
             (mouth_reference_spectrum.unsqueeze(1) * self_mask), padded_waveform.shape[-1]
         )
         environment_stems = self._istft(
-            ambient_spectrum.unsqueeze(1) * environment_masks, padded_waveform.shape[-1]
+            ambient_spectrum.unsqueeze(1) * output_environment_masks, padded_waveform.shape[-1]
         )
         stems = torch.cat((self_stem, environment_stems), dim=1)[..., :original_samples]
 

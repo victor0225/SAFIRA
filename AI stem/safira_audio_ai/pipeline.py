@@ -45,6 +45,23 @@ class StreamAudioPipeline:
         self.mixer = StemGainMixer(sample_rate=sample_rate)
         self._history = torch.empty(3, 0)
 
+    @classmethod
+    def from_checkpoint(
+        cls,
+        checkpoint_path: str,
+        sample_rate: int,
+        frame_samples: int,
+        stem_gain_policy: Optional[Mapping[str, float]] = None,
+    ) -> "StreamAudioPipeline":
+        from .checkpoint import load_checkpoint
+
+        return cls(
+            sample_rate=sample_rate,
+            frame_samples=frame_samples,
+            model=load_checkpoint(checkpoint_path),
+            stem_gain_policy=stem_gain_policy,
+        )
+
     def process_pcm16(self, channels: list[list[int]]) -> StreamFrameResult:
         if len(channels) != 3 or any(len(channel) != self.frame_samples for channel in channels):
             raise ValueError("channels must contain three PCM16 frames with frame_samples values")

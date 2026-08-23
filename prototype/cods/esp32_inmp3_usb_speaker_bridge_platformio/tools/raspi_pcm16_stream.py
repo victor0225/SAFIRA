@@ -75,6 +75,17 @@ def create_ai_fallback_pipeline():
     return StreamAudioPipeline(sample_rate=SAMPLE_RATE, frame_samples=FRAME_SAMPLES)
 
 
+def create_ai_model_pipeline(checkpoint_path):
+    ai_stem_root = Path(__file__).resolve().parents[4] / "AI stem"
+    if str(ai_stem_root) not in sys.path:
+        sys.path.insert(0, str(ai_stem_root))
+    try:
+        from safira_audio_ai.pipeline import StreamAudioPipeline
+    except ModuleNotFoundError as error:
+        raise RuntimeError("AI stem dependencies are missing; install AI stem/requirements.txt") from error
+    return StreamAudioPipeline.from_checkpoint(checkpoint_path, sample_rate=SAMPLE_RATE, frame_samples=FRAME_SAMPLES)
+
+
 class MicPacketReader:
     def __init__(self):
         self.buffer = bytearray()
@@ -235,7 +246,8 @@ def main():
     parser.add_argument("--baud", type=int, default=921600)
     parser.add_argument("--seconds", type=float, default=0.0, help="0 means run until Ctrl+C.")
     parser.add_argument("--save-prefix", default="", help="Write 3 mono WAV files using this prefix.")
-    parser.add_argument("--speaker", choices=["none", "mix", "ambient", "voice", "left", "right", "ai-fallback"], default="none")
+    parser.add_argument("--speaker", choices=["none", "mix", "ambient", "voice", "left", "right", "ai-fallback", "ai-model"], default="none")
+    parser.add_argument("--model-checkpoint", default="", help="Required with --speaker ai-model.")
     parser.add_argument("--volume", type=float, default=0.01)
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
@@ -246,7 +258,15 @@ def main():
 
     import serial
 
-    ai_pipeline = create_ai_fallback_pipeline() if args.speaker == "ai-fallback" else None
+    if args.speaker == "ai-model" and not args.model_checkpoint:
+        parser.error("--model-checkpoint is required with --speaker ai-model")
+    ai_pipeline = (
+        create_ai_fallback_pipeline()
+        if args.speaker == "ai-fallback"
+        else create_ai_model_pipeline(args.model_checkpoint)
+        if args.speaker == "ai-model"
+        else None
+    )
     start_command = "START_INMP_SPEAKER" if args.speaker != "none" else "START_INMP_ONLY"
     target_frames = None
     if args.seconds > 0:

@@ -24,14 +24,14 @@ class MultiTaskSTFTModelTests(unittest.TestCase):
         self.assertEqual(result.masks.shape[:2], (2, 5))
         self.assertTrue(torch.all((result.activity_scores >= 0) & (result.activity_scores <= 1)))
 
-    def test_environment_stems_keep_ambient_mixture_consistent(self):
+    def test_environment_stems_can_leave_room_to_suppress_self_voice_leakage(self):
         model = MultiTaskSTFTModel(base_channels=8, n_fft=512, hop_length=160)
         waveform = torch.randn(1, 3, 1600)
 
         result = model(waveform)
 
-        expected_ambient = waveform[:, :2, :].mean(dim=1)
-        torch.testing.assert_close(result.stems[:, 1:].sum(dim=1), expected_ambient, rtol=1e-4, atol=1e-4)
+        self.assertEqual(result.stems[:, 1:].shape, (1, 4, 1600))
+        self.assertTrue(torch.all(result.masks[:, 1:].sum(dim=1) <= 1.0))
 
     def test_self_voice_stem_comes_from_the_mouth_reference(self):
         model = MultiTaskSTFTModel(base_channels=8, n_fft=512, hop_length=160)

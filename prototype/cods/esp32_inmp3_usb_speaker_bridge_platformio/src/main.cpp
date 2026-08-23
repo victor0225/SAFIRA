@@ -6,17 +6,13 @@
 #include <freertos/task.h>
 #include <string.h>
 
-#include "audio_rate_bridge.h"
-
 #ifndef I2S_COMM_FORMAT_STAND_I2S
 #define I2S_COMM_FORMAT_STAND_I2S I2S_COMM_FORMAT_I2S
 #endif
 
 static constexpr uint32_t SERIAL_BAUD = 921600;
-// USB packets stay at 8 kHz. I2S1 runs at 16 kHz so PCM5102A can use its
-// documented 3-wire BCK clock range when SCK is tied low on the module.
-static constexpr int TRANSPORT_SAMPLE_RATE_HZ = 8000;
-static constexpr size_t TRANSPORT_FRAME_SAMPLES = 160;
+static constexpr int TRANSPORT_SAMPLE_RATE_HZ = 16000;
+static constexpr size_t TRANSPORT_FRAME_SAMPLES = 320;
 static constexpr int AUDIO_I2S_SAMPLE_RATE_HZ = 16000;
 static constexpr size_t AUDIO_I2S_FRAME_SAMPLES = 320;
 static constexpr size_t FRAME_SAMPLES = TRANSPORT_FRAME_SAMPLES;
@@ -55,8 +51,6 @@ enum class InputMode {
 static int32_t ambRaw[TRANSPORT_FRAME_SAMPLES * 2];
 static int32_t voiceRaw[AUDIO_I2S_FRAME_SAMPLES * 2];
 static int16_t voice16kPcm[AUDIO_I2S_FRAME_SAMPLES];
-static int16_t voice8kPcm[TRANSPORT_FRAME_SAMPLES];
-static int16_t speaker16kPcm[AUDIO_I2S_FRAME_SAMPLES];
 static int32_t stereoOut32[AUDIO_I2S_FRAME_SAMPLES * 2];
 static int16_t mic3Pcm[FRAME_SAMPLES * INPUT_CHANNELS];
 static int16_t silencePcm[FRAME_SAMPLES] = {};
@@ -197,13 +191,11 @@ static void readInputFrame() {
   for (size_t i = 0; i < voiceFrames && i < AUDIO_I2S_FRAME_SAMPLES; ++i) {
     voice16kPcm[i] = scaleI2sMicSample(voiceRaw[i * 2]);
   }
-  safira::downsample2x(voice16kPcm, voice8kPcm, TRANSPORT_FRAME_SAMPLES);
-
   for (size_t i = 0; i < FRAME_SAMPLES; ++i) {
     const bool hasAmb = i < ambFrames;
     mic3Pcm[(i * INPUT_CHANNELS) + 0] = hasAmb ? scaleI2sMicSample(ambRaw[(i * 2) + 0]) : 0;
     mic3Pcm[(i * INPUT_CHANNELS) + 1] = hasAmb ? scaleI2sMicSample(ambRaw[(i * 2) + 1]) : 0;
-    mic3Pcm[(i * INPUT_CHANNELS) + 2] = voice8kPcm[i];
+    mic3Pcm[(i * INPUT_CHANNELS) + 2] = voice16kPcm[i];
   }
 }
 
@@ -284,9 +276,8 @@ static void readAvailableSpeakerBytes() {
 }
 
 static void writeSpeakerFrame(const int16_t *mono) {
-  safira::duplicate2x(mono, speaker16kPcm, TRANSPORT_FRAME_SAMPLES);
   for (size_t i = 0; i < AUDIO_I2S_FRAME_SAMPLES; ++i) {
-    const int32_t sample32 = static_cast<int32_t>(speaker16kPcm[i]) << 16;
+    const int32_t sample32 = static_cast<int32_t>(mono[i]) << 16;
     stereoOut32[(i * 2) + 0] = sample32;
     stereoOut32[(i * 2) + 1] = sample32;
   }
@@ -372,7 +363,7 @@ void setup() {
   Serial.print(PIN_VOICE_DIN);
   Serial.print(" DOUT=");
   Serial.println(PIN_DAC_DOUT);
-  Serial.println("USB PCM16: 8 kHz, 160 samples/20 ms; I2S1 DAC/voice: 16 kHz.");
+  Serial.println("USB PCM16 and I2S1 DAC/voice: 16 kHz, 320 samples/20 ms.");
   Serial.println("Send START to begin binary audio.");
   Serial.println("READY");
 }

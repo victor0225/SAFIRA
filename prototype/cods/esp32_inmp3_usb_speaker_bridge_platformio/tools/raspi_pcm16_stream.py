@@ -1,16 +1,18 @@
 import argparse
 import math
 import struct
+import sys
 import time
 import wave
 from contextlib import ExitStack
+from pathlib import Path
 
 
 MIC_MAGIC = b"M3C0"
 SPK_MAGIC = b"SPK0"
 DBG_MAGIC = b"DBG0"
-SAMPLE_RATE = 8000
-FRAME_SAMPLES = 160
+SAMPLE_RATE = 16000
+FRAME_SAMPLES = 320
 INPUT_CHANNELS = 3
 HEADER = struct.Struct("<4sHH")
 DBG_PAYLOAD = struct.Struct("<IIIIII")
@@ -60,6 +62,17 @@ def make_speaker_payload(channels, source, volume):
             value = (left + right + voice) // 3
         mixed.append(clamp16(value * volume))
     return struct.pack("<" + ("h" * FRAME_SAMPLES), *mixed)
+
+
+def create_ai_fallback_pipeline():
+    ai_stem_root = Path(__file__).resolve().parents[4] / "AI stem"
+    if str(ai_stem_root) not in sys.path:
+        sys.path.insert(0, str(ai_stem_root))
+    try:
+        from safira_audio_ai.pipeline import StreamAudioPipeline
+    except ModuleNotFoundError as error:
+        raise RuntimeError("AI stem dependencies are missing; install AI stem/requirements.txt") from error
+    return StreamAudioPipeline(sample_rate=SAMPLE_RATE, frame_samples=FRAME_SAMPLES)
 
 
 class MicPacketReader:
@@ -222,7 +235,7 @@ def main():
     parser.add_argument("--baud", type=int, default=921600)
     parser.add_argument("--seconds", type=float, default=0.0, help="0 means run until Ctrl+C.")
     parser.add_argument("--save-prefix", default="", help="Write 3 mono WAV files using this prefix.")
-    parser.add_argument("--speaker", choices=["none", "mix", "ambient", "voice", "left", "right"], default="none")
+    parser.add_argument("--speaker", choices=["none", "mix", "ambient", "voice", "left", "right", "ai-fallback"], default="none")
     parser.add_argument("--volume", type=float, default=0.01)
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
@@ -233,6 +246,7 @@ def main():
 
     import serial
 
+    ai_pipeline = create_ai_fallback_pipeline() if args.speaker == "ai-fallback" else None
     start_command = "START_INMP_SPEAKER" if args.speaker != "none" else "START_INMP_ONLY"
     target_frames = None
     if args.seconds > 0:
@@ -259,7 +273,12 @@ def main():
                     for total, samples in zip(totals, channels):
                         total.extend(samples)
                     if args.speaker != "none":
-                        write_speaker_packet(port, sequence, make_speaker_payload(channels, args.speaker, args.volume))
+                        speaker_payload = (
+                            ai_pipeline.process_pcm16(channels).headset_pcm16
+                            if ai_pipeline is not None
+                            else make_speaker_payload(channels, args.speaker, args.volume)
+                        )
+                        write_speaker_packet(port, sequence, speaker_payload)
                     frame_count += 1
                     if time.time() - last_print >= 1:
                         print_levels(frame_count, started_at, reader, totals)

@@ -40,7 +40,7 @@ SEL/LR은 ESP32까지 끌고 오지 않고 마이크 모듈 쪽에서 고정한�
 
 ## 오디오 packet
 
-ESP32가 PC/Raspberry Pi로 보내는 `M3C0` packet은 8 kHz, 16-bit, 20 ms frame, 3채널이다.
+ESP32가 PC/Raspberry Pi로 보내는 `M3C0` packet은 16 kHz, 16-bit, 20 ms frame, 3채널이다.
 
 채널 순서:
 
@@ -48,9 +48,9 @@ ESP32가 PC/Raspberry Pi로 보내는 `M3C0` packet은 8 kHz, 16-bit, 20 ms fram
 ambient_left, ambient_right, voice
 ```
 
-PC/Raspberry Pi가 ESP32로 보내는 `SPK0` packet은 8 kHz, 16-bit, 20 ms frame, mono 1채널이다. 이 USB PCM16 packet 규격은 끝까지 유지한다.
+PC/Raspberry Pi가 ESP32로 보내는 `SPK0` packet은 16 kHz, 16-bit, 20 ms frame, mono 1채널이다. 이 USB PCM16 packet 규격은 끝까지 유지한다.
 
-PCM5102A 출력과 사용자 INMP441은 같은 I2S1 timing bus를 쓰되, I2S1 자체는 16 kHz로 동작한다. ESP32는 사용자 음성 320 samples를 160 samples로 2:1 평균 downsample하여 Pi에 보내고, Pi에서 돌아온 160 samples는 두 번씩 복제하여 320 samples로 PCM5102A에 출력한다. 따라서 Pi와 주고받는 형식은 계속 8 kHz PCM16이고, DAC의 BCK는 1.024 MHz가 된다.
+PCM5102A 출력과 사용자 INMP441은 같은 I2S1 timing bus를 16 kHz로 공유한다. ESP32는 ambient L/R와 사용자 음성의 320 samples를 그대로 Pi에 보내고, Pi에서 돌아온 320 samples를 그대로 PCM5102A에 출력한다. 따라서 Pi와 주고받는 형식도 16 kHz PCM16이고, DAC의 BCK는 1.024 MHz가 된다.
 
 ## 업로드
 
@@ -61,13 +61,6 @@ C:\Users\C\Codex projects\SAFIRA\prototype\cods\esp32_inmp3_usb_speaker_bridge_p
 ```
 
 PlatformIO에서 `Upload`를 실행한다. 기본 포트는 `COM3`이다.
-
-레이트 변환만 빠르게 확인할 때는 아래 host test를 실행한다.
-
-```powershell
-g++ -std=c++17 -Wall -Wextra -pedantic test\audio_rate_bridge_test.cpp -o $env:TEMP\safira_audio_rate_bridge_test.exe
-& $env:TEMP\safira_audio_rate_bridge_test.exe
-```
 
 ## 실시간 loopback 테스트
 
@@ -126,11 +119,13 @@ python3 tools/raspi_pcm16_stream.py --port /dev/ttyUSB0 --speaker voice --volume
 
 `--speaker none`은 입력만 받는 모드이고, `--speaker voice`, `ambient`, `mix`는 받은 PCM16 frame에서 해당 소리를 mono speaker packet으로 다시 보낸다. 나중에 AI 모델을 붙일 때는 `payload -> unpack_channels() -> AI 처리 -> write_speaker_packet()` 흐름에 모델 출력을 넣으면 된다.
 
+학습된 AI model이 아직 없을 때 `--speaker ai-fallback`을 쓰면 `AI stem`의 안전 fallback을 사용한다. 이 모드는 L/R 주변음 평균만 SPK0로 보내며 입 앞 voice는 헤드셋 출력에 섞지 않는다. PyTorch 의존성은 `AI stem/requirements.txt`에 있다.
+
 ## 현재 유지한 안정 설정
 
 | 항목 | 값 |
 |---|---:|
-| USB PCM16 transport | 8000 Hz, 160 samples, 20 ms |
+| USB PCM16 transport | 16000 Hz, 320 samples, 20 ms |
 | 사용자 INMP441 / PCM5102A I2S1 | 16000 Hz, 320 samples, 20 ms |
 | serial baud | 921600 |
 | 기본 output volume | 0.01 |

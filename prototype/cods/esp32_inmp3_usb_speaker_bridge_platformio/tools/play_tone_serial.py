@@ -5,8 +5,8 @@ import time
 
 
 SPK_MAGIC = b"SPK0"
-SAMPLE_RATE = 8000
-FRAME_SAMPLES = 160
+SAMPLE_RATE = 16000
+FRAME_SAMPLES = 320
 HEADER = struct.Struct("<4sHH")
 
 

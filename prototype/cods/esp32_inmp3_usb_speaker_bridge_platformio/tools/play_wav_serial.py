@@ -6,8 +6,8 @@ import wave
 
 
 SPK_MAGIC = b"SPK0"
-SAMPLE_RATE = 8000
-FRAME_SAMPLES = 160
+SAMPLE_RATE = 16000
+FRAME_SAMPLES = 320
 HEADER = struct.Struct("<4sHH")
 
 
@@ -83,7 +83,7 @@ def scale_pcm16(payload, volume):
 def main():
     import serial
 
-    parser = argparse.ArgumentParser(description="Play an 8 kHz 16-bit WAV through ESP32 -> PCM5102A -> PAM8403.")
+    parser = argparse.ArgumentParser(description="Play a 16 kHz 16-bit WAV through ESP32 -> PCM5102A -> PAM8403.")
     parser.add_argument("wav")
     parser.add_argument("--port", default="COM3")
     parser.add_argument("--volume", type=float, default=0.01)

@@ -12,6 +12,37 @@
 | `cods/esp32_voice_usb_speaker_bridge_platformio` | MAX9814와 speaker bridge 비교 실험 |
 | `docs` | 초기 조사, 구매 판단, WAV/live loopback 결과 |
 
+## 현재 ESP32 업로드 기준
+
+팀원이 ESP32 코드를 수정하고 업로드할 때는 아래 PlatformIO 프로젝트를 기준으로 한다.
+
+```text
+prototype/cods/esp32_inmp3_usb_speaker_bridge_platformio/
+```
+
+| 파일 | 역할 |
+|---|---|
+| `src/main.cpp` | 현재 flash 대상 firmware. INMP441 3개 수신, M3C0 전송, SPK0 speaker 수신을 구현한다. |
+| `platformio.ini` | `esp32dev`, upload/monitor port와 921600 baud PlatformIO 설정 |
+| `README.md` | 핀맵, packet 형식, Pi 수신 및 loopback 명령 |
+| `tools/raspi_pcm16_stream.py` | Pi에서 M3C0을 받고 SPK0을 ESP32에 돌려보내는 기준 script |
+
+현재 firmware source of truth는 `src/main.cpp`이다. 이 파일의 transport 상수는 다음과 같다.
+
+| 항목 | 값 |
+|---|---:|
+| serial baud | `921600` |
+| M3C0 sample rate | `16000 Hz` |
+| frame | 채널당 `320 samples` = `20 ms` |
+| M3C0 입력 채널 | `ambient_left`, `ambient_right`, `voice` |
+| SPK0 반환 | mono PCM16, `320 samples` = `20 ms` |
+
+M3C0의 세 채널은 PCM16 little-endian interleaved 순서로 전송한다. Raspberry Pi AI가 처리한 mono PCM16은 같은 길이의 SPK0 packet으로 ESP32에 돌려보내며, ESP32는 이를 PCM5102A/PAM8403을 통해 좌·우 스피커에 같은 신호로 출력한다.
+
+AI 설계 문서에서 부르는 `mouth_reference`는 이 firmware와 Pi script에서 `voice`로 표기한 세 번째 채널이다. packet 채널 순서는 바꾸지 않는다.
+
+VS Code에서 위 폴더를 열어 PlatformIO `Upload`를 실행한다. 업로드 전에는 `platformio.ini`의 `upload_port`가 실제 COM 포트와 맞는지 확인한다. 코드 변경 뒤에는 Pi 쪽 baud와 frame 계약도 함께 확인한다.
+
 ## 현재 기준 경로
 
 ```text

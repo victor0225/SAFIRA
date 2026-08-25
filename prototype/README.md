@@ -8,9 +8,9 @@
 |---|---|
 | `cods/esp32_inmp3_usb_speaker_bridge_platformio` | 현재 기준 firmware: INMP441 3개, USB serial, PCM5102A/PAM8403 출력 |
 | `cods/esp32_mic_serial_probe_platformio` | 입력 레벨 확인 실험 |
-| `cods/esp32_three_mic_wav_recorder_platformio` | 3채널 WAV 녹음 실험 |
-| `cods/esp32_voice_usb_speaker_bridge_platformio` | MAX9814와 speaker bridge 비교 실험 |
 | `docs` | 초기 조사, 구매 판단, WAV/live loopback 결과 |
+
+GitHub `main`의 `cods`에는 위 두 PlatformIO 프로젝트만 포함한다. 다른 이전 실험 폴더가 로컬에 남아 있을 수 있지만, 현재 공유·수정 기준은 아니다.
 
 ## 현재 ESP32 업로드 기준
 

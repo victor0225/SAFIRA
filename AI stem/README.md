@@ -6,6 +6,8 @@
 
 - [AI 구조 선택 이유](docs/team-ai-structure-rationale.md)
 - [구현 현황](docs/implementation-status.md)
+- [Codex 구현 명세](for%20teammate/01-codex-implementation-brief.md)
+- [팀 안내서](for%20teammate/02-team-guide.md)
 
 ## 입력과 출력
 

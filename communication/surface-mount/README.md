@@ -6,8 +6,10 @@ LTE와 로컬 RF 핵심 모듈 및 주변 SMD를 LCSC에서 조달하고 JLCPCB�
 
 | 역할 | 후보 | LCSC | 상태 |
 |---|---|---|---|
-| LTE 1순위 | SIMCom `SIM7600E` | `C2995536` | JLC stock 39. KC 파일 목록과 제품 인증표가 불일치하므로 원문·인증번호·JLC lot·footprint 대조 전 미확정 |
-| LTE 2순위 | SIMCom `A7670E-LASC` | `C46467016` | 작고 저렴하지만 exact KC·국내 유심 attach 근거가 없어 도박 후보로 하향 |
+| LTE/JLC·소형 선두 | Quectel `EG916QGLLC-N03-SNNSA` | `C22461901` | JLC stock 62, SMT, 26.5 × 22.5 mm, Linux·KC가 강함. 국내 3사 attach와 로그인 제한 reference design은 미확정 |
+| LTE/공개 Pi 근거 선두 | SIMCom `SIM7600E` | `C2995536` | JLC stock 39. exact Pi HAT 보조근거가 있으나 KC 파일 원문·국내 통신사 승인·단일 LTE 안테나 조건 대조 전 미확정 |
+| LTE/한국망 기준품 | Quectel `EC21KLFA-512-SKT` | `C6029645` | 국내 통신사 근거는 가장 강하지만 JLC stock 0이며 package·전압·Wave Soldering 표기가 공식 자료와 충돌해 one-stop 탈락 |
+| LTE 도박 후보 | SIMCom `A7670E-LASC` | `C46467016` | JLC stock 56, 작고 저렴하지만 exact KC·국내 유심 attach 근거가 없어 도박 후보로 유지 |
 | HaLow/JLC 재고 | Quectel `FGH100MABMD` | `C23509203` | JLC 공개재고는 있으나 한국 BCF/KC 미충족으로 확정 후보 탈락 |
 | HaLow/한국 기준품 | SJIT `WHM110A` | 없음 | KC는 확인되지만 JLC 공개재고가 없어 one-stop 표면실장 후보 탈락 |
 | 차세대 local 연구 | Nordic `nRF9151-LACA-R` | `C42236596` | DECT NR+는 음성·저지연·km급 거리에 유망하지만 JLC 재고 0, 한국 Band 4 양산 리비전·인증·Pi bridge 미확정으로 이번 발주 제외 |
@@ -32,3 +34,5 @@ LTE와 로컬 RF 핵심 모듈 및 주변 SMD를 LCSC에서 조달하고 JLCPCB�
 로컬 링크 목표가 1~5 km로 확대된 뒤 HaLow, Wi-SUN, proprietary FSK와 전용 full-duplex voice module을 함께 재검색한 결과는 [1~5 km 로컬 무선 후보 확장 조사](../docs/one-to-five-km-local-radio-broad-search-2026-09-07.md)를 따른다. 현재 이 거리·한국 사용·Pi 5·JLC 공개재고를 동시에 통과한 direct SMT 로컬 RF 부품은 없다.
 
 공유기급 외장 장비를 제외하고 85 × 56 mm 적층 보드로 좁힌 결과, 기구상 선두는 14 × 17.5 mm `WHM110A`의 consign hybrid다. [적층 통신 보드용 로컬 무선 후보 정정](../docs/compact-stacked-local-radio-correction-2026-09-07.md)에 따라 Pi 5·거리 goodput·SJIT 소량 공급과 JLC consign이 닫힐 때만 채택한다.
+
+시흥 학교에서의 실제 성공을 먼저 두고 LTE를 재평가한 결과는 [시흥 학교 성공 우선 LTE 재조사](../docs/siheung-school-first-lte-research-2026-09-07.md)를 따른다. 현재 `EG916Q-GL`과 `SIM7600E`는 서로 다른 조건의 선두일 뿐 발주부품이 아니다.

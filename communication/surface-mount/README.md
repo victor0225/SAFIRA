@@ -1,6 +1,6 @@
 # 표면실장 방식 통신 보드
 
-LTE와 Wi-Fi HaLow 핵심 모듈 및 주변 SMD를 LCSC에서 조달하고 JLCPCB에서 한 번에 실장하는 경로다. 현재 통신 보드 조사의 우선 작업 경로다.
+LTE와 로컬 RF 핵심 모듈 및 주변 SMD를 LCSC에서 조달하고 JLCPCB에서 한 번에 실장하는 경로다. HaLow를 우선 조사했지만 현재는 Wi-SUN, proprietary FSK와 전용 음성 radio도 함께 본다.
 
 ## 현재 후보
 
@@ -10,6 +10,7 @@ LTE와 Wi-Fi HaLow 핵심 모듈 및 주변 SMD를 LCSC에서 조달하고 JLCPC
 | LTE 2순위 | SIMCom `A7670E-LASC` | `C46467016` | 작고 저렴하지만 exact KC·국내 유심 attach 근거가 없어 도박 후보로 하향 |
 | HaLow/JLC 재고 | Quectel `FGH100MABMD` | `C23509203` | JLC 공개재고는 있으나 한국 BCF/KC 미충족으로 확정 후보 탈락 |
 | HaLow/한국 기준품 | SJIT `WHM110A` | 없음 | KC는 확인되지만 JLC 공개재고가 없어 one-stop 표면실장 후보 탈락 |
+| 차세대 local 연구 | Nordic `nRF9151-LACA-R` | `C42236596` | DECT NR+는 음성·저지연·km급 거리에 유망하지만 JLC 재고 0, 한국 Band 4 양산 리비전·인증·Pi bridge 미확정으로 이번 발주 제외 |
 | HaLow 교집합 후보 | **재탐색 필요** | — | JLC 공개재고·SMT와 한국 지원을 동시에 만족하는 exact MPN 미발견 |
 
 ## 작업 원칙
@@ -27,3 +28,5 @@ LTE와 Wi-Fi HaLow 핵심 모듈 및 주변 SMD를 LCSC에서 조달하고 JLCPC
 1차 조사 결과와 회로도 입력 차단조건은 [표면실장 부품 1차 조사·결정 패킷](docs/direct-smt-first-pass-decision-packet-2026-09-07.md)에 정리했다.
 
 선행 개발보드 시험 없이 첫 PCB가 작동해야 한다는 추가 조건으로 수행한 exact MPN 재탐색은 [재제작 없는 코어 통신 모듈 1차 재탐색](docs/one-shot-core-module-search-2026-09-07.md)에 정리했다.
+
+로컬 링크 목표가 1~5 km로 확대된 뒤 HaLow, Wi-SUN, proprietary FSK와 전용 full-duplex voice module을 함께 재검색한 결과는 [1~5 km 로컬 무선 후보 확장 조사](../docs/one-to-five-km-local-radio-broad-search-2026-09-07.md)를 따른다. 현재 이 거리·한국 사용·Pi 5·JLC 공개재고를 동시에 통과한 direct SMT 로컬 RF 부품은 없다.

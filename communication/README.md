@@ -1,6 +1,6 @@
 # SAFIRA 통신 보드
 
-Raspberry Pi 5 기반 LTE 주 통신과 Wi-Fi HaLow 로컬 폴백을 담당하는 통신 보드 작업 폴더다.
+Raspberry Pi 5 기반 LTE 주 통신과 1~5 km 로컬 무선 폴백을 담당하는 통신 보드 작업 폴더다. 로컬 무선은 HaLow를 우선 조사했지만, 거리 요구가 추가되어 장거리 Wi-Fi bridge, Wi-SUN, sub-GHz/2.4 GHz FSK와 전용 음성 radio까지 비교한다.
 
 현재는 부품 구조 조사와 의사결정 단계다. KiCad 회로도·PCB 레이아웃·Gerber·발주 BOM은 아직 확정하거나 생성하지 않는다.
 
@@ -8,8 +8,12 @@ Raspberry Pi 5 기반 LTE 주 통신과 Wi-Fi HaLow 로컬 폴백을 담당하�
 
 ## 현재 판단 기준
 
-- 현재 우선순위는 현장 합격 숫자를 정하는 일이 아니라, 한국 시흥의 실제 시연 동선 20 m에서 **사용자 체감 전이중 음성**을 구현할 LTE·HaLow 부품을 먼저 좁히는 것이다. 버튼은 PTT가 아니라 통화 세션 시작·종료에 사용한다.
-- LTE는 중앙 relay server를 거치는 동시 양방향 음성 경로, HaLow는 인터넷 없는 로컬 IP 동시 양방향 음성 경로로 각각 검증한다.
+- 로컬 무선 목표가 기존 시흥 20 m에서 1~5 km로 확대됐다. `고정·지향성 5 km`와 `이동·무지향성 1~5 km`는 같은 부품 문제로 취급하지 않는다.
+- 고정·가시선 설치를 허용하면 한국 KC와 국내 구매 경로가 있는 외장 Ethernet bridge `EAP215-Bridge KIT`가 현재 5 km 1순위다. 통신 PCB 안에 실장하는 부품은 아니다.
+- 이동형 compact 경로는 국내 `uHaLow`가 현재 증거가 가장 강하지만 공식 거리는 최대 1.5 km LOS다. Pi 5/Linux의 USB COM·양방향 goodput을 제조사에게 확인하기 전에는 주문하지 않는다.
+- direct SMT 경로에서는 거리, 한국 RF 근거, Pi 5 software와 JLC 공개 assembly 재고를 모두 만족하는 로컬 RF 부품을 아직 찾지 못했다. E51 Wi-SUN, E35 FSK와 SA618F30 voice module은 조사 후보일 뿐 발주 후보가 아니다. `nRF9151` DECT NR+는 이동형 음성에 가장 가까운 차세대 후보지만 한국 Band 4 양산 리비전·인증·Pi bridge·JLC 재고가 없어 이번 one-shot에서는 제외한다.
+- 현재 우선순위는 한국 시흥에서 **사용자 체감 전이중 음성**과 32 KB 이하 메시지를 전달할 LTE·로컬 무선 부품을 먼저 좁히는 것이다. 기존 20 m는 최소 현장 조건으로 남고, 새 조사 범위는 1~5 km다. 버튼은 PTT가 아니라 통화 세션 시작·종료에 사용한다.
+- LTE는 중앙 relay server를 거치는 동시 양방향 음성 경로, 로컬 무선은 인터넷 없는 직접 양방향 경로로 각각 검증한다. 로컬 무선이 native IP가 아니면 Pi application에서의 투명 직렬·UDP 변환 근거까지 필요하다.
 - Raspberry Pi 5 8 GB 두 대는 확보됐다. 양단 시험용 RF 부품은 각각 두 세트가 필요하다.
 - **핵심 RF 부품 구조는 아직 미정**이다. `LCSC/JLCPCB direct SMT`와 `국내 조달 carrier`를 동등한 두 분기로 끝까지 비교한다.
 - direct SMT는 JLC에서 핵심 모듈까지 한 번에 실장되어 오는 이상적인 결과다. 단, 주문 시점의 실제 재고·조립 가능성, exact MPN/리비전/풋프린트, 공식 reference design, 국내 LTE 유심 attach, 한국 HaLow 설정·KC 경로, Pi 5 driver와 SPI 실기까지 확인되어 **첫 제작 성공 근거가 충분할 때만** 선택한다.
@@ -30,6 +34,8 @@ Raspberry Pi 5 기반 LTE 주 통신과 Wi-Fi HaLow 로컬 폴백을 담당하�
 direct SMT의 최신 1차 판정은 [표면실장 부품 1차 조사·결정 패킷](surface-mount/docs/direct-smt-first-pass-decision-packet-2026-09-07.md)에 있다.
 
 선행 EVB 시험 없이 첫 PCB가 작동해야 한다는 조건의 최신 exact MPN 검색 결과는 [재제작 없는 코어 통신 모듈 1차 재탐색](surface-mount/docs/one-shot-core-module-search-2026-09-07.md)에 있다.
+
+HaLow에 한정하지 않고 1~5 km 전체를 다시 비교한 최신 결론은 [1~5 km 로컬 무선 후보 확장 조사](docs/one-to-five-km-local-radio-broad-search-2026-09-07.md)에 있다. 이 문서가 로컬 무선 거리·구조 판단에서는 앞선 HaLow 전용 결론보다 우선한다.
 
 ## 폴더 구조
 

@@ -5,12 +5,15 @@
 > 확인 시점: 2026-09-07 KST. 재고·가격·JLCPCB 조립 옵션은 이 시점의 화면 정보이며 주문 직전에 다시 확인해야 한다.
 >
 > 정지선: 이 문서는 회로도 입력용 후보와 차단조건을 정리한 것이다. KiCad 수정, 회로도·PCB 작성, Gerber 생성, 부품 주문 및 5대 PCBA 발주는 수행하지 않는다.
+>
+> 최신 보정: 선행 EVB 시험 없이 첫 PCB가 작동해야 한다는 조건의 exact MPN 재탐색은 [재제작 없는 코어 통신 모듈 1차 재탐색](one-shot-core-module-search-2026-09-07.md)을 우선 적용한다.
 
 ## 결론 먼저
 
 현재 direct SMT 조합은 **그대로 발주할 수 없다**.
 
-- LTE `A7670E-LASC / C46467016`은 LCSC와 JLCPCB의 exact MPN·package·SMT 등록이 확인되고 공식 주변회로 자료도 충분하므로 **direct SMT 1순위 조건부 유지**다. 다만 한국 통신사 유심 attach, exact hardware/firmware revision, 주문 시점 JLC 가용수량과 KiCad land pattern을 닫기 전에는 확정부품이 아니다.
+- LTE는 재탐색에서 `SIM7600E / C2995536`가 **direct SMT 1순위 조건부 후보**로 올라왔다. JLC stock 39, exact SIM7600E KC 파일 목록, Linux USB·ECM·RNDIS와 국내 USIM 접속 보조근거가 확인됐다. 다만 같은 SIMCom 제품표에는 KC가 없고 원문 다운로드에는 로그인이 필요했다. KC 인증번호·적용모델, JLC lot revision, exact footprint와 통신사 IMEI/TAC 조건을 묶어 확인하기 전에는 미확정이다.
+- `A7670E-LASC / C46467016`은 JLC stock 56, 작은 크기와 낮은 가격은 좋지만 exact KC·국내 attach 공백 때문에 LTE 2순위 도박 후보로 내린다.
 - HaLow `FGH100MABMD / C23509203`은 JLCPCB 재고·SMT 조립성은 좋지만 **한국용 기본 BCF가 아니고 KC 근거가 없으며 Raspberry Pi 5 SPI 성공 근거도 없다**. 따라서 한국 양산 후보로는 보류하고, 서면 KR BCF와 합법적인 시험 근거를 확보한 검증용 후보로만 둔다.
 - 한국용 direct SMT 대안 `WHM110A`은 KC 인증(`R-R-sJh-WHM110A`)과 한국 대역용 자료가 확인되지만 LCSC/JLC 공개재고부품이 아니다. 공급사 직구매·해외 consign은 사용자가 원하는 JLC one-stop 조달과 다르므로 **표면실장 확정부품 후보에서는 제외**하고 한국 지원 수준을 비교하는 기준품으로만 둔다.
 - RF 모듈이 바뀌면 SPI pin, 주변수동소자, footprint와 Linux stack이 모두 바뀐다. 그러므로 지금 exact HaLow BOM이나 회로를 고정하면 재제작 위험이 높다.
@@ -20,7 +23,7 @@
 1. 주문 시점 JLC 공개 parts library에 exact MPN·C-code·실재고가 있고 SMT 조립이 가능할 것. Global Sourcing·consign·placeholder entry는 불합격이다.
 2. 한국 대역과 국가설정/BCF가 제조사에서 정식 지원되고, KC 또는 국내 적합성·실사용 근거가 있을 것. 단순 band overlap은 불합격이다.
 
-현재 조사된 LTE·HaLow module 중 두 조건을 동시에 통과한 exact MPN은 없다.
+LTE에는 두 조건의 교집합에 가장 가까운 `SIM7600E`가 생겼다. HaLow는 두 조건을 동시에 통과한 exact MPN이 없으므로 **전체 direct SMT 조합은 아직 없다**.
 
 ## 1. 권장 아키텍처 한 장 요약
 
@@ -29,8 +32,8 @@ X1200/Pi 계통 5 V 후보 입력
         │
         ├─ 입력 보호·전류경로 — exact 부품 미정
         │
-        ├─ 3.8 V / peak 2 A 이상 rail
-        │      └─ A7670E-LASC ─ USB 2.0 ─ Pi 5 외부 USB 포트
+        ├─ LTE 전용 3.4–4.2 V rail — exact reference로 재산출
+        │      └─ LTE module TBD ─ USB 2.0 ─ Pi 5 외부 USB 포트
         │             ├─ Nano-SIM
         │             └─ U.FL ─ pigtail ─ 케이스 LTE SMA
         │
@@ -52,13 +55,15 @@ X1200/Pi 계통 5 V 후보 입력
 
 | 역할 | 제조사 P/N | LCSC/JLC 번호 | package | 확인 시점 재고·가격 | JLC 조립성 | 한국/Pi 5 판정 | 1차 결론 |
 |---|---|---:|---|---|---|---|---|
-| LTE 선두 | SIMCom `A7670E-LASC` | `C46467016` | 24 × 24 mm, 124-pin LCC/LGA 혼합 | LCSC 56개, 1+ US$7.2562, 10+ US$7.0807. JLC 상세화면은 현재 stock 수를 표시하지 않음 | Extended, SMT, Economic·Standard 등록 | 한국 band 중첩은 있으나 국내 SIM attach와 KC는 미확정. USB Linux 기능은 공식 지원 | **조건부 유지** |
+| LTE 새 선두 | SIMCom `SIM7600E` | `C2995536` | SMD-87P, 30 × 30 mm | JLC stock 39, min 1, 1+ US$40.2113 | Extended, SMT, Standard only, difficulty High, MSL 3 | exact KC 파일 목록은 있으나 제품표에는 KC가 없고 원문은 로그인 필요. Linux USB/ECM/RNDIS와 국내 attach 보조근거 확인 | **1순위 조건부·미확정** |
+| LTE 소형 대안 | SIMCom `A7670E-LASC` | `C46467016` | 24 × 24 mm, 124-pin LCC/LGA 혼합 | JLC stock 56, min 1, 1+ US$7.2512 | Extended, SMT, Economic·Standard 등록 | 한국 band 중첩은 있으나 국내 SIM attach와 KC는 미확정. USB Linux 기능은 공식 지원 | **도박 2순위** |
 | LTE 재고 대안 | SIMCom `A7670E-LASE` | `C5362211` | LCC-124, 24 × 24 mm | LCSC 2,395개, 1+ US$9.2388. JLC 2,512개/주문가능 2,446개, 1+ US$9.1485 | Extended, Standard, X-ray required | LCSC/JLC의 3.0–3.6 V·2 mA 표기가 SIMCom 공식 3.4–4.2 V·2 A peak 자료와 충돌 | **자동 대체 금지** |
 | HaLow JLC 선두 | Quectel `FGH100MABMD` | `C23509203` | SMD/LGA-40, 13 × 13 × 2.2 mm | LCSC 44개, 1+ US$13.1475. JLC 39개/주문가능 38개, 1+ US$13.0697 | Extended, SMT, Economic·Standard, MSL 3 | ABMD 기본 BCF가 AU이며 KR BCF는 별도. KC 없음. Pi 5 SPI 성공 근거 없음 | **검증용 조건부 / 한국 양산 보류** |
 | HaLow 한국 기준품 | SJIT `WHM110A` | 없음 | SMD module, 14 × 17.5 × 2.5 mm | 공급사 견적·MOQ·납기 확인 필요 | JLC 공개 library·재고 없음. consign 필요 | KC `R-R-sJh-WHM110A`, 한국형 자료 있음. NRC7394 Pi 5·board data 검증 필요 | **one-stop 후보 탈락** |
 
 근거:
 
+- [JLCPCB SIM7600E](https://jlcpcb.com/partdetail/SIMCom_WirelessSolutions-SIM7600E/C2995536), [SIMCom SIM7600X 공식 제품·기술문서](https://en.simcom.com/product/SIM7600X.html), [SIM7600E KC 파일이 있는 공식 기술문서 목록](https://www.simcom.com/technical_files-p7.html?filetype=0&pro_cat=0&pro_li=15&time=0)
 - [LCSC A7670E-LASC](https://www.lcsc.com/product-detail/C46467016.html), [JLCPCB A7670E-LASC](https://jlcpcb.com/partdetail/48581775-A7670ELASC/C46467016)
 - [LCSC A7670E-LASE](https://www.lcsc.com/product-detail/C5362211.html), [JLCPCB A7670E-LASE](https://jlcpcb.com/partdetail/SIMComWirelessSolutions-A7670ELASE/C5362211)
 - [LCSC FGH100MABMD](https://www.lcsc.com/product-detail/C23509203.html), [JLCPCB FGH100MABMD](https://jlcpcb.com/partdetail/Quectel-FGH100MABMD/C23509203)
@@ -67,6 +72,7 @@ X1200/Pi 계통 5 V 후보 입력
 
 ### 2.2 footprint 불일치 게이트
 
+- SIM7600E는 JLC에서 SMD-87P와 EasyEDA footprint를 제공하지만 Standard only, difficulty High, MSL 3다. SIMCom official recommended land pattern과 JLC footprint의 pad·paste·origin·rotation을 대조하고 JLC lot top marking/revision을 확인하기 전에는 **미확정**이다.
 - A7670E-LASC 공식 hardware guide는 124 pins(외곽 LCC 80 + 내부 LGA 44)를 확인한다. JLC의 `C46467016`도 24 × 24 mm SMD로 등록되어 있으나 EasyEDA API에서 component를 찾지 못한 이력이 있다. 공식 recommended land pattern을 직접 대조하기 전 footprint는 **미확정**이다.
 - JLC `C9900220931`은 제조사를 `JLCPCB Assembly`로 표시하고 package 이름에 `A7670C-LASS`가 들어가며 현재 stock 0·consign only다. `C46467016`과 합치거나 US$0.0391 placeholder 가격을 모듈 가격으로 사용하면 안 된다.
 - FGH100MABMD용 JLC library의 footprint 이름은 `FGH100MAAMD`를 포함한다. 40 pad라는 큰 구조는 맞지만 exact ABMD official land pattern과 대조 전에는 **미확정**이다.
@@ -75,7 +81,7 @@ X1200/Pi 계통 5 V 후보 입력
 
 | 분류 | 블록 | 부품 또는 기능 | 판정 이유 |
 |---|---|---|---|
-| 필수 | LTE | A7670E exact module, 3.8 V regulator, 외부 L/C/R, 330 µF 이상 bulk와 local decoupling | LTE TX peak와 300 mV 이하 droop를 만족해야 함 |
+| 필수 | LTE | exact LTE module, 전용 3.4–4.2 V regulator, 외부 L/C/R, module 공식 bulk와 local decoupling | LTE TX peak와 공식 droop 조건을 만족해야 함. A7670 값을 SIM7600E에 상속하지 않음 |
 | 필수 | LTE | Nano-SIM socket, SIM ESD, 22 Ω series, VDD decoupling | 국내 data SIM을 실제 장착하고 SIM I/O를 보호해야 함 |
 | 필수 | LTE | USB 2.0 ESD·series option, PWRKEY·RESET low-side driver | Pi enumerate와 cold boot/recovery에 필요 |
 | 필수 | LTE | 50 Ω RF path, π matching footprint, U.FL | 외부 LTE 안테나 연결과 tuning에 필요 |
@@ -97,6 +103,8 @@ X1200/Pi 계통 5 V 후보 입력
 아래 표는 발주 BOM이 아니다. `미정` 또는 `확인 필요`가 하나라도 있는 블록은 회로도에 고정하지 않는다. `조립 등록`은 주문 시점 재고 확보를 뜻하지 않는다.
 
 ### 4.1 LTE와 3.8 V rail
+
+이 절은 최초 후보 A7670E-LASC용 회로 근거다. 새 1순위 SIM7600E에는 아래 capacitor·제어값을 복사하지 않는다. SIM7600E exact hardware/reference design에서 전원·SIM·USB·PWRKEY/reset·RF 값을 다시 추출하기 전까지 SIM7600E 주변 BOM은 `데이터시트 확인 필요`다.
 
 | 회로 블록 | 제조사 P/N | LCSC | package | 역할·공식값 | 조립성 / 상태 | 근거 |
 |---|---|---:|---|---|---|---|
@@ -211,6 +219,7 @@ WHM110A datasheet의 전기적 peak 예시는 TX 17 dBm에서 VBATT 250 mA + VDD
 
 | rail | 부하 | 공식/설계 기준 | 5 V 입력 환산 예시 | 판정 |
 |---|---|---:|---:|---|
+| LTE rail | SIM7600E | 3.4–4.2 V는 공식 확인. peak·bulk·droop와 5 V 환산은 exact hardware design 재추출 전 미산출 | 미산출 | A7670 수치를 상속하지 않고 별도 설계 |
 | 3.8 V | A7670E-LASC | peak 2.0 A = 7.6 W; TX typ. 약 0.52–0.60 A 범위 | 90% 효율 가정 시 peak 약 1.69 A | 3 A buck 후보와 ≥300 µF bulk 필요 |
 | 3.3 V | FGH100MABMD | source capability 1.5 A = 4.95 W; 공개 typ. 높은 합계 178 mA | 90% 효율 가정 시 capability 약 1.10 A | AP63203 2 A 후보 가능, transient 검증 필요 |
 | 3.3 V | WHM110A 대안 | datasheet TX example 약 252 mA = 0.83 W | 90% 효율 가정 시 약 0.19 A | 최종 reference circuit 전까지 sizing 확정 금지 |
@@ -282,8 +291,8 @@ FGH의 `CONFIG_MORSE_SPI=y` 설정 근거: [Quectel SPI mode forum](https://foru
 | R4 | WHM JLC 조달 | KC는 있으나 LCSC/JLC library가 없음 | 5대+spare 수량의 견적, MOQ, lead time, reel/tray, JLC consign 승인 |
 | R5 | HaLow Pi 5 SPI | FGH 공개 실패 사례, WHM 공개 Pi 4 중심 | exact Pi 5 image에서 24 h 양방향 traffic·reboot·power-cycle 성공 |
 | R6 | board data/firmware | NRC7394는 vendor board data와 RF calibration 필요 | exact module firmware/board data/driver license와 recovery image 확보 |
-| R7 | LTE 국내 attach | A7670E band overlap과 국내 USIM 동작은 별개 | 국내 통신사 data SIM 2종 이상으로 cold attach, APN, 재부팅, 장시간 reconnect 시험 |
-| R8 | LTE KC/IMEI/TAC | SIMCom 공개 A7670E 자료에서 KC 확인 안 됨 | 시제품 반입·시험 및 제품화의 적합성/통신사 정책을 각각 확인 |
+| R7 | LTE 국내 attach | SIM7600E 국내 사용자 기록은 있으나 통신사 공식 보증은 아님. A7670E는 attach 근거 없음 | 사용할 통신사의 data SIM·APN·IMEI/TAC·단말등록 조건을 exact module 기준으로 서면 확인 |
+| R8 | LTE KC/IMEI/TAC | SIMCom download 목록에는 SIM7600E KC 파일이 있지만 같은 제품표에는 KC가 없고 원문은 로그인 필요. 인증번호·적용모델·JLC lot 대조 전. A7670E KC는 확인 안 됨 | SIM7600E certificate 원문과 JLC top marking/revision을 대조하고 시제품·최종제품 적합성 범위를 별도 확인 |
 | R9 | A7670 hardware revision | SIMCom이 여러 2025–2026 hardware guide revision을 게시, JLC listing은 lot revision 미표시 | 주문 lot top marking/firmware/hardware revision과 해당 guide 고정 |
 | R10 | A7670 footprint | 124-pin 구조는 확인되나 EasyEDA library 접근 불일치 | official land pattern과 JLC/CPL origin을 pin-by-pin 대조 |
 | R11 | FGH footprint | JLC library name이 AAMD, 주문 MPN은 ABMD | official ABMD drawing과 pad/courtyard/origin 대조 |
@@ -295,19 +304,18 @@ FGH의 `CONFIG_MORSE_SPI=y` 설정 근거: [Quectel SPI mode forum](https://foru
 
 ### 공급사·제조사 서면자료
 
-- SIMCom/JLC: `C46467016`의 exact hardware revision, firmware, top marking, 124-pad land pattern, JLC stock source와 5대 조립 가능 여부.
-- 국내 통신사 또는 SIMCom 한국 지원: A7670E-LASC의 국내 Cat-1 attach, APN, IMEI/TAC, 인증·시제품 시험 조건.
+- SIMCom/JLC: `C2995536`의 exact hardware/firmware revision, top marking, 87-pad land pattern, KC certificate 식별번호와 5대 조립 가능 여부. A7670E 2순위 유지 시 `C46467016`도 같은 항목을 확인한다.
+- 국내 통신사 또는 SIMCom 한국 지원: SIM7600E의 국내 attach, APN, IMEI/TAC, 단말등록·시제품 시험 조건. A7670E-LASC는 별도 exact 답변 없이는 대체하지 않는다.
 - Quectel: FGH100MABMD용 KR BCF binary와 version, legal/certification status, complete SPI pin/strap schematic, Pi 5 tested kernel/driver/DT overlay.
 - SJIT/Newracom: WHM110A 10개 내외 견적·납기·포장, official reference schematic·land pattern·board data·firmware, Pi 5 support status, JLC consign 허용.
 - JLCPCB: WHM110A customer-supplied parts 수령/검수/MSL bake/placement/X-ray 조건과 5대 PCBA의 spare requirement.
 
-### 실제 개발보드 시험
+### 선행 개발보드 시험 불가에 따른 증거 대체
 
-- Pi 5 두 대에서 exact HaLow module/EVB 두 개로 한국 channel을 사용한 local IP link 구성.
-- 20 m 시흥 현장에서 양방향 32 KB 이하 packet을 동시에 queue하고 loss/retry/latency/reconnect 기록.
-- 24 h traffic, 100회 cold boot, 100회 radio reset, cable 재연결, kernel reboot 후 자동복구.
-- A7670E EVB에서 국내 data SIM 2종 이상 cold attach, server upload/download, 약전계 재접속과 USB enumerate 시험.
-- oscilloscope로 5 V, 3.8 V, 3.3 V droop와 inrush를 LTE attach·HaLow TX 겹침 조건에서 측정.
+- 별도 EVB를 사서 PCB 동결 전에 확인하는 단계는 이번 일정에 넣지 않는다.
+- 위 시험을 생략하는 대신 exact module·revision·Pi 5·한국 설정 조합의 제조사 성공 로그, 회로도, image/kernel/driver와 국가설정 파일을 확보해야 한다.
+- `PCB가 오면 확인`해야 하는 SPI strap, reset/IRQ, BCF, SIM attach와 전원 transient는 발주 차단항목이다.
+- 첫 PCB 수령 뒤 20 m 양방향 packet, cold boot, radio reset, LTE attach와 rail droop를 확인하는 절차는 유지하되, 그 결과를 하드웨어 수정의 전제로 삼지 않는다.
 
 ### JLC 사전검증
 
@@ -319,14 +327,14 @@ FGH의 `CONFIG_MORSE_SPI=y` 설정 근거: [Quectel SPI mode forum](https://foru
 
 ## 11. direct SMT 대 carrier 비교
 
-| 기준 | direct SMT A7670 + FGH | direct SMT A7670 + WHM | carrier modules |
+| 기준 | direct SMT SIM7600E + FGH | direct SMT SIM7600E + WHM | carrier modules |
 |---|---|---|---|
 | JLC 한 번 조립 | 가장 좋음 | WHM consign 때문에 중간 | 낮음, 수작업 연결 필요 |
 | 한국 HaLow 근거 | 낮음 | 가장 좋음(KC 확인) | 국내 구매 가능한 KC carrier면 좋음 |
-| Pi 5 first-spin | FGH SPI 미검증 | WHM driver/board data 미검증 | EVB로 먼저 시험 가능해 가장 좋음 |
-| 85 × 56 mm | 가장 작음 | 약간 커지지만 가능성 있음 | 가장 불리함 |
+| Pi 5 first-spin | FGH SPI 실패사례·Pi 5 미검증 | WHM Pi 5 driver/board data 미검증 | carrier도 exact Pi 5 성공 근거가 필요 |
+| 85 × 56 mm | SIM7600E 30 × 30 mm로 A7670보다 불리 | WHM까지 넣으면 더 빡빡함 | 가장 불리함 |
 | 고장 교체 | 어려움 | 어려움 | 쉬움 |
-| 현재 판정 | 한국 조건 미달 | JLC 공개재고 조건 미달 | direct SMT 교집합 미발견 시 fallback |
+| 현재 판정 | HaLow 한국 조건 미달 | WHM JLC 공개재고 조건 미달 | HaLow 교집합 미발견 시 낮은 위험 fallback |
 
 ## 12. 확정 전 정지점
 
@@ -339,4 +347,4 @@ FGH의 `CONFIG_MORSE_SPI=y` 설정 근거: [Quectel SPI mode forum](https://foru
 
 아직 결정하면 안 되는 것은 exact LTE·HaLow module, Pi harness connector, 5 V 전원 경로, LTE 3.8 V buck external network다. 특히 두 RF module이 새 hard gate를 통과해야 나머지 회로도 입력이 의미가 있다.
 
-다음 조사 게이트는 `JLC 공개재고 + 한국 정식 지원` 교집합의 exact LTE·HaLow MPN 재탐색이다. 교집합이 없다는 결론이 충분히 확인될 때에만 carrier 또는 consign으로 범위를 넓힌다.
+exact MPN 재탐색 결과 LTE는 `SIM7600E/C2995536`가 새 1순위 조건부 후보가 됐고 HaLow 교집합은 없었다. 다음 정지점은 사용자가 `WHM110A carrier/consign hybrid`와 `FGH100MABMD 고위험 direct SMT` 중 HaLow 방향을 고르는 것이다. 그 전에는 exact BOM·회로도·PCB를 확정하지 않는다.

@@ -6,11 +6,11 @@
 
 ## 1. 고정된 선정 방식과 현재 결론
 
-`LCSC/JLCPCB direct SMT`와 `국내 조달 carrier`를 동등한 두 분기로 유지한다. 가장 원하는 결과는 핵심 RF 모듈까지 JLC에서 한 번에 실장되어 오는 direct SMT지만, 첫 제작에서 작동할 근거가 부족하면 carrier의 빠른 국내 조달·선행 실기가 더 높은 우선순위를 갖는다.
+`LCSC/JLCPCB direct SMT`와 `국내 조달 carrier`를 동등한 두 분기로 유지한다. 가장 원하는 결과는 핵심 RF 모듈까지 JLC에서 한 번에 실장되어 오는 direct SMT다. PCB 동결 전 선행 EVB 시험은 하지 못하므로 어느 분기도 `나중에 시험`을 근거로 선택하지 않고, exact 조합의 공개·서면 증거로 첫 제작 성공 가능성을 판단한다.
 
 | 통신 | Direct SMT 분기 선두 | Carrier 분기 선두 | 현재 상태 |
 |---|---|---|---|
-| LTE | SIMCom `A7670E-LASC`, LCSC `C46467016` | M2MNet `WM-300V`, 내장 Quectel `EC21-KL` | **구조·부품 모두 미확정** |
+| LTE | SIMCom `SIM7600E`, LCSC/JLC `C2995536` | M2MNet `WM-300V`, 내장 Quectel `EC21-KL` | `SIM7600E`가 direct SMT 새 1순위, 발주 전 조건부 |
 | HaLow | Quectel `FGH100MABMD`, LCSC `C23509203` | SJIT `WHM110A(WSWHM110A00) + WHMxx0A EVB` | **구조·부품 모두 미확정** |
 
 ### 분기별 우선순위
@@ -20,7 +20,7 @@
 | Direct SMT | 주문 당일 LCSC/JLC 실제 재고와 assembly eligibility, exact MPN·리비전·package·footprint, 공식 reference design, 모든 외부 부품값의 출처, 한국 LTE 유심 attach 또는 한국 HaLow BCF·KC, Pi 5 driver·SPI, 5대 PCBA first-spin 성공 신뢰도 | 데이터시트/JLC 정보 불일치, 공식 회로·pin/strap 미확정, 한국 유심·RF 경로 미입증, 주문 재고 부족 중 하나라도 첫 제작 실패로 이어질 수 있음 |
 | Carrier | 국내 구매처의 재고·가격·배송일, 동일 revision 두 세트의 빠른 확보, 완성 board에서 Pi 5·유심·RF 즉시 시험 가능, 통합 전원/SIM/ESD/RF 범위, 교체 가능성 | exact revision·pin map·안테나/KC 범위가 없거나 국내 배송이 늦어 PCB 동결 전에 실증할 수 없음 |
 
-현재 `WM-300V`와 `WHM110A EVB`는 전체 1순위가 아니라 **carrier 분기의 선두**다. `A7670E-LASC`와 `FGH100MABMD`는 단순 비교용이 아니라 **direct SMT 분기의 선두**다. `BK-A7670E`와 `Wio-WM6108`도 exact 한국 옵션, 국내 배송과 수정된 Pi 5 실기 근거가 확보되면 carrier 분기에서 재평가한다.
+현재 `WM-300V`와 `WHM110A EVB`는 전체 1순위가 아니라 **carrier 분기의 선두**다. direct SMT는 LTE `SIM7600E`가 새 선두이고 `A7670E-LASC`는 2순위 도박 후보로 내려갔다. HaLow `FGH100MABMD`는 JLC 실재고가 있지만 한국 BCF/KC/Pi SPI에 부정적 근거가 있어 고위험 후보다. `BK-A7670E`와 `Wio-WM6108`도 exact 한국 옵션과 Pi 5 근거가 확보되면 carrier 분기에서 재평가한다.
 
 다음 세 문장은 별개다.
 
@@ -49,12 +49,13 @@ Wi-Fi HaLow는 일반 Wi-Fi처럼 무선 매체 시간을 나눠 쓰지만, AP�
 
 | 후보 | 한국·망 근거 | 통합 범위 | Pi 연결 | 기구 | 판정 |
 |---|---|---|---|---|---|
+| `SIM7600E`, LCSC/JLC `C2995536` | SIMCom download 목록에는 exact KC 파일이 있으나 같은 제품표에는 KC가 없고 원문은 로그인 필요. 국내 SK7Mobile/KT attach 보조사례는 있음 | raw SMD라 3.4–4.2 V 전원·SIM·USB·RF를 직접 설계 | USB 2.0, 공식 Linux ECM/RNDIS/NDIS | 30 × 30 mm SMD-87P | **direct SMT 1순위, 조건부·미확정** |
 | M2MNet `WM-300V` | 제조사 페이지에 `EC21-KL`, SKT/KC, 개통 후 사용 명시 | 5 V 입력, Mini-SIM, USB/UART, MCX, modem 전원 포함 | USB 2.0 | 46 × 60 × 11 mm | **carrier 선두** |
 | Quectel `EC21KLFA-MINIPCIE-SKT` | EC21-KL 공식 사양에 한국용, KT/SKT/LGU+와 KC 명시 | modem card만 제공. SIM·3.3 V·USB carrier는 별도 | Mini PCIe connector의 USB | 30 × 51 × 4.9 mm | 2순위. 얇지만 baseboard 위험 증가 |
 | `BK-A7670E` carrier | 지원 band는 적합 가능. exact carrier의 국내 인증·통신사 근거 미확인 | 판매 board에 따라 5 V·SIM·USB 포함 가능 | USB | 판매 옵션별 미확정 | 비교 후보 |
-| `A7670E-LASC`, LCSC `C46467016` | 한국용 KC·통신사 승인 및 실제 국내 SIM attach 미확인 | raw LGA라 3.8 V peak 전원·SIM·USB·RF를 모두 직접 설계 | USB | 24 × 24 mm LGA | **direct SMT 선두, 조건부** |
+| `A7670E-LASC`, LCSC `C46467016` | 한국용 KC·통신사 승인 및 실제 국내 SIM attach 미확인 | raw LGA라 3.8 V peak 전원·SIM·USB·RF를 모두 직접 설계 | USB | 24 × 24 mm LGA | **direct SMT 도박 2순위** |
 
-`WM-300V`는 LCSC/JLC SMT 부품이 아니다. 별도 구매 후 baseboard에 수동 장착해야 한다. 대신 LTE 고장 가능성이 큰 3.8 V burst 전원, SIM 보호, USB와 RF를 carrier 제조사 영역에 남긴다. 국내에서 PCB 동결 전에 두 세트를 받아 유심과 Pi 5를 시험할 수 있다면 일정 위험을 크게 낮춘다. 반대로 A7670E direct 회로의 모든 근거와 국내 SIM attach가 닫히면 JLC 일괄조립과 면적 면에서 direct SMT가 이길 수 있다.
+`WM-300V`는 LCSC/JLC SMT 부품이 아니다. 별도 구매 후 baseboard에 수동 장착해야 한다. 대신 LTE burst 전원, SIM 보호, USB와 RF를 carrier 제조사 영역에 남긴다. 선행 실기 없이 비교하므로 WM-300V도 exact revision·USB pinout·SKT 개통 조건을 서면으로 닫아야 한다. 반대로 SIM7600E의 KC 원문이 제품표와 일치함을 확인하고 JLC lot·공식 회로·국내 SIM 조건이 닫히면 JLC 일괄조립과 면적 면에서 direct SMT가 이길 수 있다.
 
 ### LTE exact 후보 정보
 
@@ -108,9 +109,9 @@ Wi-Fi HaLow는 일반 Wi-Fi처럼 무선 매체 시간을 나눠 쓰지만, AP�
 
 근거: [SJIT WHM110A 제품 페이지](https://sjit.company/engproducts/en-smart_iot/), [SJIT 공개 데이터시트·KC 저장소](https://github.com/Support-SJI/WiFi_Halow/tree/main/WHM110A), [SJIT HaLow 저장소](https://github.com/Support-SJI/WiFi_Halow), [Newracom NRC7394 제품 페이지](https://newracom.com/ko/products/nrc7394), [Newracom NRC7394 host software](https://github.com/newracom/nrc7394_sw_pkg), [Seeed Wio-WM6108 제품 페이지](https://www.seeedstudio.com/Wio-WM6108-Wi-Fi-HaLow-mini-PCIe-Module-p-6394.html), [Seeed Pi 4 가이드](https://wiki.seeedstudio.com/getting_started_with_wifi_halow_mini_pcie_module/), [Wio/FGH SPI 초기화 이슈](https://github.com/MorseMicro/morse_driver/issues/9)
 
-## 5. 두 Raspberry Pi 확보가 바꾸는 것
+## 5. 두 Raspberry Pi 확보와 첫 PCB 수령 후 필요한 수량
 
-Raspberry Pi 5 8 GB 두 대는 확보됐으므로 더 이상 준비물 위험이 아니다. 같은 목표 구성을 양쪽에 만들려면 시험구매 수량은 다음과 같다.
+Raspberry Pi 5 8 GB 두 대는 확보됐으므로 더 이상 준비물 위험이 아니다. 선행 EVB 구매는 하지 않지만 첫 PCB 수령 뒤 양단 구성을 만들려면 필요한 수량은 다음과 같다.
 
 | 품목 | 필요한 시험 수량 | 이유 |
 |---|---:|---|
@@ -120,7 +121,7 @@ Raspberry Pi 5 8 GB 두 대는 확보됐으므로 더 이상 준비물 위험이
 | HaLow 안테나/케이블 | 동일 조합 2세트 | 모듈 KC 범위와 대칭 link 검증에 필요하다. |
 | LTE MCX→panel SMA pigtail/안테나 | 동일 조합 2세트 | WM-300V connector와 케이스 외부 안테나를 연결한다. |
 
-시제품 PCB 5대와 RF 시험 부품 2세트는 다른 수량이다. 먼저 두 세트로 radio 경로를 확인한 뒤에만 5대 baseboard의 socket·mounting을 확정한다.
+시제품 PCB는 5대 제작한다. 양단 기능시험에는 그중 2대와 동일 revision의 RF 부품·안테나·SIM 두 세트를 사용한다. 이 시험은 수령 후 검증이며 하드웨어 재설계를 전제로 하지 않는다.
 
 ## 6. Pi 연결 초안
 
@@ -144,7 +145,7 @@ Pi active cooler 때문에 EVB를 Pi 위에 직접 HAT처럼 끼우지 않는다
 
 ### Direct SMT 분기
 
-승인되면 A7670E-LASC, FGH100MABMD와 조립 가능한 전원·보호·SIM·USB·제어 SMD를 JLCPCB가 한 번에 실장하는 것이 목표다. 이 분기가 85 × 56 mm와 조립 공정에는 가장 유리하다. 다만 두 LGA의 exact footprint/rotation, MSL, RF keepout, 3.8 V/3.3 V 전원과 공식 주변 부품값, 한국 동작 증거가 모두 닫혀야 한다. 주문 당일 재고·가격·Basic/Extended·feeder/fixture 비용을 다시 확인하고, 하나라도 데이터시트와 JLC 정보가 다르면 `미확정`으로 되돌린다.
+승인되면 SIM7600E와 exact HaLow module, 조립 가능한 전원·보호·SIM·USB·제어 SMD를 JLCPCB가 한 번에 실장하는 것이 목표다. 이 분기가 85 × 56 mm와 조립 공정에는 가장 유리하다. 다만 두 module의 exact footprint/rotation, MSL, RF keepout, LTE/3.3 V 전원과 공식 주변 부품값, 한국 동작 증거가 모두 닫혀야 한다. 주문 당일 재고·가격·Basic/Extended·feeder/fixture 비용을 다시 확인하고, 하나라도 데이터시트와 JLC 정보가 다르면 `미확정`으로 되돌린다.
 
 ### Carrier 분기
 
@@ -191,9 +192,9 @@ Pi active cooler 때문에 EVB를 Pi 위에 직접 HAT처럼 끼우지 않는다
 
 ## 9. 현재 정지선과 다음 사용자 결정
 
-회로도·PCB·Gerber·부품 주문으로 넘어가지 않는다. 지금 당장 carrier를 고정하도록 요청하지도 않는다. 먼저 LTE와 HaLow 각각에 대해 다음 비교를 끝낸다.
+회로도·PCB·Gerber·부품 주문으로 넘어가지 않는다. one-shot 재탐색에서 LTE는 `SIM7600E/C2995536`가 새 1순위 조건부 후보가 됐지만 HaLow direct SMT 교집합은 없었다.
 
 1. `Direct SMT`: JLC 실재고·조립성, exact footprint/reference circuit, 한국 유심 또는 BCF/KC, Pi 5 실기의 남은 위험과 5대 견적.
 2. `Carrier`: 국내 재고·가격·배송일, 동일 revision 두 세트, 포함 회로, Pi 5·유심·안테나의 빠른 실기 가능성, 85 × 56 mm 기구 비용.
 
-그 비교 패킷에서 사용자에게 LTE와 HaLow 각각 `direct SMT / carrier`를 선택하도록 요청한다. 서로 다른 분기를 섞는 선택도 가능하다. carrier 시험구매가 필요한 경우에도 exact identity와 국내 배송을 확인한 두 세트만 별도 승인받고, 시험 결과 없이 5대 baseboard 구조를 고정하지 않는다.
+다음 사용자 결정은 HaLow에서 `WHM110A carrier/consign hybrid`와 `FGH100MABMD 고위험 direct SMT` 중 어느 위험을 감수할지다. LTE `SIM7600E`도 인증서·JLC lot·통신사 조건을 닫은 뒤에만 최종 선택을 요청한다. exact 부품 선택 전에는 5대 회로와 footprint를 고정하지 않는다.

@@ -13,9 +13,10 @@ Raspberry Pi 5 기반 LTE 주 통신과 Wi-Fi HaLow 로컬 폴백을 담당하�
 - Raspberry Pi 5 8 GB 두 대는 확보됐다. 양단 시험용 RF 부품은 각각 두 세트가 필요하다.
 - **핵심 RF 부품 구조는 아직 미정**이다. `LCSC/JLCPCB direct SMT`와 `국내 조달 carrier`를 동등한 두 분기로 끝까지 비교한다.
 - direct SMT는 JLC에서 핵심 모듈까지 한 번에 실장되어 오는 이상적인 결과다. 단, 주문 시점의 실제 재고·조립 가능성, exact MPN/리비전/풋프린트, 공식 reference design, 국내 LTE 유심 attach, 한국 HaLow 설정·KC 경로, Pi 5 driver와 SPI 실기까지 확인되어 **첫 제작 성공 근거가 충분할 때만** 선택한다.
+- PCB 동결 전 별도 개발보드 시험은 하지 못한다. 따라서 `PCB가 오면 확인`해야 하는 module·국가설정·SPI 연결은 채택 근거가 아니며, 첫 PCB는 이미 공개·서면으로 검증된 exact 조합을 구현해야 한다.
 - direct SMT 핵심 RF module은 `JLC 공개 C-code·실재고·SMT 가능`과 `한국 정식 지원·KC 또는 국내 실사용 근거`를 동시에 통과해야 한다. Global Sourcing·consign은 사용자가 원하는 one-stop 공개재고로 계산하지 않는다.
-- carrier는 국내 배송 속도, 두 세트 즉시 확보 가능성, 완성 보드 상태의 빠른 Pi 5·유심·RF 시험, 교체 가능성을 우선 평가한다. 이 조건이 direct SMT의 미해결 위험보다 작을 때 선택한다.
-- direct SMT 분기의 현재 후보는 LTE `A7670E-LASC/C46467016`, HaLow `FGH100MABMD/C23509203`이다. carrier 분기의 현재 후보는 LTE `WM-300V/EC21-KL`, HaLow `WHM110A + WHMxx0A EVB`다. 어느 분기도 전체 1순위로 확정하지 않았다.
+- carrier는 국내 공급·완성 회로·인증·vendor 지원과 교체 가능성을 우선 평가한다. PCB 전 선행 실기를 전제로 하지 않고, exact carrier의 공개 성공 근거가 direct SMT의 미해결 위험보다 작을 때 선택한다.
+- direct SMT 분기의 LTE 1순위는 `SIM7600E/C2995536`로 변경됐다. 다만 KC 파일 목록과 제품 인증표가 충돌해 원문 대조 전 미확정이다. `A7670E-LASC/C46467016`은 2순위 도박 후보, HaLow `FGH100MABMD/C23509203`은 한국 BCF/KC/Pi SPI 공백 때문에 고위험 후보로 남는다. carrier 분기의 한국 기준품은 LTE `WM-300V/EC21-KL`, HaLow `WHM110A + WHMxx0A EVB`다. 어느 조합도 발주 부품으로 확정하지 않았다.
 - `BK-A7670E`와 `Wio-WM6108`도 exact 판매 옵션·국내 설정·배송·실기 근거가 확보되면 carrier 비교표에서 재평가할 수 있다.
 - HaLow EVB를 Raspberry Pi 5의 40-pin GPIO 위에 HAT처럼 직접 꽂지 않는다. Pi에 active cooler가 장착되어 있으므로 GPIO/SPI는 별도 header·ribbon·harness로 연결한다.
 - 선정 게이트를 통과한 LTE·HaLow 조합을 약 85 × 56 mm의 통신 PCB 한 장에 함께 수용하는 구성을 기구 1순위로 검토한다. direct SMT이면 두 RF 모듈과 주변 회로를 한 장에 실장하고, carrier이면 한 baseboard가 두 carrier를 지지한다.
@@ -27,6 +28,8 @@ Raspberry Pi 5 기반 LTE 주 통신과 Wi-Fi HaLow 로컬 폴백을 담당하�
 부품 선정 결론과 남은 확인사항은 [LTE·HaLow 부품 선정 게이트](docs/lte-halow-part-selection-gate-2026-09-07.md), 후속 시험 항목은 [시흥 20 m 전이중 음성 통신 검증 방법론](docs/siheung-20m-full-duplex-validation-method-2026-09-07.md)을 따른다.
 
 direct SMT의 최신 1차 판정은 [표면실장 부품 1차 조사·결정 패킷](surface-mount/docs/direct-smt-first-pass-decision-packet-2026-09-07.md)에 있다.
+
+선행 EVB 시험 없이 첫 PCB가 작동해야 한다는 조건의 최신 exact MPN 검색 결과는 [재제작 없는 코어 통신 모듈 1차 재탐색](surface-mount/docs/one-shot-core-module-search-2026-09-07.md)에 있다.
 
 ## 폴더 구조
 

@@ -6,7 +6,8 @@ LTE와 Wi-Fi HaLow 핵심 모듈 및 주변 SMD를 LCSC에서 조달하고 JLCPC
 
 | 역할 | 후보 | LCSC | 상태 |
 |---|---|---|---|
-| LTE | SIMCom `A7670E-LASC` | `C46467016` | direct SMT 분기 선두, 국내 유심·hardware revision·주문 시점 조립성 미확정 |
+| LTE 1순위 | SIMCom `SIM7600E` | `C2995536` | JLC stock 39. KC 파일 목록과 제품 인증표가 불일치하므로 원문·인증번호·JLC lot·footprint 대조 전 미확정 |
+| LTE 2순위 | SIMCom `A7670E-LASC` | `C46467016` | 작고 저렴하지만 exact KC·국내 유심 attach 근거가 없어 도박 후보로 하향 |
 | HaLow/JLC 재고 | Quectel `FGH100MABMD` | `C23509203` | JLC 공개재고는 있으나 한국 BCF/KC 미충족으로 확정 후보 탈락 |
 | HaLow/한국 기준품 | SJIT `WHM110A` | 없음 | KC는 확인되지만 JLC 공개재고가 없어 one-stop 표면실장 후보 탈락 |
 | HaLow 교집합 후보 | **재탐색 필요** | — | JLC 공개재고·SMT와 한국 지원을 동시에 만족하는 exact MPN 미발견 |
@@ -24,3 +25,5 @@ LTE와 Wi-Fi HaLow 핵심 모듈 및 주변 SMD를 LCSC에서 조달하고 JLCPC
 조사 진행 순서는 [표면실장 부품 확정 조사 방법론](docs/direct-smt-part-selection-methodology-2026-09-07.md)을 따른다.
 
 1차 조사 결과와 회로도 입력 차단조건은 [표면실장 부품 1차 조사·결정 패킷](docs/direct-smt-first-pass-decision-packet-2026-09-07.md)에 정리했다.
+
+선행 개발보드 시험 없이 첫 PCB가 작동해야 한다는 추가 조건으로 수행한 exact MPN 재탐색은 [재제작 없는 코어 통신 모듈 1차 재탐색](docs/one-shot-core-module-search-2026-09-07.md)에 정리했다.

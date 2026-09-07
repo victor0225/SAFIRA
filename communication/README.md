@@ -1,0 +1,44 @@
+# SAFIRA 통신 보드
+
+Raspberry Pi 5 기반 LTE 주 통신과 Wi-Fi HaLow 로컬 폴백을 담당하는 통신 보드 작업 폴더다.
+
+현재는 부품 구조 조사와 의사결정 단계다. KiCad 회로도·PCB 레이아웃·Gerber·발주 BOM은 아직 확정하거나 생성하지 않는다.
+
+조사와 향후 하드웨어 산출물은 [`carrier/`](carrier/)와 [`surface-mount/`](surface-mount/) 두 경로로 분리한다. 공통 제품 조건과 비교 결론은 `docs/`에 유지한다. 현재 우선 작업 경로는 `surface-mount/`다.
+
+## 현재 판단 기준
+
+- 현재 우선순위는 현장 합격 숫자를 정하는 일이 아니라, 한국 시흥의 실제 시연 동선 20 m에서 **사용자 체감 전이중 음성**을 구현할 LTE·HaLow 부품을 먼저 좁히는 것이다. 버튼은 PTT가 아니라 통화 세션 시작·종료에 사용한다.
+- LTE는 중앙 relay server를 거치는 동시 양방향 음성 경로, HaLow는 인터넷 없는 로컬 IP 동시 양방향 음성 경로로 각각 검증한다.
+- Raspberry Pi 5 8 GB 두 대는 확보됐다. 양단 시험용 RF 부품은 각각 두 세트가 필요하다.
+- **핵심 RF 부품 구조는 아직 미정**이다. `LCSC/JLCPCB direct SMT`와 `국내 조달 carrier`를 동등한 두 분기로 끝까지 비교한다.
+- direct SMT는 JLC에서 핵심 모듈까지 한 번에 실장되어 오는 이상적인 결과다. 단, 주문 시점의 실제 재고·조립 가능성, exact MPN/리비전/풋프린트, 공식 reference design, 국내 LTE 유심 attach, 한국 HaLow 설정·KC 경로, Pi 5 driver와 SPI 실기까지 확인되어 **첫 제작 성공 근거가 충분할 때만** 선택한다.
+- carrier는 국내 배송 속도, 두 세트 즉시 확보 가능성, 완성 보드 상태의 빠른 Pi 5·유심·RF 시험, 교체 가능성을 우선 평가한다. 이 조건이 direct SMT의 미해결 위험보다 작을 때 선택한다.
+- direct SMT 분기의 현재 후보는 LTE `A7670E-LASC/C46467016`, HaLow `FGH100MABMD/C23509203`이다. carrier 분기의 현재 후보는 LTE `WM-300V/EC21-KL`, HaLow `WHM110A + WHMxx0A EVB`다. 어느 분기도 전체 1순위로 확정하지 않았다.
+- `BK-A7670E`와 `Wio-WM6108`도 exact 판매 옵션·국내 설정·배송·실기 근거가 확보되면 carrier 비교표에서 재평가할 수 있다.
+- HaLow EVB를 Raspberry Pi 5의 40-pin GPIO 위에 HAT처럼 직접 꽂지 않는다. Pi에 active cooler가 장착되어 있으므로 GPIO/SPI는 별도 header·ribbon·harness로 연결한다.
+- 선정 게이트를 통과한 LTE·HaLow 조합을 약 85 × 56 mm의 통신 PCB 한 장에 함께 수용하는 구성을 기구 1순위로 검토한다. direct SMT이면 두 RF 모듈과 주변 회로를 한 장에 실장하고, carrier이면 한 baseboard가 두 carrier를 지지한다.
+- 한 장에서 기구·배선 여유가 나오지 않을 때만 mezzanine으로 한 층을 추가하거나 side wing/별도 보드로 빼는 구성을 2순위로 검토한다.
+- LTE와 HaLow는 각각 독립 안테나를 사용한다. carrier 분기는 carrier RF connector에 맞는 pigtail을, direct SMT 분기는 검증된 50 Ω 경로와 U.FL을 사용해 panel SMA로 연결한다.
+
+상세 맥락과 다음 검증 항목은 [2026-09-07 통신 보드 조사·결정 인계](docs/communication-board-context-2026-09-07.md)에 정리한다.
+
+부품 선정 결론과 남은 확인사항은 [LTE·HaLow 부품 선정 게이트](docs/lte-halow-part-selection-gate-2026-09-07.md), 후속 시험 항목은 [시흥 20 m 전이중 음성 통신 검증 방법론](docs/siheung-20m-full-duplex-validation-method-2026-09-07.md)을 따른다.
+
+## 폴더 구조
+
+| 경로 | 용도 | 현재 상태 |
+|---|---|---|
+| `docs/` | 조사, 결정 기록, 검증 결과, 회의·작업 인계 | 사용 중 |
+| `carrier/` | 국내 조달 carrier 후보·시험·향후 baseboard 산출물 | 분기 생성, 조사 대기 |
+| `surface-mount/` | LCSC/JLCPCB direct SMT 후보·근거·향후 하드웨어 산출물 | **현재 우선 조사** |
+| `hardware/` | 분기 결정 전 공통 하드웨어 staging 설명 | KiCad 없음 |
+| `fabrication/` | 분기 결정 전 공통 제작 산출물 설명 | 발주 파일 없음 |
+
+## 기존 기준 문서
+
+- [통신 기능 개요](../prototype/docs/rpi-communication-function-overview-2026-09-07.md)
+- [통신 부품 결정 기준](../prototype/docs/rpi-communication-parts-decision-2026-09-07.md)
+- [LCSC/JLCPCB 부품 조사·결정 패킷](../prototype/docs/rpi-communication-bom-research-decision-packet-2026-09-07.md)
+
+기존 문서는 조사 근거의 원본으로 유지한다. 이 폴더에 같은 문서를 복사해 별도 버전으로 만들지 않는다.

@@ -1,10 +1,12 @@
 # LTE·로컬 통신 원 케이스 2차 재조사 — 2026-09-07
 
-> 상태: **단일 조건부 선두 조합 선정 / 최종 BOM·회로 확정 전 / 발주 금지**
+> 상태: **단일 조건부 RF 모듈 조합 선정 / 로컬 host interface 미정 / 최종 BOM·회로 확정 전 / 발주 금지**
 >
 > 확인 시점: 2026-09-07 KST. 재고·가격은 조회 시점 정보이며 예약 재고가 아니다.
 >
-> 이 문서는 1차 조사 뒤 추가된 `한국 실제 LTE 접속 사례`, `JLC 선주문·consign 약관`, `WHM110A UART 독립동작 복구 경로`를 반영한다. LTE 후보 순위와 원 케이스 판단에서는 앞선 문서보다 이 문서를 우선한다.
+> 이 문서는 1차 조사 뒤 추가된 `한국 실제 LTE 접속 사례`, `JLC 선주문·consign 약관`, `WHM110A의 SPI·USB bridge·UART 선택 가능성`을 반영한다. LTE 후보 순위와 원 케이스 판단에서는 앞선 문서보다 이 문서를 우선한다.
+>
+> **사용자 정정:** `SPI 우선`은 설계 확정이 아니라 조사 순서다. native SPI를 먼저 검토하되 USB 방식이 Pi 5 연결·기구·성공 가능성에 더 유리하면 변경할 수 있다.
 
 ## 1. 결론 한 장 요약
 
@@ -14,7 +16,7 @@
 |---|---|---|---|
 | LTE | SIMCom `SIM7600E-H`, JLC `C5338795` + LG U+ 모뎀용 LTE 회선 | JLC 실재고·SMT, 공식 Linux USB/RNDIS, Raspberry Pi와 LG U+ USIM의 exact 국내 접속 기록이 한 모델에 겹침 | **조건부 1순위** |
 | 로컬 | SJIT `WHM110A`, P/N `WSWHM110A00`, SJIT 국내 구매 후 JLC consign | exact 한국형/KC, 14 × 17.5 mm SMD, AP/STA·SPI·UART, KOR1 채널 자료가 공개됨 | **조건부 1순위** |
-| Pi 5 연결 | LTE는 USB 2.0, WHM110A는 SPI 우선 + UART/RTS/CTS 복구 경로 | LTE의 검증된 RNDIS 경로를 유지하고, Pi 5 native SPI/driver가 막혀도 같은 PCB·같은 RF 모듈로 독립 AT firmware 경로를 사용할 수 있게 함 | 회로 확정 전 |
+| Pi 5 연결 | LTE는 USB 2.0. WHM110A는 native SPI부터 조사하고 FT232H USB-SPI·USB-UART를 비교 | active cooler와 GPIO 제약, Pi 5 RP1 driver 위험, PCB 면적과 케이블 수를 비교한 뒤 선택 | **미정** |
 | 안테나 | LTE MAIN 1개 + WHM110A 1개, 각각 독립 RF chain | 사용자 요구와 exact 상용 LTE HAT의 단일 LTE 안테나 실제 사용 사례에 맞음 | exact 커넥터·안테나는 미선정 |
 
 권장 구조는 다음과 같다.
@@ -23,9 +25,10 @@
 Raspberry Pi 5 8 GB
 ├─ USB 2.0 ─ SIM7600E-H ─ LTE MAIN ─ U.FL/pigtail ─ panel SMA
 │                         └─ Nano-SIM: LG U+ 모뎀용 LTE 회선
-└─ GPIO harness
-   ├─ SPI0 + EIRQ ─────── WHM110A ─ local RF ─ U.FL/pigtail ─ panel SMA
-   └─ UART + RTS/CTS ────┘  (SPI/host-driver 실패 시 상호배타적 복구 경로)
+└─ WHM110A host 후보 ──── WHM110A ─ local RF ─ U.FL/pigtail ─ panel SMA
+   ├─ A. native SPI0 + EIRQ                  ← 먼저 조사
+   ├─ B. USB ─ FT232H ─ SPI + EIRQ          ← Pi 5 SPI 위험 우회
+   └─ C. USB-UART 또는 Pi UART + RTS/CTS    ← standalone AT firmware 조건
 
 5 V input
 ├─ 전용 LTE VBAT rail 3.8 V급, 2 A transient 설계
@@ -118,18 +121,29 @@ JLC 상세 페이지의 `Package` 필드는 `-`로 비어 있지만, 공식 SIMC
 - [WHM110A 적합등록 인증서](https://github.com/Support-SJI/WiFi_Halow/blob/main/WHM110A/2.Certification/%EC%9D%B8%EC%A6%9D%EC%84%9C_WHM110A.PDF)
 - [현행 신고 없이 개설 가능한 무선국 기술기준](https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000274462)
 
-### 3.2 Pi 5에서 SPI만 믿지 않는 이유와 복구 경로
+### 3.2 Pi 5 host interface 비교 — 아직 미정
 
-Newracom host package는 NRC7394의 SPI, AP/STA, hostapd/wpa_supplicant를 제공하며 2026-03-27 v1.3.2에서 Linux kernel 6.9 이상 호환 수정을 추가했다. 그러나 공개 Raspberry Pi setup은 Pi 4 중심이며 Pi 5의 RP1 SPI에서 WHM110A가 성공한 exact 공개 기록은 찾지 못했다.
+Newracom host package는 NRC7394의 SPI, AP/STA, hostapd/wpa_supplicant를 제공하며 2026-03-27 v1.3.2에서 Linux kernel 6.9 이상 호환 수정을 추가했다. 그러나 공개 Raspberry Pi setup은 Pi 4 중심이며 Pi 5의 RP1 SPI에서 WHM110A가 성공한 exact 공개 기록은 찾지 못했다. 그래서 native SPI는 `첫 조사안`이지 `확정안`이 아니다.
 
-따라서 첫 PCB는 다음 두 host 경로를 **상호배타적으로 선택 가능하게 예약**하는 것이 가장 안전하다.
+현재 비교할 경로는 세 가지다.
 
-1. 우선 경로: Pi 5 SPI0 + EIRQ로 Linux host driver 사용
-2. 복구 경로: Pi 5 UART TX/RX/RTS/CTS로 WHM110A standalone AT firmware 사용
+1. `native SPI`: bridge IC가 없어 PCB 면적·부품수·전력은 가장 작다. 대신 Pi 5 RP1 SPI, Device Tree와 kernel driver가 직접 맞아야 한다.
+2. `FT232H USB-SPI`: Newracom host package가 공식 지원하는 USB-SPI 경로다. Pi 5 GPIO/SPI overlay 의존을 줄이지만 FT232H, clock·USB 보호·connector와 관련 면적이 추가된다.
+3. `UART standalone`: WHM110A에 SJIT용 KOR1 AT firmware를 넣을 수 있을 때 Linux Wi-Fi driver를 우회한다. TCP/UDP socket·AP/STA 운용과 실제 양방향 처리량은 vendor firmware 기준으로 확인해야 한다.
 
-Newracom standalone SDK는 UART AT firmware, AP/STA, TCP/UDP socket을 제공한다. UART fallback은 Linux kernel network driver와 Pi 5 SPI overlay 문제를 우회한다. 단, generic NRC7394 EVK firmware/BDF를 WHM110A에 넣으면 안 되며 SJIT가 제공한 **WHM110A용 KOR1 board data/firmware**를 써야 한다.
+Newracom standalone SDK는 UART AT firmware, AP/STA, TCP/UDP socket을 제공한다. 단, generic NRC7394 EVK firmware/BDF를 WHM110A에 넣으면 안 되며 SJIT가 제공한 **WHM110A용 KOR1 board data/firmware**를 써야 한다.
 
-`SPI와 UART를 동시에 module에 구동`하는 구조가 아니다. MODE strap과 reset, 신호 isolation population을 이용해 한 경로만 활성화한다. 정확한 strap·저항값은 WHM110A reference design과 SJIT 답변을 받은 뒤 결정하며 지금 BOM에 임의값을 넣지 않는다.
+#### USB 허브를 넣으면 무엇이 널널해지는가
+
+- Pi 5 GPIO와 40-pin harness는 여유가 생기고 active cooler 간섭을 피하기 쉽다.
+- LTE와 HaLow를 일반 USB 장치처럼 분리할 수 있어 software/재연결 구조가 단순해질 가능성이 있다.
+- 그러나 WHM110A 자체에는 native USB가 없으므로 `USB 허브만` 넣어서는 연결되지 않는다. downstream에 FT232H USB-SPI 또는 USB-UART bridge가 추가로 필요하다.
+- 기존 가정처럼 통신 보드에 full 2 × 20 GPIO connector를 놓는 것과 비교하면, single USB uplink로 바꿔 큰 connector와 edge clearance를 제거할 수 있어 기구적으로 더 널널해질 수 있다.
+- 반대로 필요한 신호만 담은 작은 SPI harness와 비교하면 PCB 회로 면적은 더 든다. hub IC, bridge IC, clock, ESD, decoupling과 USB differential routing이 추가되기 때문이다.
+- Pi 5의 USB 포트 두 개를 각각 LTE와 HaLow bridge에 직접 연결할 수 있다면 온보드 hub가 없어도 된다. 케이블 두 개와 Pi 포트 두 개를 쓰는 대신 통신 PCB는 더 단순해진다.
+- 온보드 2-port hub는 Pi와 통신 보드 사이를 USB cable 하나로 만들고 싶을 때만 가치가 있다. 이는 `공간 절약 부품`보다 `배선 정리 부품`에 가깝다.
+
+따라서 현재 조사 순서는 `native SPI → FT232H USB-SPI를 Pi USB에 직접 연결 → 한 upstream cable이 꼭 필요할 때 온보드 hub 추가`다. UART standalone은 SJIT가 exact KOR1 firmware를 제공할 때 별도 비교한다. 아직 어느 경로도 회로에 고정하지 않는다.
 
 근거:
 
@@ -237,7 +251,7 @@ JLC consign 약관상 주의사항:
 
 1. 5대 PCBA와 JLC 실장 손실분을 충족할 소량 판매 가능 수량·납기·포장 형태
 2. WHM110A용 최신 KOR1 board data, host firmware 및 standalone AT firmware
-3. Pi 5/Raspberry Pi OS 64-bit에서 권장하는 SPI mode/clock/EIRQ와 UART/RTS/CTS mode 전환 절차
+3. Pi 5/Raspberry Pi OS 64-bit에서 권장하는 native SPI mode/clock/EIRQ, FT232H USB-SPI와 UART/RTS/CTS 운용 절차
 4. KC 범위에 포함되는 antenna P/N, 최대 gain과 connector/cable 조건
 
 ### Gate B — JLCPCB
@@ -261,12 +275,14 @@ JLC consign 약관상 주의사항:
 
 이번 2차 재조사에서 허용되는 결론은 다음 한 문장이다.
 
-> **5대 시흥 시연용 단일 선두는 `SIM7600E-H/C5338795 direct JLC SMT + LG U+ 모뎀 회선`과 `WHM110A/WSWHM110A00 국내 조달 후 JLC consign + SPI 우선/UART 복구`의 hybrid 한 장 PCB다.**
+> **5대 시흥 시연용 단일 RF 모듈 선두는 `SIM7600E-H/C5338795 direct JLC SMT + LG U+ 모뎀 회선`과 `WHM110A/WSWHM110A00 국내 조달 후 JLC consign`의 hybrid 한 장 PCB다. WHM110A host interface는 native SPI부터 조사하되 USB-SPI·UART까지 비교한 뒤 결정한다.**
 
 아직 확정하지 않은 것:
 
 - 5 V를 Pi와 공유할지 별도 입력으로 받을지
-- WHM110A의 SPI/UART mode-selection 회로와 exact passive 값
+- WHM110A의 native SPI·FT232H USB-SPI·UART 중 host interface
+- USB 사용 시 Pi USB 두 포트 직접 연결 대 온보드 2-port hub
+- 선택한 interface의 mode-selection 회로와 exact passive 값
 - LTE/HaLow antenna와 U.FL/SMA exact P/N
 - Pi 40-pin harness와 USB physical connector 방식
 - LTE buck, SIM socket, ESD, bulk capacitor 등 최종 BOM

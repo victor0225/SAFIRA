@@ -6,7 +6,7 @@
 >
 > 추가 제약: 별도 개발보드로 PCB 동결 전에 시험할 여유가 없다. 따라서 첫 PCB가 개발보드 역할을 하면 안 되며, 공개 근거가 없는 연결·국가설정·부품값을 회로에서 시험하는 접근은 불합격이다.
 >
-> **후속 정정:** 국내 Raspberry Pi + LG U+ exact 접속 기록과 WHM110A UART 복구 경로를 반영한 최신 단일 조합은 [LTE·로컬 통신 원 케이스 2차 재조사](one-case-lte-local-combination-pass2-2026-09-07.md)를 따른다. 이 문서의 `SIM7600E` 단독 선두와 `SPI-only` 판단은 최신 결론이 아니다.
+> **후속 정정:** 국내 Raspberry Pi + LG U+ exact 접속 기록과 WHM110A host interface 비교를 반영한 최신 단일 조합은 [LTE·로컬 통신 원 케이스 2차 재조사](one-case-lte-local-combination-pass2-2026-09-07.md)를 따른다. 이 문서의 `SIM7600E` 단독 선두와 `SPI-only` 판단은 최신 결론이 아니다. native SPI는 첫 조사안일 뿐이며 USB-SPI·UART 대안과 비교 후 결정한다.
 
 ## 결론
 

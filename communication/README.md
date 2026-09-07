@@ -23,7 +23,7 @@ Raspberry Pi 5 기반 LTE 주 통신과 로컬 무선 폴백을 담당하는 통
 - PCB 동결 전 별도 개발보드 시험은 하지 못한다. 따라서 `PCB가 오면 확인`해야 하는 module·국가설정·SPI 연결은 채택 근거가 아니며, 첫 PCB는 이미 공개·서면으로 검증된 exact 조합을 구현해야 한다.
 - direct SMT 핵심 RF module은 `JLC 공개 C-code·실재고·SMT 가능`과 `한국 정식 지원·KC 또는 국내 실사용 근거`를 동시에 통과해야 한다. Global Sourcing·consign은 사용자가 원하는 one-stop 공개재고로 계산하지 않는다.
 - carrier는 국내 공급·완성 회로·인증·vendor 지원과 교체 가능성을 우선 평가한다. PCB 전 선행 실기를 전제로 하지 않고, exact carrier의 공개 성공 근거가 direct SMT의 미해결 위험보다 작을 때 선택한다.
-- 2차 재조사의 단일 조건부 선두는 LTE `SIM7600E-H/C5338795 + LG U+ 모뎀 회선`과 로컬 `WHM110A/WSWHM110A00`이다. LTE는 JLC 공개재고로 직접 SMT하고, WHM110A는 SJIT 국내 조달 후 JLC consign으로 같은 PCB에 SMT하는 hybrid다. Pi 5에는 LTE USB 2.0과 WHM110A SPI 우선/UART 복구 경로를 둔다. 이 조합도 SJIT·JLC·LG U+의 세 서면 gate 전에는 발주 부품이 아니다.
+- 2차 재조사의 단일 조건부 RF 모듈 선두는 LTE `SIM7600E-H/C5338795 + LG U+ 모뎀 회선`과 로컬 `WHM110A/WSWHM110A00`이다. LTE는 JLC 공개재고로 직접 SMT하고, WHM110A는 SJIT 국내 조달 후 JLC consign으로 같은 PCB에 SMT하는 hybrid다. WHM110A host interface는 확정하지 않았으며 native SPI부터 조사한 뒤 FT232H USB-SPI, USB-UART와 필요 시 온보드 2-port hub를 비교한다. 이 조합도 SJIT·JLC·LG U+의 세 서면 gate 전에는 발주 부품이 아니다.
 - `BK-A7670E`와 `Wio-WM6108`도 exact 판매 옵션·국내 설정·배송·실기 근거가 확보되면 carrier 비교표에서 재평가할 수 있다.
 - HaLow EVB를 Raspberry Pi 5의 40-pin GPIO 위에 HAT처럼 직접 꽂지 않는다. Pi에 active cooler가 장착되어 있으므로 GPIO/SPI는 별도 header·ribbon·harness로 연결한다.
 - 선정 게이트를 통과한 LTE·HaLow 조합을 약 85 × 56 mm의 통신 PCB 한 장에 함께 수용하는 구성을 기구 1순위로 검토한다. direct SMT이면 두 RF 모듈과 주변 회로를 한 장에 실장하고, carrier이면 한 baseboard가 두 carrier를 지지한다.

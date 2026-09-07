@@ -30,3 +30,5 @@ LTE와 로컬 RF 핵심 모듈 및 주변 SMD를 LCSC에서 조달하고 JLCPCB�
 선행 개발보드 시험 없이 첫 PCB가 작동해야 한다는 추가 조건으로 수행한 exact MPN 재탐색은 [재제작 없는 코어 통신 모듈 1차 재탐색](docs/one-shot-core-module-search-2026-09-07.md)에 정리했다.
 
 로컬 링크 목표가 1~5 km로 확대된 뒤 HaLow, Wi-SUN, proprietary FSK와 전용 full-duplex voice module을 함께 재검색한 결과는 [1~5 km 로컬 무선 후보 확장 조사](../docs/one-to-five-km-local-radio-broad-search-2026-09-07.md)를 따른다. 현재 이 거리·한국 사용·Pi 5·JLC 공개재고를 동시에 통과한 direct SMT 로컬 RF 부품은 없다.
+
+공유기급 외장 장비를 제외하고 85 × 56 mm 적층 보드로 좁힌 결과, 기구상 선두는 14 × 17.5 mm `WHM110A`의 consign hybrid다. [적층 통신 보드용 로컬 무선 후보 정정](../docs/compact-stacked-local-radio-correction-2026-09-07.md)에 따라 Pi 5·거리 goodput·SJIT 소량 공급과 JLC consign이 닫힐 때만 채택한다.

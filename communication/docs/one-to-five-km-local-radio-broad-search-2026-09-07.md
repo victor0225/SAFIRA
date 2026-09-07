@@ -3,6 +3,8 @@
 > 상태: 부품 선정 전 조사·결정 패킷. LTE는 `SIM7600E` 조건부 후보를 유지하고 LTE KC 검토는 이번 단계에서 보류한다. 로컬 무선 부품, 회로도, PCB, Gerber와 주문 BOM은 확정하지 않는다.
 >
 > 새 요구: 로컬 링크는 HaLow로 제한하지 않는다. 한국 시흥에서 두 Raspberry Pi 5 사이의 사용자 체감 전이중 음성과 32 KB 이하 메시지를 1~5 km에서 전달할 수 있는 방법을 찾는다.
+>
+> **2026-09-07 기구 조건 정정:** 사용자가 공유기 크기의 외장 장비를 제외하고 SAFIRA 위에 약 85 × 56 mm 통신 보드 한 층을 추가하는 방향을 확정했다. 따라서 이 문서의 `EAP215-Bridge KIT`는 거리 비교 기준일 뿐 실제 후보에서 탈락한다. 최신 소형 후보 판정은 [85 × 56 mm 적층 통신 보드용 로컬 무선 후보 정정](compact-stacked-local-radio-correction-2026-09-07.md)이 우선한다.
 
 ## 1. 한 장 결론
 
@@ -10,8 +12,8 @@
 
 | 시나리오 | 현재 가장 근거가 강한 경로 | 결론 |
 |---|---|---|
-| 두 지점이 고정되고 서로 보이며 안테나 방향을 맞출 수 있음 | TP-Link `EAP215-Bridge KIT` 2대 한 세트, Pi와 Ethernet 연결 | 공식 한국 페이지가 최대 5 km, KC, 자동 페어링과 3× GbE를 명시한다. **5 km 시연의 현재 1순위**지만 통신 PCB용 소형 부품이 아니라 별도 설치 장비다. |
-| 양쪽 사용자가 이동하고 안테나 방향을 계속 맞출 수 없음 | SystemBase `uHaLow` 2개 | 국내 제조·구매·KC와 1.5 km LOS 근거가 있다. 다만 USB 네트워크 어댑터가 아니라 USB COM 변환기이므로 Pi 5/Linux와 양방향 UDP 운용을 제조사에게 확인해야 한다. **5 km 근거는 없다.** |
+| 두 지점이 고정되고 서로 보이며 안테나 방향을 맞출 수 있음 | TP-Link `EAP215-Bridge KIT` 2대 한 세트, Pi와 Ethernet 연결 | 공식 한국 페이지가 최대 5 km, KC, 자동 페어링과 3× GbE를 명시하지만 공유기급 외장 장비다. **사용자 기구 조건으로 탈락**했다. |
+| 양쪽 사용자가 이동하고 안테나 방향을 계속 맞출 수 없음 | SystemBase `uHaLow` 2개 | 국내 제조·구매·KC와 1.5 km LOS 근거가 있지만 길이 89 mm라 새 적층 보드 외곽을 넘는다. **기구 조건으로 탈락했고 5 km 근거도 없다.** |
 | 85 × 56 mm PCB에 JLC가 RF 모듈까지 실장 | 확정 후보 없음 | E51 Wi-SUN, E35 FSK, FGH100M, SA618F30 모두 한국 사용·JLC 실재고·Pi 소프트웨어·목표 거리 중 하나 이상이 비어 있다. 재제작 불가 조건으로 발주할 수 없다. |
 | 차세대 direct SMT 연구 | Nordic `nRF9151-LACA-R`의 DECT NR+ | 음성·저지연·km급 거리라는 기술 방향은 가장 가깝다. 그러나 한국에서 겹치는 주파수의 사용조건, Band 4 양산 리비전, KC, Pi host 구조와 JLC 재고가 닫히지 않아 **이번 PCB 발주 후보는 아니다.** |
 
@@ -43,9 +45,9 @@ Pi 5 ─ USB COM ─ uHaLow )))) 최대 1.5 km LOS 표기 (((( uHaLow ─ USB CO
 
 | 후보 | 공식 거리·속도 근거 | Host/양방향 적합성 | 한국·조달 | 85 × 56 mm/JLC | 현재 판정 |
 |---|---|---|---|---|---|
-| TP-Link `EAP215-Bridge KIT` | 최대 5 km LOS 성격의 실외 시험, Wi-Fi 5 PHY 최대 867 Mbps | 3× GbE. Pi에서는 일반 IP/Ethernet이므로 양방향 Opus 여유가 가장 큼 | 한국 공식 제품, KC 표기, 국내 즉시 구매 경로 다수 | 한 유닛 약 79 × 60 × 224 mm 이상, 최대 11.5 W. PCB 밖 별도 장비 | **고정·지향성 5 km 1순위** |
-| SystemBase `uHaLow` | 최대 1.5 km LOS, 무선 최대 1.5 Mbps 표기 | USB 2.0 COM. TCP server/client·UDP 모드는 확인됐으나 Pi 5/Linux driver와 두 uHaLow 직접 양방향 운용은 서면 확인 필요 | `R-R-STB-uHaLowV10`, 국내 제조·재고 판매. 2026-09-07 확인가 약 144,500~165,000원/개 | 25.1 × 89 × 11.5 mm, 외장 carrier. PCB 안에는 안 들어감 | **이동형 1.5 km 조건부 1순위** |
-| SJIT `WHM110A + EVB` | 한국 대역·KC 자료는 있으나 1~5 km exact 제품 시험 근거 부족 | Pi 40-pin SPI EVB 자료가 있으나 Pi 5 exact image/driver/BDF 미확정 | 국내 공급사 문의형 | EVB 수동 장착. direct SMT 아님 | 거리 요구가 추가되어 `uHaLow` 뒤로 하향 |
+| TP-Link `EAP215-Bridge KIT` | 최대 5 km LOS 성격의 실외 시험, Wi-Fi 5 PHY 최대 867 Mbps | 3× GbE. Pi에서는 일반 IP/Ethernet이므로 양방향 Opus 여유가 가장 큼 | 한국 공식 제품, KC 표기, 국내 즉시 구매 경로 다수 | 한 유닛 약 79 × 60 × 224 mm 이상, 최대 11.5 W. PCB 밖 별도 장비 | **기구 조건 탈락·비교 기준만 유지** |
+| SystemBase `uHaLow` | 최대 1.5 km LOS, 무선 최대 1.5 Mbps 표기 | USB 2.0 COM. TCP server/client·UDP 모드는 확인됐으나 Pi 5/Linux driver와 두 uHaLow 직접 양방향 운용은 서면 확인 필요 | `R-R-STB-uHaLowV10`, 국내 제조·재고 판매. 2026-09-07 확인가 약 144,500~165,000원/개 | 25.1 × 89 × 11.5 mm, 외장 carrier. PCB 안에는 안 들어감 | **89 mm 외곽으로 기구 탈락** |
+| SJIT `WHM110A` | 한국 대역·KC 자료는 있으나 1~5 km exact 제품 시험 근거 부족 | Pi 40-pin SPI EVB 자료가 있으나 Pi 5 exact image/driver/BDF 미확정 | 국내 공급사 문의형 | 모듈 자체는 14 × 17.5 mm SMD. EVB 대신 consign/direct SMT 검토 필요 | **소형 한국형 1순위 조사 후보로 상승** |
 | Quectel `FGH100MABMD` | HaLow 고속 PHY 자료는 있으나 한국 exact BCF에서 1~5 km 실측 근거 없음 | SPI/SDIO 가능. Pi 5 SPI 성공 조합 미확정 | LCSC/JLC 재고가 있어도 한국 BCF/KC가 없음 | 13 × 13 mm LGA로 면적은 유리 | **재제작 불가 direct SMT에는 부적합** |
 | EBYTE `E51-900NW16S(BR/NR)` Wi-SUN | 2.5 km는 3.5 dBi 안테나, 높이 2 m, **10 kbit/s** 조건. EBYTE의 3.6 Mbps 소개 문구와 50~2400 kbit/s 세부 표기가 달라 최고 속도는 미확정 | UART. Linux Wi-SUN 자체는 Pi 경로가 있으나 exact EBYTE firmware/API와 높은 속도에서의 거리 근거가 없음 | LCSC 각 1개 수준, exact KC 없음 | SMD 20 × 20 mm. 2026-09-07 JLC 부품 검색 0건 | 연구 후보, 첫 PCB 제외 |
 | EBYTE `E35-2G4T27SX` proprietary FSK | 3.5 km는 개방·5 dBi·안테나 높이 1.5 m·250 kbit/s 조건. 공식 페이지 안에서 `T27SX`/`T30SX`와 20/27 dBm 표기가 충돌해 출력 사양은 미확정 | UART, 48-byte packet. 자체 fragmentation·재전송·양방향 scheduling 필요 | LCSC `C52160449` 94개·1개 약 $6.03. exact KC 없음 | SMD 20 × 14 mm. JLC 검색 0건 | 성능 실험 후보지만 한국 시연·one-shot 제외 |
@@ -54,9 +56,9 @@ Pi 5 ─ USB COM ─ uHaLow )))) 최대 1.5 km LOS 표기 (((( uHaLow ─ USB CO
 | Semtech `SX1262` LoRa | LoRa 최대 62.5 kbit/s, FSK 최대 300 kbit/s. 먼 거리 설정일수록 속도 저하 | LoRa 장거리 모드에는 양방향 32~40 kbit/s Opus와 overhead 여유가 부족. native IP도 아님 | 한국용 923 MHz 개발 키트 P/N은 있으나 이것이 완제품 KC를 뜻하지 않음 | IC/모듈 선택 가능하지만 RF와 protocol 개발 필요 | **음성 링크에서 제외** |
 | Digi `XBee-PRO 900HP` | 200 kbit/s에서 6.5 km LOS, 10 kbit/s에서 14 km 표기 | UART/SPI, proprietary network | 공식 승인 목록에 미국·캐나다·호주·브라질·싱가포르만 있고 한국 없음 | 모듈형 | 한국 후보에서 제외 |
 
-## 4. 고정·지향성 5 km 경로
+## 4. 고정·지향성 5 km 경로 — 기구 탈락 비교군
 
-### 4.1 EAP215-Bridge KIT가 선두인 이유
+### 4.1 EAP215-Bridge KIT가 거리 비교 기준이었던 이유
 
 TP-Link 한국 공식 페이지와 한국용 데이터시트는 다음을 동시에 제시한다.
 
@@ -186,9 +188,9 @@ Wi-SUN FAN 1.1이 OFDM 최대 2.4 Mbps를 지원하고 Silicon Labs stack이 `KR
 
 근거: [NiceRF SA618F30 공식 제품 페이지](https://www.nicerf.com/1w-long-range-full-duplex-wireless-audio-datasheet-sa618f30.html), [SA618F30 V1.1 공식 데이터시트](https://www.nicerf.com/upload/20250425/8336003e20cbddfa18cff8b347fe2ed3.pdf)
 
-## 9. 현 단계 권장 아키텍처
+## 9. 기구 조건 정정 전 비교 아키텍처
 
-### A. 5 km 시연이 최우선이고 고정 설치 가능
+### A. 5 km 시연이 최우선이고 고정 설치 가능 — 사용자 기구 조건으로 탈락
 
 ```text
 각 Pi 5의 LTE 경로: 기존 SIM7600E 조건부 검토 유지
@@ -238,13 +240,8 @@ Wi-SUN FAN 1.1이 OFDM 최대 2.4 Mbps를 지원하고 Silicon Labs stack이 `KR
 - DECT NR+ 재검토 시 `nRF9151 LACA A0AB`의 실제 양산·Band 4 qualification, 한국에서 continuous audio가 가능한 무선설비 분류와 exact KC를 먼저 확인
 - 위 자료 중 하나라도 없으면 회로도 입력 금지
 
-## 11. 지금 필요한 사용자 결정
+## 11. 사용자 기구 결정 결과
 
-하드웨어 부품을 고르기 전에 `5 km`의 기계적 의미를 먼저 고정해야 한다.
+사용자는 공유기급 외장 장비를 제외하고 SAFIRA 기존 보드 위에 약 85 × 56 mm 통신 PCB 한 층을 추가하는 방향을 선택했다. 따라서 EAP215와 uHaLow 완제품은 실제 후보에서 제외하고 `WHM110A`, `WHM300A`, `FGH100MABMD`만 소형 후보로 후속 조사한다.
 
-| 선택 | 얻는 것 | 잃는 것 |
-|---|---|---|
-| 고정 설치·지향성 허용 | EAP215로 국내 구매·KC·Ethernet·5 km 제품 근거를 한 번에 확보 | 큰 외장 장비, 방향 정렬, 별도 전원. 85 × 56 mm 통신 보드 안에 local RF를 넣는 목표 포기 |
-| 이동형·무지향성 유지 | 사용자 장비 외형과 이동성을 유지 | 현재 근거로 공식 1.5 km가 상한이며, 5 km one-shot 후보 없음 |
-
-이 선택 전에는 LTE와 local RF를 한 PCB에 모으는 구조, local RF 부품, 안테나와 전원 rail을 확정하지 않는다.
+후속 판단은 [85 × 56 mm 적층 통신 보드용 로컬 무선 후보 정정](compact-stacked-local-radio-correction-2026-09-07.md)을 따른다. 부품, Pi 연결, 안테나와 전원 rail은 아직 확정하지 않는다.

@@ -12,8 +12,15 @@
 
 - LTE `A7670E-LASC / C46467016`은 LCSC와 JLCPCB의 exact MPN·package·SMT 등록이 확인되고 공식 주변회로 자료도 충분하므로 **direct SMT 1순위 조건부 유지**다. 다만 한국 통신사 유심 attach, exact hardware/firmware revision, 주문 시점 JLC 가용수량과 KiCad land pattern을 닫기 전에는 확정부품이 아니다.
 - HaLow `FGH100MABMD / C23509203`은 JLCPCB 재고·SMT 조립성은 좋지만 **한국용 기본 BCF가 아니고 KC 근거가 없으며 Raspberry Pi 5 SPI 성공 근거도 없다**. 따라서 한국 양산 후보로는 보류하고, 서면 KR BCF와 합법적인 시험 근거를 확보한 검증용 후보로만 둔다.
-- 한국용 direct SMT 대안 `WHM110A`은 KC 인증(`R-R-sJh-WHM110A`)과 한국 대역용 자료가 확인된다. 하지만 LCSC/JLC 재고부품이 아니므로 공급사 직구매와 JLC consign, official board data·footprint·Pi 5 software 검증이 필요하다. **한국 시연 성공을 우선하면 다음 조사 1순위는 WHM110A consign 가능성**이다.
+- 한국용 direct SMT 대안 `WHM110A`은 KC 인증(`R-R-sJh-WHM110A`)과 한국 대역용 자료가 확인되지만 LCSC/JLC 공개재고부품이 아니다. 공급사 직구매·해외 consign은 사용자가 원하는 JLC one-stop 조달과 다르므로 **표면실장 확정부품 후보에서는 제외**하고 한국 지원 수준을 비교하는 기준품으로만 둔다.
 - RF 모듈이 바뀌면 SPI pin, 주변수동소자, footprint와 Linux stack이 모두 바뀐다. 그러므로 지금 exact HaLow BOM이나 회로를 고정하면 재제작 위험이 높다.
+
+사용자가 추가한 hard gate는 다음 두 조건의 동시 충족이다.
+
+1. 주문 시점 JLC 공개 parts library에 exact MPN·C-code·실재고가 있고 SMT 조립이 가능할 것. Global Sourcing·consign·placeholder entry는 불합격이다.
+2. 한국 대역과 국가설정/BCF가 제조사에서 정식 지원되고, KC 또는 국내 적합성·실사용 근거가 있을 것. 단순 band overlap은 불합격이다.
+
+현재 조사된 LTE·HaLow module 중 두 조건을 동시에 통과한 exact MPN은 없다.
 
 ## 1. 권장 아키텍처 한 장 요약
 
@@ -48,7 +55,7 @@ X1200/Pi 계통 5 V 후보 입력
 | LTE 선두 | SIMCom `A7670E-LASC` | `C46467016` | 24 × 24 mm, 124-pin LCC/LGA 혼합 | LCSC 56개, 1+ US$7.2562, 10+ US$7.0807. JLC 상세화면은 현재 stock 수를 표시하지 않음 | Extended, SMT, Economic·Standard 등록 | 한국 band 중첩은 있으나 국내 SIM attach와 KC는 미확정. USB Linux 기능은 공식 지원 | **조건부 유지** |
 | LTE 재고 대안 | SIMCom `A7670E-LASE` | `C5362211` | LCC-124, 24 × 24 mm | LCSC 2,395개, 1+ US$9.2388. JLC 2,512개/주문가능 2,446개, 1+ US$9.1485 | Extended, Standard, X-ray required | LCSC/JLC의 3.0–3.6 V·2 mA 표기가 SIMCom 공식 3.4–4.2 V·2 A peak 자료와 충돌 | **자동 대체 금지** |
 | HaLow JLC 선두 | Quectel `FGH100MABMD` | `C23509203` | SMD/LGA-40, 13 × 13 × 2.2 mm | LCSC 44개, 1+ US$13.1475. JLC 39개/주문가능 38개, 1+ US$13.0697 | Extended, SMT, Economic·Standard, MSL 3 | ABMD 기본 BCF가 AU이며 KR BCF는 별도. KC 없음. Pi 5 SPI 성공 근거 없음 | **검증용 조건부 / 한국 양산 보류** |
-| HaLow 한국 대안 | SJIT `WHM110A` | 없음 | SMD module, 14 × 17.5 × 2.5 mm | 공급사 견적·MOQ·납기 확인 필요 | JLC library 없음. consign/global sourcing 승인 필요 | KC `R-R-sJh-WHM110A`, 한국형 자료 있음. NRC7394 Pi 5·board data 검증 필요 | **다음 우선 조사 후보** |
+| HaLow 한국 기준품 | SJIT `WHM110A` | 없음 | SMD module, 14 × 17.5 × 2.5 mm | 공급사 견적·MOQ·납기 확인 필요 | JLC 공개 library·재고 없음. consign 필요 | KC `R-R-sJh-WHM110A`, 한국형 자료 있음. NRC7394 Pi 5·board data 검증 필요 | **one-stop 후보 탈락** |
 
 근거:
 
@@ -319,7 +326,7 @@ FGH의 `CONFIG_MORSE_SPI=y` 설정 근거: [Quectel SPI mode forum](https://foru
 | Pi 5 first-spin | FGH SPI 미검증 | WHM driver/board data 미검증 | EVB로 먼저 시험 가능해 가장 좋음 |
 | 85 × 56 mm | 가장 작음 | 약간 커지지만 가능성 있음 | 가장 불리함 |
 | 고장 교체 | 어려움 | 어려움 | 쉬움 |
-| 현재 판정 | 검증용 조건부 | **다음 조사 우선** | direct SMT 차단 시 fallback |
+| 현재 판정 | 한국 조건 미달 | JLC 공개재고 조건 미달 | direct SMT 교집합 미발견 시 fallback |
 
 ## 12. 확정 전 정지점
 
@@ -330,6 +337,6 @@ FGH의 `CONFIG_MORSE_SPI=y` 설정 근거: [Quectel SPI mode forum](https://foru
 - 두 안테나는 U.FL pigtail + 케이스 양옆 panel SMA 우선이다.
 - LTE와 HaLow를 한 PCB에 직접 SMT하는 경로를 먼저 조사한다.
 
-아직 결정하면 안 되는 것은 exact HaLow module, Pi harness connector, 5 V 전원 경로, LTE 3.8 V buck external network다. 특히 HaLow module 결정이 먼저 닫혀야 나머지 회로도 입력이 의미가 있다.
+아직 결정하면 안 되는 것은 exact LTE·HaLow module, Pi harness connector, 5 V 전원 경로, LTE 3.8 V buck external network다. 특히 두 RF module이 새 hard gate를 통과해야 나머지 회로도 입력이 의미가 있다.
 
-**다음 사용자 결정 요청:** 한국 시연 성공과 KC 근거를 우선하여 `WHM110A`의 공급사 견적·JLC consign·Pi 5 driver 자료 확보를 direct SMT 다음 게이트로 삼아도 되는가?
+다음 조사 게이트는 `JLC 공개재고 + 한국 정식 지원` 교집합의 exact LTE·HaLow MPN 재탐색이다. 교집합이 없다는 결론이 충분히 확인될 때에만 carrier 또는 consign으로 범위를 넓힌다.

@@ -7,8 +7,9 @@ LTE와 Wi-Fi HaLow 핵심 모듈 및 주변 SMD를 LCSC에서 조달하고 JLCPC
 | 역할 | 후보 | LCSC | 상태 |
 |---|---|---|---|
 | LTE | SIMCom `A7670E-LASC` | `C46467016` | direct SMT 분기 선두, 국내 유심·hardware revision·주문 시점 조립성 미확정 |
-| HaLow/JLC 재고 | Quectel `FGH100MABMD` | `C23509203` | JLC 실장은 가능하나 한국 BCF/KC와 Pi 5 SPI 때문에 검증용 조건부 |
-| HaLow/한국 대안 | SJIT `WHM110A` | 없음 | KC 확인, JLC consign·Pi 5 driver·board data 미확정 |
+| HaLow/JLC 재고 | Quectel `FGH100MABMD` | `C23509203` | JLC 공개재고는 있으나 한국 BCF/KC 미충족으로 확정 후보 탈락 |
+| HaLow/한국 기준품 | SJIT `WHM110A` | 없음 | KC는 확인되지만 JLC 공개재고가 없어 one-stop 표면실장 후보 탈락 |
+| HaLow 교집합 후보 | **재탐색 필요** | — | JLC 공개재고·SMT와 한국 지원을 동시에 만족하는 exact MPN 미발견 |
 
 ## 작업 원칙
 
@@ -17,6 +18,7 @@ LTE와 Wi-Fi HaLow 핵심 모듈 및 주변 SMD를 LCSC에서 조달하고 JLCPC
 - 제조사 최신 공식 문서에 없는 외부 부품값은 BOM 후보로 확정하지 않는다.
 - 재고·가격·조립 옵션은 확인 날짜를 기록하고 주문 직전에 다시 확인한다.
 - 데이터시트, LCSC/JLC 정보와 footprint가 다르면 `미확정`으로 판정한다.
+- 핵심 RF module은 `JLC 공개 C-code·실재고·SMT 가능`과 `한국 대역·공식 설정·KC 또는 국내 실사용 근거`를 동시에 만족해야 한다. Global Sourcing·consign은 공개재고로 보지 않는다.
 - 회로도·PCB·Gerber·부품 주문은 별도 사용자 결정 전까지 진행하지 않는다.
 
 조사 진행 순서는 [표면실장 부품 확정 조사 방법론](docs/direct-smt-part-selection-methodology-2026-09-07.md)을 따른다.

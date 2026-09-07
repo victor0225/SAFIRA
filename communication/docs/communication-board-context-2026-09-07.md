@@ -1,5 +1,7 @@
 # 통신 보드 조사·결정 인계 — 2026-09-07
 
+> **최신 방향 전환:** 이 문서 아래의 LTE+HaLow 통합안은 조사 이력으로 유지한다. 현재 v0.1은 local radio를 제외한 LTE-only 보드이며, 다음 작업은 [LTE-only v0.1 설계 방향·작업 인계](../surface-mount/docs/lte-only-v0.1-direction-and-handoff-2026-09-07.md)를 따른다. 전원은 X1200의 남는 `5V OUT XH2.54-2P`, Pi 연결은 USB 2.0, RF는 MAIN U.FL→panel SMA 한 경로다. KiCad는 아직 시작하지 않았다.
+
 ## 2026-09-07 후속 요구 정정
 
 - `BK-A7670E`와 `Wio-WM6108`은 확정부품이 아니며 현재 1순위에서도 내렸다.
@@ -7,10 +9,15 @@
 - 버튼은 누르는 동안만 말하는 PTT가 아니라 통화 세션 시작·종료에 사용한다. 연결 중에는 양쪽이 동시에 말하고 듣는다.
 - LTE는 중앙 relay server 경로, HaLow는 local IP 경로를 각각 동시 양방향으로 시험한다.
 - 기존 최대 10초·32 KB 이하 store-and-forward 메시지는 별도 보조 기능으로 유지할 수 있지만 전이중 합격 증거로 사용하지 않는다.
+- 20 m는 시흥 학교 시연 거리다. 로컬 무선의 제품 잠재력 기준은 옥외 가시거리 500 m~1 km이며, HaLow 후보는 공식 RF 수치·link budget·인접 계열 실증으로 이를 설명할 수 있어야 한다.
 - Raspberry Pi 5 8 GB 두 대는 확보됐다.
 - 핵심 모듈 구조는 아직 확정하지 않는다. `LCSC/JLCPCB direct SMT`와 `국내 조달 carrier`를 동등한 두 분기로 조사한다.
 
 현재 부품 판정은 [LTE·HaLow 부품 선정 게이트](lte-halow-part-selection-gate-2026-09-07.md)가 우선하며, 후속 실행은 [시흥 20 m 전이중 음성 통신 검증 방법론](siheung-20m-full-duplex-validation-method-2026-09-07.md)을 따른다.
+
+compact HaLow 후보의 거리·한국 설정·Pi 5 SPI·JLC 조달 최신 판정은 [HaLow 500 m~1 km SPI 모듈 재조사](../surface-mount/docs/halow-500m-1km-spi-module-research-2026-09-07.md)를 따른다. 로컬 RF 후보 순위에서는 이 문서가 이전 표현보다 우선한다.
+
+> **carrier 최신 정정:** 사용자가 local carrier의 소폭 돌출·별도 층과 국내 별도 구매를 허용했다. 이에 따라 [국내 조달 로컬 무선 캐리어 재조사](../carrier/docs/compact-local-radio-carrier-research-2026-09-07.md)의 SystemBase `uHaLow` 2대가 carrier 분기 새 1순위다. 이 최신 문서가 아래 WHM110A EVB 선두 표현과 `uHaLow 89 mm 기구 탈락` 표현보다 우선한다. LTE는 `SIM7600E-H/C5338795` direct SMT 결론을 유지한다.
 
 ## 목표
 

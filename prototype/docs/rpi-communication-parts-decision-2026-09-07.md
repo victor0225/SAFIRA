@@ -1,5 +1,7 @@
 # Raspberry Pi 통신 보드: 필요한 부품과 선정 근거
 
+> **2026-09-07 최신 v0.1 방향:** LTE-only 직접 실장 보드를 우선하며, exact LTE module의 조건부 선두는 `SIM7600E-H/C5338795`다. 전원은 X1200의 남는 `5V OUT XH2.54-2P`, Pi 연결은 USB 2.0, RF는 MAIN 안테나 한 개다. 아래 LTE+HaLow 후보표는 조사 이력이며, 현재 회로도 전 기준은 [LTE-only v0.1 설계 방향·작업 인계](../../communication/surface-mount/docs/lte-only-v0.1-direction-and-handoff-2026-09-07.md)가 우선한다.
+
 ## 이 문서의 목적
 
 이 문서는 "PCB에 무엇을 넣을 것인가"를 회로도보다 먼저 합의하기 위한 문서다. 여기의 부품은 **구매·발주 확정 BOM이 아니라 검증된 후보 목록**이다.
@@ -7,6 +9,8 @@
 부품이 실제로 LCSC에서 조달된다는 사실만으로 회로도에 바로 넣지는 않는다. 정확한 부품번호, 패키지, 데이터시트 권장 회로, 재고, 한국 전파 규정, Raspberry Pi 드라이버를 확인한 뒤에만 확정한다.
 
 > 2026-09-07 최종 후속 판정: 구현 구조는 아직 확정하지 않는다. `A7670E-LASC/FGH100MABMD`는 LCSC/JLCPCB direct SMT 분기의 선두 후보이고, `WM-300V/EC21-KL`과 `WHM110A + WHMxx0A EVB`는 국내 조달 carrier 분기의 선두 후보다. 두 분기의 현재 우선순위와 채택 게이트는 [LTE·HaLow 부품 선정 게이트](../../communication/docs/lte-halow-part-selection-gate-2026-09-07.md)가 이 문서의 과거 단일 후보 표현보다 우선한다.
+
+> 로컬 RF 최신 정정: 시흥 학교 20 m는 시연 목표이고, HaLow 부품은 별도로 옥외 가시거리 500 m~1 km 제품 잠재력 근거를 가져야 한다. [HaLow 500 m~1 km SPI 모듈 재조사](../../communication/surface-mount/docs/halow-500m-1km-spi-module-research-2026-09-07.md)의 `WHM110A + native SPI` 조건부 1순위와 `FGH100MABMD` 한국 BCF 탈락 판정이 이 문서의 과거 HaLow 순위보다 우선한다.
 
 ## 부품 선정에 영향을 주는 통신 전제
 

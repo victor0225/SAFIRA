@@ -1,5 +1,7 @@
 # Raspberry Pi 통신 보드: 하려는 기능 정리
 
+> **2026-09-07 최신 v0.1 방향:** 첫 PCB 성공 가능성을 높이기 위해 로컬 무선 폴백을 후속으로 미루고 LTE-only 보드를 1순위로 준비한다. 이 문서의 LTE+HaLow 기능 정의는 제품 확장 요구로 보존하며, 현재 하드웨어 작업 기준은 [LTE-only v0.1 설계 방향·작업 인계](../../communication/surface-mount/docs/lte-only-v0.1-direction-and-handoff-2026-09-07.md)를 따른다.
+
 ## 한 문장 정의
 
 이 보드는 Raspberry Pi의 AI 필터가 만든 **사용자 음성**을, 평소에는 LTE와 중앙 relay server로 멀리 전달하고 LTE가 없을 때에는 Wi-Fi HaLow local IP로 가까운 기기와 사용자 체감 전이중 통화가 가능하게 하는 통신 보드다.
@@ -30,6 +32,7 @@ Raspberry Pi는 입 앞 마이크를 참조해 사용자 본인 음성을 정제
 - LTE는 중앙 relay server를 통해, HaLow는 local IP link를 통해 양쪽 음성을 동시에 전달한다.
 - `BK-A7670E`, `Wio-WM6108`을 포함한 모든 부품은 시흥 실제 시연 동선 20 m 시험 전에는 후보일 뿐이다.
 - 기존 최대 10초·32 KB 이하 store-and-forward 음성 메시지는 보조 기능으로 유지할 수 있지만 전이중 합격 근거가 아니다.
+- 20 m는 학교 시연 거리이고 로컬 무선의 제품 목표 거리는 아니다. HaLow 부품은 옥외 가시거리 500 m~1 km 잠재력을 공식 RF 수치·link budget·인접 계열 실증으로 설명할 수 있어야 한다.
 
 세부 판정은 [시흥 20 m 전이중 음성 통신 검증 방법론](../../communication/docs/siheung-20m-full-duplex-validation-method-2026-09-07.md)을 따른다.
 
@@ -61,7 +64,7 @@ LTE를 사용할 수 없을 때 사용자가 버튼을 한 번 눌러 가까운 
 
 HaLow는 일반 2.4 GHz Wi-Fi보다 낮은 Sub-1 GHz 대역을 이용하는 Wi-Fi 계열이다. 그래서 일반 Wi-Fi보다 넓은 범위와 장애물 통과 가능성을 기대할 수 있지만, 실제 거리는 건물·사람·지형·안테나·국내 전파 설정에 따라 달라진다.
 
-이 폴백의 필수 목표는 두 사용자가 PTT 없이 동시에 말하고 들을 수 있는 **사용자 체감 전이중 통화**다. HaLow의 이론 PHY 속도나 단방향 파일 전송 결과가 아니라 실제 20 m 양방향 지연·jitter·loss·double-talk로 판단한다.
+이 폴백의 시연 필수 목표는 두 사용자가 PTT 없이 동시에 말하고 들을 수 있는 **사용자 체감 전이중 통화**다. HaLow의 이론 PHY 속도나 단방향 파일 전송 결과가 아니라 실제 20 m 양방향 지연·jitter·loss·double-talk로 시연 성공을 판단한다. 별도로 부품 선정 때에는 옥외 가시거리 500 m~1 km로 확장할 RF 잠재력 근거를 요구한다.
 
 통신용 음성은 원본 PCM이 아니라 AI로 정제된 사용자 음성만 짧은 Opus frame으로 압축한다. 연결 실패 시의 별도 store-and-forward 기능에는 기존 최대 10초·전체 32 KB 이하 목표를 적용할 수 있다.
 
@@ -76,7 +79,7 @@ HaLow는 일반 2.4 GHz Wi-Fi보다 낮은 Sub-1 GHz 대역을 이용하는 Wi-F
 | 기지국·유심·인터넷이 필요한가? | 필요 | 필요하지 않음 |
 | 이번 프로젝트에서의 역할 | server 중계 전이중 주 경로 | LTE 장애 시 local IP 전이중 폴백 |
 
-따라서 이 제품은 "두 개의 인터넷"을 넣는 것이 아니라, LTE가 끊기면 통화 범위를 20 m 로컬로 줄여 **전이중 음성 세션을 계속 제공**하는 구조다.
+따라서 이 제품은 "두 개의 인터넷"을 넣는 것이 아니라, LTE가 끊기면 HaLow local IP로 **전이중 음성 세션을 계속 제공**하는 구조다. 첫 학교 시연은 20 m이지만 장거리 제품 잠재력은 500 m~1 km를 별도로 본다.
 
 ## 보드와 Raspberry Pi의 관계
 
@@ -107,6 +110,7 @@ Raspberry Pi 안에서는 ESP32 직렬 포트를 여는 프로그램을 하나�
 
 - 두 Raspberry Pi가 LTE 중앙 relay server 경로에서 동시에 말하고 들을 수 있다.
 - LTE가 끊긴 조건에서 버튼으로 HaLow local call을 시작하고 시흥 실제 시연 동선 20 m에서 동시에 말하고 들을 수 있다.
+- 선택한 HaLow 모듈은 한국 운용조건에서 옥외 가시거리 500 m~1 km 잠재력을 설명할 공식 RF 수치와 계산·실증 보조근거가 있다.
 - 각 경로가 30분 동시 양방향 시험에서 지연·손실·끊김·double-talk 합격선을 만족한다.
 - 별도 store-and-forward 기능을 유지한다면 LTE 재연결 뒤 outbox 메시지가 중복 없이 전달된다.
 - LTE와 HaLow의 실패 원인을 서로 구분할 수 있다.
@@ -134,4 +138,4 @@ Raspberry Pi 안에서는 ESP32 직렬 포트를 여는 프로그램을 하나�
 
 ## 결정 문장
 
-> Raspberry Pi 통신 보드는 LTE 중앙 relay server를 사용자 체감 전이중 음성의 주 경로로 사용하고, LTE 장애 시 Wi-Fi HaLow local IP로 시흥 20 m 범위의 사용자 체감 전이중 통화를 제공한다. 정확한 부품은 이 현장 시험을 통과한 뒤 확정한다.
+> Raspberry Pi 통신 보드는 LTE 중앙 relay server를 사용자 체감 전이중 음성의 주 경로로 사용하고, LTE 장애 시 Wi-Fi HaLow local IP를 사용한다. 첫 시흥 학교 시연은 20 m에서 성공해야 하며, 로컬 RF 부품은 옥외 가시거리 500 m~1 km 제품 잠재력 근거도 가져야 한다. 정확한 부품은 조달·한국 설정·Pi 5 software와 두 거리층의 근거를 확인한 뒤 확정한다.

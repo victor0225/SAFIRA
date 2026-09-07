@@ -6,8 +6,9 @@ LTE와 Wi-Fi HaLow 핵심 모듈 및 주변 SMD를 LCSC에서 조달하고 JLCPC
 
 | 역할 | 후보 | LCSC | 상태 |
 |---|---|---|---|
-| LTE | SIMCom `A7670E-LASC` | `C46467016` | direct SMT 분기 선두, 국내 유심·공식 회로·주문 시점 조립성 미확정 |
-| HaLow | Quectel `FGH100MABMD` | `C23509203` | direct SMT 분기 선두, 한국 BCF/KC·Pi 5 SPI·공식 reference design 미확정 |
+| LTE | SIMCom `A7670E-LASC` | `C46467016` | direct SMT 분기 선두, 국내 유심·hardware revision·주문 시점 조립성 미확정 |
+| HaLow/JLC 재고 | Quectel `FGH100MABMD` | `C23509203` | JLC 실장은 가능하나 한국 BCF/KC와 Pi 5 SPI 때문에 검증용 조건부 |
+| HaLow/한국 대안 | SJIT `WHM110A` | 없음 | KC 확인, JLC consign·Pi 5 driver·board data 미확정 |
 
 ## 작업 원칙
 
@@ -19,3 +20,5 @@ LTE와 Wi-Fi HaLow 핵심 모듈 및 주변 SMD를 LCSC에서 조달하고 JLCPC
 - 회로도·PCB·Gerber·부품 주문은 별도 사용자 결정 전까지 진행하지 않는다.
 
 조사 진행 순서는 [표면실장 부품 확정 조사 방법론](docs/direct-smt-part-selection-methodology-2026-09-07.md)을 따른다.
+
+1차 조사 결과와 회로도 입력 차단조건은 [표면실장 부품 1차 조사·결정 패킷](docs/direct-smt-first-pass-decision-packet-2026-09-07.md)에 정리했다.

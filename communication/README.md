@@ -25,6 +25,8 @@ Raspberry Pi 5 기반 LTE 주 통신과 Wi-Fi HaLow 로컬 폴백을 담당하�
 
 부품 선정 결론과 남은 확인사항은 [LTE·HaLow 부품 선정 게이트](docs/lte-halow-part-selection-gate-2026-09-07.md), 후속 시험 항목은 [시흥 20 m 전이중 음성 통신 검증 방법론](docs/siheung-20m-full-duplex-validation-method-2026-09-07.md)을 따른다.
 
+direct SMT의 최신 1차 판정은 [표면실장 부품 1차 조사·결정 패킷](surface-mount/docs/direct-smt-first-pass-decision-packet-2026-09-07.md)에 있다.
+
 ## 폴더 구조
 
 | 경로 | 용도 | 현재 상태 |

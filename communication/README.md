@@ -23,7 +23,7 @@ Raspberry Pi 5 기반 LTE 주 통신과 로컬 무선 폴백을 담당하는 통
 - PCB 동결 전 별도 개발보드 시험은 하지 못한다. 따라서 `PCB가 오면 확인`해야 하는 module·국가설정·SPI 연결은 채택 근거가 아니며, 첫 PCB는 이미 공개·서면으로 검증된 exact 조합을 구현해야 한다.
 - direct SMT 핵심 RF module은 `JLC 공개 C-code·실재고·SMT 가능`과 `한국 정식 지원·KC 또는 국내 실사용 근거`를 동시에 통과해야 한다. Global Sourcing·consign은 사용자가 원하는 one-stop 공개재고로 계산하지 않는다.
 - carrier는 국내 공급·완성 회로·인증·vendor 지원과 교체 가능성을 우선 평가한다. PCB 전 선행 실기를 전제로 하지 않고, exact carrier의 공개 성공 근거가 direct SMT의 미해결 위험보다 작을 때 선택한다.
-- direct SMT LTE는 단일 1순위가 아직 없다. `EG916Q-GL/C22461901`은 JLC 재고·크기·Linux·KC가 강하지만 국내 통신사 승인이 비어 있고, `SIM7600E/C2995536`은 공개 Pi 자료와 JLC 재고가 강하지만 KC 원문·국내 attach가 미확정이다. 한국망 근거가 강한 `EC21-KL`은 JLC stock 0과 메타데이터 충돌로 one-stop에서 탈락한다. `A7670E-LASC/C46467016`은 저가·소형 도박 후보, HaLow `FGH100MABMD/C23509203`은 한국 BCF/KC/Pi SPI 공백 때문에 고위험 후보다. 어느 조합도 발주 부품으로 확정하지 않았다.
+- 2차 재조사의 단일 조건부 선두는 LTE `SIM7600E-H/C5338795 + LG U+ 모뎀 회선`과 로컬 `WHM110A/WSWHM110A00`이다. LTE는 JLC 공개재고로 직접 SMT하고, WHM110A는 SJIT 국내 조달 후 JLC consign으로 같은 PCB에 SMT하는 hybrid다. Pi 5에는 LTE USB 2.0과 WHM110A SPI 우선/UART 복구 경로를 둔다. 이 조합도 SJIT·JLC·LG U+의 세 서면 gate 전에는 발주 부품이 아니다.
 - `BK-A7670E`와 `Wio-WM6108`도 exact 판매 옵션·국내 설정·배송·실기 근거가 확보되면 carrier 비교표에서 재평가할 수 있다.
 - HaLow EVB를 Raspberry Pi 5의 40-pin GPIO 위에 HAT처럼 직접 꽂지 않는다. Pi에 active cooler가 장착되어 있으므로 GPIO/SPI는 별도 header·ribbon·harness로 연결한다.
 - 선정 게이트를 통과한 LTE·HaLow 조합을 약 85 × 56 mm의 통신 PCB 한 장에 함께 수용하는 구성을 기구 1순위로 검토한다. direct SMT이면 두 RF 모듈과 주변 회로를 한 장에 실장하고, carrier이면 한 baseboard가 두 carrier를 지지한다.
@@ -43,6 +43,8 @@ HaLow에 한정하지 않고 1~5 km 전체를 다시 비교한 최신 결론은 
 공유기급 외장 장비를 제외하고 85 × 56 mm 적층 보드로 다시 좁힌 최신 판정은 [85 × 56 mm 적층 통신 보드용 로컬 무선 후보 정정](docs/compact-stacked-local-radio-correction-2026-09-07.md)이 우선한다.
 
 시흥 학교 성공을 P0로 고정하고 LTE를 다시 비교한 최신 결론은 [시흥 학교 성공 우선 LTE 재조사](docs/siheung-school-first-lte-research-2026-09-07.md)를 따른다. 이 문서가 LTE 후보 순위에서는 앞선 `SIM7600E` 단독 선두 결론보다 우선한다.
+
+JLC 선주문 약관, 국내 exact LTE 접속 사례와 WHM110A SPI/UART 이중 경로까지 반영해 조합 하나로 좁힌 최신 결론은 [LTE·로컬 통신 원 케이스 2차 재조사](surface-mount/docs/one-case-lte-local-combination-pass2-2026-09-07.md)를 따른다. 이 문서가 원 케이스 부품 조합에서는 앞선 후보 순위를 대체한다.
 
 ## 폴더 구조
 

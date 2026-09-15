@@ -210,7 +210,7 @@ def main():
     parser.add_argument("--port", default="COM3")
     parser.add_argument("--seconds", type=float, default=20.0)
     parser.add_argument("--volume", type=float, default=0.01)
-    parser.add_argument("--lowpass", type=float, default=2400.0)
+    parser.add_argument("--lowpass", type=float, default=0.0)
     parser.add_argument("--output", choices=["mix", "ambient", "voice", "max", "left", "right"], default="mix")
     parser.add_argument("--no-speaker", action="store_true", help="Receive and save mic audio without sending speaker packets back.")
     parser.add_argument("--esp-mic-only", action="store_true", help="Start ESP32 without its speaker output task for isolation testing.")
@@ -223,7 +223,7 @@ def main():
     frames = []
     lowpass = LowPassFilter(args.lowpass)
     reader = MicPacketReader()
-    with serial.Serial(args.port, 921600, timeout=1, write_timeout=1) as port:
+    with serial.Serial(args.port, 1000000, timeout=1, write_timeout=1) as port:
         port.reset_input_buffer()
         port.reset_output_buffer()
         if args.esp_fake_only:

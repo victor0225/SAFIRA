@@ -47,7 +47,7 @@ def main():
     amplitude = max(0, min(32767, int(32767 * args.volume)))
     total_frames = int(args.seconds * SAMPLE_RATE / FRAME_SAMPLES)
 
-    with serial.Serial(args.port, 921600, timeout=1, write_timeout=1) as port:
+    with serial.Serial(args.port, 1000000, timeout=1, write_timeout=1) as port:
         port.reset_input_buffer()
         port.reset_output_buffer()
         start_bridge(port)

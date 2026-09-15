@@ -4,6 +4,14 @@
 
 ## 현재 선택안
 
+### 오디오 실물 시험 기준 (2026-09-16)
+
+- [ESP32 실행 코드와 README](prototype/cods/esp32_inmp3_usb_speaker_bridge_platformio/README.md): 16 kHz, 3채널 PCM16, **1,000,000 baud**, 전원 투입 시 자체 루프백을 실행합니다.
+- [팀원 인계서](for%20teammate/esp32-audio-1m-handoff.md): Pi 담당자가 맞출 통신 규격, 1Mbaud를 선택한 이유, 실행 절차와 검증 한계를 정리했습니다.
+- [클릭음 개선 및 검증 기록](prototype/cods/esp32_inmp3_usb_speaker_bridge_platformio/docs/validation-20260916.md): 클릭음 개선을 사용자가 수용했습니다. 지연 및 작은 소리의 끊김은 해결 판정을 내리지 않고 보류했습니다.
+
+아래 PCB 링크들은 기존 설계 자료입니다. 이번 오디오 코드 갱신은 PCB 제작 파일의 최신성 재검증이나 변경을 포함하지 않습니다.
+
 `second draft/04-rpi-stack-single-side-module-carrier`가 현재 제작 우선안입니다.
 
 - ESP32-WROOM-32D 개발보드, PCM5102A 모듈, PAM8403 모듈은 모두 앞면 소켓에 꽂아 사용

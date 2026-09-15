@@ -61,7 +61,7 @@ residual          나머지 환경음
 
 1. **현재 통신을 확정한다**
    - 실제 ESP32 firmware의 baud, 16 kHz, 20 ms frame, 3채널 순서를 Pi에서 확인한다.
-   - 현재 자료에는 921600과 2000000 baud가 모두 남아 있으므로, 보드에서 확인한 값을 기준으로 하나로 통일한다.
+   - 2026-09-16 현재 CP2102 보드의 기준은 **1,000,000 baud**로 확정했다. 16 kHz, 320 samples, 3채널 순서는 유지한다. [오디오 인계서](../../for%20teammate/esp32-audio-1m-handoff.md)를 기준으로 Pi 설정을 맞춘다.
 
 2. **기존 Top-1을 제대로 재현한다**
    - 팀원이 정제 중인 gunshot/speech/drone/background 데이터로 4-class baseline을 다시 학습한다.

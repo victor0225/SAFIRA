@@ -87,7 +87,7 @@ def main():
     parser.add_argument("wav")
     parser.add_argument("--port", default="COM3")
     parser.add_argument("--volume", type=float, default=0.01)
-    parser.add_argument("--lowpass", type=float, default=2400.0)
+    parser.add_argument("--lowpass", type=float, default=0.0)
     args = parser.parse_args()
 
     lowpass = LowPassFilter(args.lowpass)
@@ -95,7 +95,7 @@ def main():
     frame_bytes = FRAME_SAMPLES * 2
     sequence = 0
 
-    with serial.Serial(args.port, 921600, timeout=1, write_timeout=1) as port:
+    with serial.Serial(args.port, 1000000, timeout=1, write_timeout=1) as port:
         port.reset_input_buffer()
         port.reset_output_buffer()
         start_bridge(port)

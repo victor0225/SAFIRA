@@ -243,7 +243,7 @@ def self_test():
 def main():
     parser = argparse.ArgumentParser(description="Receive ESP32 INMP441x3 PCM16 frames on Raspberry Pi.")
     parser.add_argument("--port", default="/dev/ttyUSB0", help="Raspberry Pi serial port, often /dev/ttyUSB0 or /dev/ttyUSB1.")
-    parser.add_argument("--baud", type=int, default=921600)
+    parser.add_argument("--baud", type=int, default=1000000)
     parser.add_argument("--seconds", type=float, default=0.0, help="0 means run until Ctrl+C.")
     parser.add_argument("--save-prefix", default="", help="Write 3 mono WAV files using this prefix.")
     parser.add_argument("--speaker", choices=["none", "mix", "ambient", "voice", "left", "right", "ai-fallback", "ai-model"], default="none")

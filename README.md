@@ -2,12 +2,16 @@
 
 방음 헤드셋용 ESP32 오디오 브릿지의 프로토타입과 PCB 설계 자료를 정리한 저장소입니다.
 
+## AI 작업 종료 기록 (2026-10-13)
+
+대회 AI의 [최종 기능·성능, 작업 족적, Pi 삭제 로그](AI%20stem/final-records/README.md)를 문서로 보관합니다. 대여 Pi의 우리 실행 묶음과 추가 모델은 반납 정리에서 제거했습니다. 아래 하드웨어 자료와 `AI stem`의 초기 코드가 최종 Pi 배포본을 뜻하지는 않습니다.
+
 ## 현재 선택안
 
 ### 오디오 실물 시험 기준 (2026-09-16)
 
 - [ESP32 실행 코드와 README](prototype/cods/esp32_inmp3_usb_speaker_bridge_platformio/README.md): 16 kHz, 3채널 PCM16, **1,000,000 baud**, 전원 투입 시 자체 루프백을 실행합니다.
-- [팀원 인계서](for%20teammate/esp32-audio-1m-handoff.md): Pi 담당자가 맞출 통신 규격, 1Mbaud를 선택한 이유, 실행 절차와 검증 한계를 정리했습니다.
+- [팀원 인계서](for%20teammate/joeun/esp32-audio-1m-handoff.md): Pi 담당자가 맞출 통신 규격, 1Mbaud를 선택한 이유, 실행 절차와 검증 한계를 정리했습니다.
 - [클릭음 개선 및 검증 기록](prototype/cods/esp32_inmp3_usb_speaker_bridge_platformio/docs/validation-20260916.md): 클릭음 개선을 사용자가 수용했습니다. 지연 및 작은 소리의 끊김은 해결 판정을 내리지 않고 보류했습니다.
 
 아래 PCB 링크들은 기존 설계 자료입니다. 이번 오디오 코드 갱신은 PCB 제작 파일의 최신성 재검증이나 변경을 포함하지 않습니다.

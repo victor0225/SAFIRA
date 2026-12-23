@@ -1,0 +1,32 @@
+{
+  "python_executable": "/opt/safira-ai/.venv/bin/python",
+  "ai_script": "/opt/safira-ai/final_runtime_20261006/live_final.py",
+  "duplex_script": "/opt/safira-communication/03_voice_communication/code/audio_full_duplex.py",
+  "network_config": "/opt/safira-communication/03_voice_communication/configs/pi/network_config.json",
+  "uplink_source": "speech_background",
+  "bridge_port": 6100,
+  "downlink_port": 6200,
+  "rx_gain": 0.01,
+  "ai_args": [
+    "--model",
+    "/opt/safira-ai/models/separator.pt",
+    "--event-model",
+    "/opt/safira-ai/models/event.pt",
+    "--baud",
+    "1000000",
+    "--seconds",
+    "0",
+    "--speech-gain",
+    "0",
+    "--drone-gain",
+    "1.5",
+    "--gunshot-gain",
+    "0.15",
+    "--unknown-gain",
+    "1.0",
+    "--master",
+    "0.01",
+    "--combined-gain",
+    "1.0"
+  ]
+}

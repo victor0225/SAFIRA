@@ -1,0 +1,6 @@
+{
+  "local_ip": "10.77.0.3",
+  "listen_port": 6001,
+  "peer_ip": "10.77.0.2",
+  "peer_port": 6000
+}

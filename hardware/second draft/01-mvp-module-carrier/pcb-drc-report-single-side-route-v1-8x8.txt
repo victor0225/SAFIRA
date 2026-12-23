@@ -1,0 +1,134 @@
+** Drc report for safira_mvp_module_carrier_url_layout_routed.kicad_pcb **
+** Created on 2026-08-10T19:45:10 **
+** Report includes: Errors, Warnings **
+
+** Found 29 DRC violations **
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(31.6000 mm, 38.2000 mm): Track [MIC_WS] on B.Cu, length 9.6000 mm
+    @(24.8000 mm, 28.6600 mm): Track [AMB_SD] on B.Cu, length 18.0000 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(27.0000 mm, 17.8800 mm): Track [DEV_3V3] on B.Cu, length 53.6200 mm
+    @(28.6000 mm, 59.5800 mm): Track [AUD_BCLK] on B.Cu, length 12.1000 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(28.6000 mm, 59.5800 mm): Track [AUD_BCLK] on B.Cu, length 12.1000 mm
+    @(26.2000 mm, 30.5800 mm): Track [VOICE_SD] on B.Cu, length 34.0800 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(22.0000 mm, 38.2000 mm): Track [MIC_WS] on B.Cu, length 12.0800 mm
+    @(24.8000 mm, 28.6600 mm): Track [AMB_SD] on B.Cu, length 8.3000 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(31.6000 mm, 28.0400 mm): Track [AMB_SD] on B.Cu, length 6.8000 mm
+    @(27.0000 mm, 17.8800 mm): Track [DEV_3V3] on B.Cu, length 53.6200 mm
+[clearance]: 공간거리 위반 ( 공간거리 0.2000 mm; 실제값 0.1700 mm)
+    Local override; error
+    @(31.6000 mm, 32.0000 mm): Track [VOICE_SD] on F.Cu, length 10.6000 mm
+    @(31.6000 mm, 33.1200 mm): PTH pad 7 [<no net>] of J2_ESP
+[clearance]: 공간거리 위반 ( 공간거리 0.2000 mm; 실제값 0.1700 mm)
+    Local override; error
+    @(31.6000 mm, 33.1200 mm): PTH pad 7 [<no net>] of J2_ESP
+    @(31.6000 mm, 30.5800 mm): Track [VOICE_SD] on F.Cu, length 1.4200 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(27.0000 mm, 17.8800 mm): Track [DEV_3V3] on B.Cu, length 53.6200 mm
+    @(31.6000 mm, 30.5800 mm): Track [VOICE_SD] on B.Cu, length 5.4000 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(31.6000 mm, 38.2000 mm): Track [MIC_WS] on B.Cu, length 9.6000 mm
+    @(26.2000 mm, 30.5800 mm): Track [VOICE_SD] on B.Cu, length 34.0800 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 5V_IN 와 PCM_VIN)
+    Local override; error
+    @(81.9600 mm, 51.0000 mm): PTH pad 1 [5V_IN] of JP_DAC_VIN
+    @(84.5000 mm, 51.0000 mm): Track [PCM_VIN] on F.Cu, length 1.7000 mm
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(84.5000 mm, 51.0000 mm): Track [PCM_VIN] on F.Cu, length 1.7000 mm
+    @(81.9600 mm, 51.0000 mm): PTH pad 1 [5V_IN] of JP_DAC_VIN
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(38.0000 mm, 84.7000 mm): Track [PCM_VIN] on F.Cu, length 1.1000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(87.0400 mm, 51.0000 mm): Track [3V3_AUDIO] on B.Cu, length 3.5000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(43.9200 mm, 84.7000 mm): Track [PCM_VIN] on F.Cu, length 2.1200 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(38.0000 mm, 84.7000 mm): Track [PCM_VIN] on F.Cu, length 1.1000 mm
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(81.8500 mm, 40.6000 mm): Rectangle of C_AMP_5V_BULK on F.Silkscreen
+    @(80.9200 mm, 44.3500 mm): Rectangle of J_5V_IN on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(85.0000 mm, 55.0000 mm): PCB text 'SPK- NOT GND' on F.Silkscreen
+    @(87.3500 mm, 54.9000 mm): Rectangle of R_PCM_XSMT_PU on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(81.1900 mm, 18.3500 mm): Rectangle of J_SPK_R_OPT on F.Silkscreen
+    @(77.5000 mm, 17.8000 mm): Reference field of J_PAM_MODULE
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(73.8900 mm, 15.1500 mm): Rectangle of J_SPK_L on F.Silkscreen
+    @(77.5000 mm, 17.8000 mm): Reference field of J_PAM_MODULE
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(80.9200 mm, 44.3500 mm): Rectangle of J_5V_IN on F.Silkscreen
+    @(82.7000 mm, 41.5000 mm): Pad 1 [5V_IN] of C_AMP_5V_BULK on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(80.9200 mm, 44.3500 mm): Rectangle of J_5V_IN on F.Silkscreen
+    @(84.7000 mm, 41.5000 mm): Pad 2 [GND] of C_AMP_5V_BULK on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(81.8500 mm, 40.6000 mm): Rectangle of C_AMP_5V_BULK on F.Silkscreen
+    @(82.2700 mm, 43.0000 mm): PTH pad 1 [5V_IN] of J_5V_IN
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(81.8500 mm, 40.6000 mm): Rectangle of C_AMP_5V_BULK on F.Silkscreen
+    @(84.8100 mm, 43.0000 mm): PTH pad 2 [GND] of J_5V_IN
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(85.0000 mm, 55.0000 mm): PCB text 'SPK- NOT GND' on F.Silkscreen
+    @(88.2000 mm, 55.8000 mm): Pad 1 [PCM_XSMT] of R_PCM_XSMT_PU on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(85.0000 mm, 55.0000 mm): PCB text 'SPK- NOT GND' on F.Silkscreen
+    @(90.2000 mm, 55.8000 mm): Pad 2 [3V3_AUDIO] of R_PCM_XSMT_PU on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(81.8500 mm, 38.1000 mm): Rectangle of C_AMP_5V_0U1 on F.Silkscreen
+    @(82.4600 mm, 38.0000 mm): PTH pad 4 [5V_IN] of J_PAM_MODULE
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(81.8500 mm, 38.1000 mm): Rectangle of C_AMP_5V_0U1 on F.Silkscreen
+    @(85.0000 mm, 38.0000 mm): PTH pad 5 [GND] of J_PAM_MODULE
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(77.5000 mm, 17.8000 mm): Reference field of J_PAM_MODULE
+    @(82.5400 mm, 17.0000 mm): PTH pad 1 [SPK_R_PLUS] of J_SPK_R_OPT
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(77.5000 mm, 17.8000 mm): Reference field of J_PAM_MODULE
+    @(72.5400 mm, 16.5000 mm): PTH pad 1 [SPK_L_PLUS] of J_SPK_L
+
+** Found 1 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(43.9200 mm, 84.7000 mm): Track [PCM_VIN] on F.Cu, length 2.1200 mm
+    @(38.0000 mm, 84.7000 mm): Track [PCM_VIN] on F.Cu, length 1.1000 mm
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

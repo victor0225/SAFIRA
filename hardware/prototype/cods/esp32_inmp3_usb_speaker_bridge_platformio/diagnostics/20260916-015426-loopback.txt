@@ -1,0 +1,240 @@
+LAT ms=1019 frames=13 depth=0 depth_max=1 queue_avg_us=20 queue_max_us=22 ready_avg_us=2087 ready_max_us=2065 write_avg_us=16849 write_max_us=16876 read_us=16710,1362 enqueue_us=7
+STAT ms=1019 capture=14 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,3451,6232 clip=0,0,0
+LAT ms=2019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1888 ready_max_us=1946 write_avg_us=16859 write_max_us=16884 read_us=16696,1362 enqueue_us=7
+STAT ms=2019 capture=64 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,3451,9636 clip=0,0,0
+LAT ms=3019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=31 ready_avg_us=1928 ready_max_us=1968 write_avg_us=16857 write_max_us=16881 read_us=16720,1363 enqueue_us=8
+STAT ms=3019 capture=114 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,3451,9636 clip=0,0,0
+LAT ms=4019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1924 ready_max_us=1950 write_avg_us=16861 write_max_us=16883 read_us=16712,1362 enqueue_us=7
+STAT ms=4019 capture=164 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,3451,9636 clip=0,0,0
+STAT ms=5019 capture=214 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,3451,9636 clip=0,0,0
+LAT ms=6019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1927 ready_max_us=1948 write_avg_us=16858 write_max_us=16879 read_us=16722,1363 enqueue_us=7
+STAT ms=6019 capture=264 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,3451,9636 clip=0,0,0
+LAT ms=7019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1925 ready_max_us=1953 write_avg_us=16861 write_max_us=16882 read_us=16720,1362 enqueue_us=7
+STAT ms=7019 capture=314 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,3451,9636 clip=0,0,0
+LAT ms=8019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1927 ready_max_us=1944 write_avg_us=16858 write_max_us=16881 read_us=16702,1362 enqueue_us=8
+STAT ms=8019 capture=364 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,3451,9636 clip=0,0,0
+LAT ms=9019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1925 ready_max_us=1942 write_avg_us=16861 write_max_us=16887 read_us=16718,1363 enqueue_us=8
+STAT ms=9019 capture=414 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,3451,9636 clip=0,0,0
+LAT ms=10019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1925 ready_max_us=1943 write_avg_us=16861 write_max_us=16885 read_us=16705,1362 enqueue_us=7
+STAT ms=10019 capture=464 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,3451,9636 clip=0,0,0
+LAT ms=11019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1925 ready_max_us=1947 write_avg_us=16861 write_max_us=16883 read_us=16722,1362 enqueue_us=7
+STAT ms=11019 capture=514 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,3451,9636 clip=0,0,0
+LAT ms=12019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1927 ready_max_us=1941 write_avg_us=16859 write_max_us=16880 read_us=16701,1363 enqueue_us=7
+STAT ms=12019 capture=564 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,3451,9636 clip=0,0,0
+LAT ms=13019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1924 ready_max_us=1949 write_avg_us=16862 write_max_us=16890 read_us=16706,1362 enqueue_us=7
+STAT ms=13019 capture=614 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,3451,9636 clip=0,0,0
+LAT ms=14019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1926 ready_max_us=1948 write_avg_us=16860 write_max_us=16882 read_us=16708,1362 enqueue_us=7
+STAT ms=14019 capture=664 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,3451,9636 clip=0,0,0
+LAT ms=15019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1925 ready_max_us=1946 write_avg_us=16861 write_max_us=16884 read_us=16703,1363 enqueue_us=8
+STAT ms=15019 capture=714 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=16019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1927 ready_max_us=1945 write_avg_us=16858 write_max_us=16884 read_us=16724,1362 enqueue_us=7
+STAT ms=16019 capture=764 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=17019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1927 ready_max_us=1945 write_avg_us=16859 write_max_us=16883 read_us=16709,1362 enqueue_us=7
+STAT ms=17019 capture=814 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=18019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1924 ready_max_us=1944 write_avg_us=16863 write_max_us=16884 read_us=16714,1363 enqueue_us=7
+STAT ms=18019 capture=864 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=19019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1924 ready_max_us=1947 write_avg_us=16862 write_max_us=16880 read_us=16703,1362 enqueue_us=7
+STAT ms=19019 capture=914 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=20019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1925 ready_max_us=1941 write_avg_us=16861 write_max_us=16883 read_us=16699,1362 enqueue_us=8
+STAT ms=20019 capture=964 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=21019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1924 ready_max_us=1942 write_avg_us=16862 write_max_us=16881 read_us=16716,1363 enqueue_us=7
+STAT ms=21019 capture=1014 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=22019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1925 ready_max_us=1952 write_avg_us=16861 write_max_us=16881 read_us=16703,1362 enqueue_us=7
+STAT ms=22019 capture=1064 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=23019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1927 ready_max_us=1947 write_avg_us=16858 write_max_us=16880 read_us=16705,1362 enqueue_us=7
+STAT ms=23019 capture=1114 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=24019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1926 ready_max_us=1947 write_avg_us=16860 write_max_us=16879 read_us=16718,1363 enqueue_us=7
+STAT ms=24019 capture=1164 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=25019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1928 ready_max_us=1950 write_avg_us=16858 write_max_us=16880 read_us=16696,1362 enqueue_us=7
+STAT ms=25019 capture=1214 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=26019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1922 ready_max_us=1946 write_avg_us=16865 write_max_us=16887 read_us=16707,1362 enqueue_us=7
+STAT ms=26019 capture=1264 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=27019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1923 ready_max_us=1944 write_avg_us=16863 write_max_us=16893 read_us=16711,1363 enqueue_us=7
+STAT ms=27019 capture=1314 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=28019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1924 ready_max_us=1945 write_avg_us=16862 write_max_us=16891 read_us=16708,1362 enqueue_us=7
+STAT ms=28019 capture=1364 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=29019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1919 ready_max_us=1948 write_avg_us=16868 write_max_us=16895 read_us=16710,1362 enqueue_us=7
+STAT ms=29019 capture=1414 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=30019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1925 ready_max_us=1944 write_avg_us=16861 write_max_us=16883 read_us=16701,1363 enqueue_us=7
+STAT ms=30019 capture=1464 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=31019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1925 ready_max_us=1942 write_avg_us=16861 write_max_us=16881 read_us=16714,1362 enqueue_us=7
+STAT ms=31019 capture=1514 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=32019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1925 ready_max_us=1947 write_avg_us=16862 write_max_us=16881 read_us=16719,1362 enqueue_us=8
+STAT ms=32019 capture=1564 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=33019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1925 ready_max_us=1947 write_avg_us=16861 write_max_us=16882 read_us=16710,1363 enqueue_us=8
+STAT ms=33019 capture=1614 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=34019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1924 ready_max_us=1944 write_avg_us=16862 write_max_us=16891 read_us=16706,1362 enqueue_us=7
+STAT ms=34019 capture=1664 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=35019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1926 ready_max_us=1946 write_avg_us=16861 write_max_us=16881 read_us=16705,1362 enqueue_us=7
+STAT ms=35019 capture=1714 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=36019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1928 ready_max_us=1950 write_avg_us=16857 write_max_us=16884 read_us=16698,1363 enqueue_us=8
+STAT ms=36019 capture=1764 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=37019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1925 ready_max_us=1948 write_avg_us=16861 write_max_us=16897 read_us=16720,1362 enqueue_us=7
+STAT ms=37019 capture=1814 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=38019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1925 ready_max_us=1952 write_avg_us=16861 write_max_us=16885 read_us=16703,1362 enqueue_us=8
+STAT ms=38019 capture=1864 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=39019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1925 ready_max_us=1948 write_avg_us=16861 write_max_us=16888 read_us=16719,1363 enqueue_us=7
+STAT ms=39019 capture=1914 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=40019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1922 ready_max_us=1935 write_avg_us=16865 write_max_us=16900 read_us=16710,1362 enqueue_us=7
+STAT ms=40019 capture=1964 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=41019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1923 ready_max_us=1946 write_avg_us=16863 write_max_us=16885 read_us=16705,1362 enqueue_us=7
+STAT ms=41019 capture=2014 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=42019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1924 ready_max_us=1946 write_avg_us=16862 write_max_us=16887 read_us=16719,1363 enqueue_us=7
+STAT ms=42019 capture=2064 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=43019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1925 ready_max_us=1940 write_avg_us=16861 write_max_us=16882 read_us=16717,1362 enqueue_us=7
+STAT ms=43019 capture=2114 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=44019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1920 ready_max_us=1945 write_avg_us=16867 write_max_us=16893 read_us=16717,1362 enqueue_us=7
+STAT ms=44019 capture=2164 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=45019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1919 ready_max_us=1945 write_avg_us=16868 write_max_us=16893 read_us=16721,1363 enqueue_us=7
+STAT ms=45019 capture=2214 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=46019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1922 ready_max_us=1951 write_avg_us=16866 write_max_us=16888 read_us=16724,1362 enqueue_us=8
+STAT ms=46019 capture=2264 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=47019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1922 ready_max_us=1941 write_avg_us=16865 write_max_us=16886 read_us=16711,1362 enqueue_us=7
+STAT ms=47019 capture=2314 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=48019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1918 ready_max_us=1941 write_avg_us=16869 write_max_us=16894 read_us=16730,1363 enqueue_us=7
+STAT ms=48019 capture=2364 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=49019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1920 ready_max_us=1944 write_avg_us=16868 write_max_us=16891 read_us=16728,1362 enqueue_us=7
+STAT ms=49019 capture=2414 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=50019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1916 ready_max_us=1938 write_avg_us=16872 write_max_us=16890 read_us=16711,1362 enqueue_us=7
+STAT ms=50019 capture=2464 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=51019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1919 ready_max_us=1950 write_avg_us=16868 write_max_us=16898 read_us=16707,1363 enqueue_us=7
+STAT ms=51019 capture=2514 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=52019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1920 ready_max_us=1945 write_avg_us=16868 write_max_us=16893 read_us=16711,1362 enqueue_us=7
+STAT ms=52019 capture=2564 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=53019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1915 ready_max_us=1936 write_avg_us=16873 write_max_us=16896 read_us=16726,1362 enqueue_us=7
+STAT ms=53019 capture=2614 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=54019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1916 ready_max_us=1937 write_avg_us=16872 write_max_us=16897 read_us=16719,1363 enqueue_us=7
+STAT ms=54019 capture=2664 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=55019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1920 ready_max_us=1939 write_avg_us=16867 write_max_us=16890 read_us=16704,1362 enqueue_us=8
+STAT ms=55019 capture=2714 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=56019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1919 ready_max_us=1940 write_avg_us=16868 write_max_us=16896 read_us=16735,1362 enqueue_us=7
+STAT ms=56019 capture=2764 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=57019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1920 ready_max_us=1938 write_avg_us=16868 write_max_us=16887 read_us=16711,1363 enqueue_us=7
+STAT ms=57019 capture=2814 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=58019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1919 ready_max_us=1934 write_avg_us=16868 write_max_us=16890 read_us=16706,1362 enqueue_us=7
+STAT ms=58019 capture=2864 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=59019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1914 ready_max_us=1941 write_avg_us=16874 write_max_us=16901 read_us=16712,1362 enqueue_us=7
+STAT ms=59019 capture=2914 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=60019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1917 ready_max_us=1948 write_avg_us=16871 write_max_us=16899 read_us=16726,1363 enqueue_us=7
+STAT ms=60019 capture=2964 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=61019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=32 ready_avg_us=1921 ready_max_us=1970 write_avg_us=16866 write_max_us=16891 read_us=16721,1362 enqueue_us=8
+STAT ms=61019 capture=3014 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=62019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1920 ready_max_us=1950 write_avg_us=16868 write_max_us=16897 read_us=16716,1362 enqueue_us=8
+STAT ms=62019 capture=3064 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=63019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1922 ready_max_us=1939 write_avg_us=16865 write_max_us=16892 read_us=16714,1363 enqueue_us=7
+STAT ms=63019 capture=3114 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=64019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1923 ready_max_us=1941 write_avg_us=16863 write_max_us=16895 read_us=16702,1362 enqueue_us=7
+STAT ms=64019 capture=3164 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=65019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1924 ready_max_us=1948 write_avg_us=16862 write_max_us=16897 read_us=16716,1362 enqueue_us=8
+STAT ms=65019 capture=3214 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=66019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1919 ready_max_us=1952 write_avg_us=16868 write_max_us=16894 read_us=16719,1363 enqueue_us=8
+STAT ms=66019 capture=3264 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=67019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1915 ready_max_us=1944 write_avg_us=16873 write_max_us=16903 read_us=16745,1362 enqueue_us=8
+STAT ms=67019 capture=3314 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=68019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1920 ready_max_us=1943 write_avg_us=16867 write_max_us=16903 read_us=16707,1362 enqueue_us=8
+STAT ms=68019 capture=3364 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=69019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1922 ready_max_us=1939 write_avg_us=16865 write_max_us=16889 read_us=16706,1363 enqueue_us=8
+STAT ms=69019 capture=3414 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=70019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1920 ready_max_us=1944 write_avg_us=16867 write_max_us=16898 read_us=16719,1362 enqueue_us=7
+STAT ms=70019 capture=3464 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=71019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1921 ready_max_us=1941 write_avg_us=16866 write_max_us=16887 read_us=16712,1362 enqueue_us=7
+STAT ms=71019 capture=3514 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=72019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1917 ready_max_us=1946 write_avg_us=16872 write_max_us=16892 read_us=16713,1363 enqueue_us=8
+STAT ms=72019 capture=3564 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=73019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1921 ready_max_us=1939 write_avg_us=16865 write_max_us=16886 read_us=16721,1362 enqueue_us=7
+STAT ms=73019 capture=3614 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=74019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1922 ready_max_us=1950 write_avg_us=16864 write_max_us=16887 read_us=16719,1362 enqueue_us=8
+STAT ms=74019 capture=3664 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=75019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1923 ready_max_us=1952 write_avg_us=16863 write_max_us=16887 read_us=16732,1363 enqueue_us=7
+STAT ms=75019 capture=3714 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=76019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1918 ready_max_us=1942 write_avg_us=16869 write_max_us=16893 read_us=16720,1362 enqueue_us=7
+STAT ms=76019 capture=3764 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=77019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1922 ready_max_us=1941 write_avg_us=16865 write_max_us=16897 read_us=16703,1362 enqueue_us=7
+STAT ms=77019 capture=3814 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=78019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1922 ready_max_us=1936 write_avg_us=16865 write_max_us=16890 read_us=16712,1363 enqueue_us=7
+STAT ms=78019 capture=3864 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=79019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1921 ready_max_us=1946 write_avg_us=16866 write_max_us=16892 read_us=16701,1362 enqueue_us=7
+STAT ms=79019 capture=3914 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=80019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1918 ready_max_us=1948 write_avg_us=16870 write_max_us=16890 read_us=16700,1362 enqueue_us=7
+STAT ms=80019 capture=3964 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=81019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1918 ready_max_us=1941 write_avg_us=16869 write_max_us=16892 read_us=16720,1363 enqueue_us=7
+STAT ms=81019 capture=4014 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=82019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1919 ready_max_us=1939 write_avg_us=16868 write_max_us=16890 read_us=16723,1362 enqueue_us=7
+STAT ms=82019 capture=4064 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=83019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1917 ready_max_us=1940 write_avg_us=16871 write_max_us=16899 read_us=16713,1362 enqueue_us=7
+STAT ms=83019 capture=4114 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=84019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1917 ready_max_us=1940 write_avg_us=16870 write_max_us=16894 read_us=16714,1363 enqueue_us=8
+STAT ms=84019 capture=4164 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=85019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1917 ready_max_us=1941 write_avg_us=16871 write_max_us=16897 read_us=16734,1362 enqueue_us=8
+STAT ms=85019 capture=4214 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=86019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1920 ready_max_us=1943 write_avg_us=16867 write_max_us=16897 read_us=16740,1362 enqueue_us=7
+STAT ms=86019 capture=4264 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=87019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1919 ready_max_us=1942 write_avg_us=16868 write_max_us=16889 read_us=16699,1363 enqueue_us=7
+STAT ms=87019 capture=4314 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=88019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1920 ready_max_us=1949 write_avg_us=16867 write_max_us=16895 read_us=16741,1362 enqueue_us=7
+STAT ms=88019 capture=4364 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=89019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1917 ready_max_us=1950 write_avg_us=16871 write_max_us=16904 read_us=16713,1362 enqueue_us=7
+STAT ms=89019 capture=4414 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=90019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1918 ready_max_us=1940 write_avg_us=16870 write_max_us=16898 read_us=16723,1363 enqueue_us=7
+STAT ms=90019 capture=4464 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=91019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1918 ready_max_us=1944 write_avg_us=16869 write_max_us=16885 read_us=16703,1362 enqueue_us=7
+STAT ms=91019 capture=4514 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=92019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=31 ready_avg_us=1921 ready_max_us=1969 write_avg_us=16865 write_max_us=16903 read_us=16718,1362 enqueue_us=8
+STAT ms=92019 capture=4564 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=93019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1920 ready_max_us=1949 write_avg_us=16867 write_max_us=16889 read_us=16725,1363 enqueue_us=7
+STAT ms=93019 capture=4614 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=94019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1916 ready_max_us=1937 write_avg_us=16872 write_max_us=16898 read_us=16727,1362 enqueue_us=8
+STAT ms=94019 capture=4664 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=95019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1917 ready_max_us=1933 write_avg_us=16870 write_max_us=16895 read_us=16706,1362 enqueue_us=8
+STAT ms=95019 capture=4714 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=96019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1922 ready_max_us=1949 write_avg_us=16865 write_max_us=16889 read_us=16703,1363 enqueue_us=8
+STAT ms=96019 capture=4764 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=97019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1920 ready_max_us=1940 write_avg_us=16868 write_max_us=16890 read_us=16716,1362 enqueue_us=7
+STAT ms=97019 capture=4814 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=98019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1920 ready_max_us=1941 write_avg_us=16867 write_max_us=16890 read_us=16721,1362 enqueue_us=7
+STAT ms=98019 capture=4864 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=99019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1919 ready_max_us=1942 write_avg_us=16868 write_max_us=16890 read_us=16719,1363 enqueue_us=8
+STAT ms=99019 capture=4914 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=100019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1920 ready_max_us=1938 write_avg_us=16867 write_max_us=16890 read_us=16712,1362 enqueue_us=7
+STAT ms=100019 capture=4964 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=101019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1916 ready_max_us=1947 write_avg_us=16871 write_max_us=16904 read_us=16697,1362 enqueue_us=8
+STAT ms=101019 capture=5014 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=102019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1924 ready_max_us=1946 write_avg_us=16862 write_max_us=16892 read_us=16715,1363 enqueue_us=7
+STAT ms=102019 capture=5064 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=103019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1920 ready_max_us=1946 write_avg_us=16867 write_max_us=16895 read_us=16731,1362 enqueue_us=7
+STAT ms=103019 capture=5114 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=104019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1919 ready_max_us=1947 write_avg_us=16868 write_max_us=16889 read_us=16697,1362 enqueue_us=7
+STAT ms=104019 capture=5164 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=105019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=31 ready_avg_us=1921 ready_max_us=1968 write_avg_us=16866 write_max_us=16889 read_us=16720,1363 enqueue_us=7
+STAT ms=105019 capture=5214 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=106019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=31 ready_avg_us=1923 ready_max_us=1972 write_avg_us=16864 write_max_us=16884 read_us=16721,1362 enqueue_us=7
+STAT ms=106019 capture=5264 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=107019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1918 ready_max_us=1949 write_avg_us=16870 write_max_us=16894 read_us=16725,1362 enqueue_us=7
+STAT ms=107019 capture=5314 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=108019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=30 ready_avg_us=1917 ready_max_us=1969 write_avg_us=16870 write_max_us=16896 read_us=16717,1363 enqueue_us=7
+STAT ms=108019 capture=5364 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=109019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1918 ready_max_us=1943 write_avg_us=16870 write_max_us=16889 read_us=16720,1362 enqueue_us=7
+STAT ms=109019 capture=5414 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=110019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1917 ready_max_us=1945 write_avg_us=16870 write_max_us=16896 read_us=16735,1362 enqueue_us=7
+STAT ms=110019 capture=5464 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=111019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1915 ready_max_us=1950 write_avg_us=16873 write_max_us=16900 read_us=16703,1363 enqueue_us=7
+STAT ms=111019 capture=5514 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=112019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1919 ready_max_us=1936 write_avg_us=16868 write_max_us=16899 read_us=16731,1362 enqueue_us=7
+STAT ms=112019 capture=5564 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=113019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1918 ready_max_us=1932 write_avg_us=16871 write_max_us=16894 read_us=16723,1362 enqueue_us=8
+STAT ms=113019 capture=5614 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=114019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1921 ready_max_us=1939 write_avg_us=16867 write_max_us=16891 read_us=16718,1363 enqueue_us=7
+STAT ms=114019 capture=5664 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=115019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=32 ready_avg_us=1916 ready_max_us=1967 write_avg_us=16872 write_max_us=16897 read_us=16707,1362 enqueue_us=7
+STAT ms=115019 capture=5714 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=116019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1920 ready_max_us=1945 write_avg_us=16867 write_max_us=16896 read_us=16723,1362 enqueue_us=7
+STAT ms=116019 capture=5764 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=117019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1925 ready_max_us=1952 write_avg_us=16861 write_max_us=16892 read_us=16699,1363 enqueue_us=8
+STAT ms=117019 capture=5814 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=118019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1922 ready_max_us=1950 write_avg_us=16865 write_max_us=16883 read_us=16720,1362 enqueue_us=7
+STAT ms=118019 capture=5864 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=119019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1919 ready_max_us=1942 write_avg_us=16869 write_max_us=16901 read_us=16705,1362 enqueue_us=7
+STAT ms=119019 capture=5914 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=120019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=19 ready_avg_us=1917 ready_max_us=1934 write_avg_us=16871 write_max_us=16892 read_us=16718,1363 enqueue_us=7
+STAT ms=120019 capture=5964 qempty=1 write_error=0 short_write=0 short_read=0,0 peak=5279,6471,9636 clip=0,0,0
+LAT ms=121019 frames=50 depth=1 depth_max=1 queue_avg_us=18 queue_max_us=31 ready_avg_us=1917 ready_max_us=1968 write_avg_us=16871 write_max_us=16897 read_us=16728,1362 enqueue_us=7

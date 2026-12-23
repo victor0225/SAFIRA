@@ -1,0 +1,18 @@
+** Drc report for safira_04_rpi_stack_single_side_85x56_4layer_DRC0.kicad_pcb **
+** Created on 2026-08-18T20:07:25 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 0 DRC violations **
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

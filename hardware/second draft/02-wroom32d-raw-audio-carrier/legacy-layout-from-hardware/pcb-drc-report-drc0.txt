@@ -1,0 +1,45 @@
+** Drc report for safira_wroom32d_carrier_drc0.kicad_pcb **
+** Created on 2026-08-10T14:05:40 **
+** Report includes: Errors, Warnings **
+
+** Found 9 DRC violations **
+[lib_footprint_mismatch]: 풋프린트 'PinHeader_1x05_P2.54mm_Horizontal'이(가) 라이브러리 'Connector_PinHeader_2.54mm'의 사본과 일치하지 않습니다
+    Local override; warning
+    @(15.0000 mm, 25.0000 mm): Footprint J_AMB_L
+[lib_footprint_mismatch]: 풋프린트 'PinHeader_1x05_P2.54mm_Horizontal'이(가) 라이브러리 'Connector_PinHeader_2.54mm'의 사본과 일치하지 않습니다
+    Local override; warning
+    @(15.0000 mm, 45.0000 mm): Footprint J_AMB_R
+[lib_footprint_mismatch]: 풋프린트 'PinHeader_1x05_P2.54mm_Horizontal'이(가) 라이브러리 'Connector_PinHeader_2.54mm'의 사본과 일치하지 않습니다
+    Local override; warning
+    @(15.0000 mm, 70.0000 mm): Footprint J_VOICE
+[lib_footprint_mismatch]: 풋프린트 'PinHeader_1x09_P2.54mm_Horizontal'이(가) 라이브러리 'Connector_PinHeader_2.54mm'의 사본과 일치하지 않습니다
+    Local override; warning
+    @(75.0000 mm, 25.0000 mm): Footprint J_ESP_SIG
+[lib_footprint_mismatch]: 풋프린트 'PinHeader_1x06_P2.54mm_Horizontal'이(가) 라이브러리 'Connector_PinHeader_2.54mm'의 사본과 일치하지 않습니다
+    Local override; warning
+    @(112.0000 mm, 55.0000 mm): Footprint J_PCM_MOD
+[lib_footprint_mismatch]: 풋프린트 'PinHeader_1x06_P2.54mm_Horizontal'이(가) 라이브러리 'Connector_PinHeader_2.54mm'의 사본과 일치하지 않습니다
+    Local override; warning
+    @(112.0000 mm, 88.0000 mm): Footprint J_PAM_MOD
+[lib_footprint_mismatch]: 풋프린트 'PinHeader_1x02_P2.54mm_Horizontal'이(가) 라이브러리 'Connector_PinHeader_2.54mm'의 사본과 일치하지 않습니다
+    Local override; warning
+    @(165.0000 mm, 20.0000 mm): Footprint J_PWR
+[lib_footprint_mismatch]: 풋프린트 'PinHeader_1x02_P2.54mm_Horizontal'이(가) 라이브러리 'Connector_PinHeader_2.54mm'의 사본과 일치하지 않습니다
+    Local override; warning
+    @(165.0000 mm, 88.0000 mm): Footprint J_SPK
+[lib_footprint_mismatch]: 풋프린트 'PinHeader_1x02_P2.54mm_Horizontal'이(가) 라이브러리 'Connector_PinHeader_2.54mm'의 사본과 일치하지 않습니다
+    Local override; warning
+    @(35.0000 mm, 110.0000 mm): Footprint JP_3V3_SEL
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

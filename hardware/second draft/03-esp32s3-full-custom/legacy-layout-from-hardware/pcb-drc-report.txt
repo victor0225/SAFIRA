@@ -1,0 +1,1021 @@
+** Drc report for safira_esp32s3_full_custom.kicad_pcb **
+** Created on 2026-08-10T13:39:26 **
+** Report includes: Errors, Warnings **
+
+** Found 193 DRC violations **
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(57.0000 mm, 37.0000 mm): Track [VOICE_SD] on F.Cu, length 25.3493 mm
+    @(36.8000 mm, 56.0000 mm): Track [USB_D_N_SER] on F.Cu, length 19.8252 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 5V_FUSED 와 REG_SW)
+    Local override; error
+    @(24.0000 mm, 15.0000 mm): Track [5V_FUSED] on F.Cu, length 64.0000 mm
+    @(27.2000 mm, 15.0000 mm): Pad 1 [REG_SW] of L1 on F.Cu
+[clearance]: 공간거리 위반 ( 공간거리 0.2000 mm; 실제값 0.0005 mm)
+    Local override; error
+    @(33.0000 mm, 40.0800 mm): Track [AUD_BCLK] on B.Cu, length 36.8793 mm
+    @(57.0000 mm, 35.0000 mm): Track [AUD_WS] on B.Cu, length 25.1806 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 DAC_OUTL 와 3V3)
+    Local override; error
+    @(75.0000 mm, 32.0750 mm): Track [DAC_OUTL] on F.Cu, length 7.3380 mm
+    @(75.0000 mm, 32.0750 mm): Pad 20 [3V3] of U_PCM on F.Cu
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 3V3 와 AMB_BCLK)
+    Local override; error
+    @(33.0000 mm, 35.0000 mm): PTH pad 1 [3V3] of J_VOICE
+    @(57.0000 mm, 27.0000 mm): Track [AMB_BCLK] on F.Cu, length 39.2439 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 3V3 와 GND)
+    Local override; error
+    @(7.0000 mm, 35.0000 mm): PTH pad 1 [3V3] of J_AMB_L
+    @(7.0000 mm, 37.5400 mm): Track [GND] on In1.Cu, length 9.5400 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 USB_CONN_D_N 와 USB_CONN_D_P)
+    Local override; error
+    @(16.0000 mm, 53.8000 mm): Pad B7 [USB_CONN_D_N] of J_USB on F.Cu
+    @(13.0000 mm, 53.8000 mm): Track [USB_CONN_D_P] on F.Cu, length 15.9177 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 GND 와 3V3)
+    Local override; error
+    @(20.8000 mm, 63.0000 mm): Track [GND] on In1.Cu, length 35.0000 mm
+    @(20.0000 mm, 35.0000 mm): PTH pad 1 [3V3] of J_AMB_R
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 AUD_BCLK 와 AMB_SD)
+    Local override; error
+    @(33.0000 mm, 40.0800 mm): PTH pad 3 [AUD_BCLK] of J_VOICE
+    @(57.0000 mm, 31.0000 mm): Track [AMB_SD] on F.Cu, length 39.6170 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(31.1000 mm, 54.9500 mm): Track [USB_D_N] on F.Cu, length 4.2323 mm
+    @(15.0000 mm, 53.8000 mm): Track [USB_CONN_D_N] on F.Cu, length 16.1410 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 GND 와 AMB_WS)
+    Local override; error
+    @(33.0000 mm, 37.5400 mm): PTH pad 2 [GND] of J_VOICE
+    @(57.0000 mm, 29.0000 mm): Track [AMB_WS] on F.Cu, length 39.4272 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 GND 와 3V3)
+    Local override; error
+    @(20.0000 mm, 37.5400 mm): Track [GND] on In1.Cu, length 9.5400 mm
+    @(20.0000 mm, 35.0000 mm): PTH pad 1 [3V3] of J_AMB_R
+[clearance]: 공간거리 위반 ( 공간거리 0.2000 mm; 실제값 0.0009 mm)
+    Local override; error
+    @(57.0000 mm, 37.0000 mm): Track [VOICE_SD] on F.Cu, length 25.3493 mm
+    @(49.0000 mm, 39.0000 mm): Pad 24 [USB_D_P] of U_ESP on F.Cu
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 SPK_MINUS_NOT_GND 와 AMP_INL)
+    Local override; error
+    @(85.0000 mm, 48.5550 mm): Pad 1 [SPK_MINUS_NOT_GND] of U_AMP on F.Cu
+    @(86.8000 mm, 36.0000 mm): Track [AMP_INL] on F.Cu, length 12.6834 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트 3V3 와 GND)
+    Local override; error
+    @(33.0000 mm, 35.0000 mm): PTH pad 1 [3V3] of J_VOICE
+    @(33.0000 mm, 37.5400 mm): Track [GND] on In1.Cu, length 9.5400 mm
+[shorting_items]: 두 개의 네트를 단락시키는 개체 (네트  와 SPK_PLUS)
+    Local override; error
+    @(91.0000 mm, 48.5550 mm): Pad 16 [<no net>] of U_AMP on F.Cu
+    @(91.0000 mm, 48.5550 mm): Track [SPK_PLUS] on F.Cu, length 10.2732 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(85.0000 mm, 48.5550 mm): Track [SPK_MINUS_NOT_GND] on F.Cu, length 16.6352 mm
+    @(86.8000 mm, 36.0000 mm): Track [AMP_INL] on F.Cu, length 12.6834 mm
+[clearance]: 공간거리 위반 ( 공간거리 0.2000 mm; 실제값 0.0250 mm)
+    Local override; error
+    @(69.0000 mm, 34.6750 mm): Pad 5 [DAC_VNEG] of U_PCM on F.Cu
+    @(55.0000 mm, 39.0000 mm): Track [DAC_OUTL] on F.Cu, length 14.5602 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(57.0000 mm, 37.0000 mm): Track [VOICE_SD] on F.Cu, length 25.3493 mm
+    @(36.8000 mm, 53.0000 mm): Track [USB_D_P_SER] on F.Cu, length 18.5699 mm
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(24.0000 mm, 15.0000 mm): Track [5V_FUSED] on F.Cu, length 64.0000 mm
+    @(27.2000 mm, 15.0000 mm): Pad 1 [REG_SW] of L1 on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(24.0000 mm, 15.0000 mm): Track [5V_FUSED] on F.Cu, length 64.0000 mm
+    @(28.8000 mm, 15.0000 mm): Pad 2 [3V3] of L1 on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(57.0000 mm, 37.0000 mm): Track [VOICE_SD] on F.Cu, length 25.3493 mm
+    @(51.0000 mm, 39.0000 mm): Pad 1 [GND] of U_ESP on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(13.0000 mm, 53.8000 mm): Track [USB_CONN_D_P] on F.Cu, length 15.9177 mm
+    @(18.0000 mm, 53.8000 mm): Pad CC2 [USB_CC2] of J_USB on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(57.0000 mm, 37.0000 mm): Track [VOICE_SD] on F.Cu, length 25.3493 mm
+    @(53.0000 mm, 39.0000 mm): Pad 2 [GND] of U_ESP on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(13.0000 mm, 53.8000 mm): Track [USB_CONN_D_P] on F.Cu, length 15.9177 mm
+    @(19.0000 mm, 53.8000 mm): Pad VBUS [USB_VBUS_SENSE_TP] of J_USB on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(13.0000 mm, 53.8000 mm): Track [USB_CONN_D_P] on F.Cu, length 15.9177 mm
+    @(20.0000 mm, 53.8000 mm): Pad GND [GND] of J_USB on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(13.0000 mm, 53.8000 mm): Track [USB_CONN_D_P] on F.Cu, length 15.9177 mm
+    @(15.0000 mm, 53.8000 mm): Pad A7 [USB_CONN_D_N] of J_USB on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(75.0000 mm, 32.0750 mm): Track [DAC_OUTL] on F.Cu, length 7.3380 mm
+    @(75.0000 mm, 32.0750 mm): Pad 20 [3V3] of U_PCM on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(13.0000 mm, 53.8000 mm): Track [USB_CONN_D_P] on F.Cu, length 15.9177 mm
+    @(16.0000 mm, 53.8000 mm): Pad B7 [USB_CONN_D_N] of J_USB on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(75.0000 mm, 32.0750 mm): Track [DAC_OUTL] on F.Cu, length 7.3380 mm
+    @(75.0000 mm, 32.7250 mm): Pad 19 [GND] of U_PCM on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(13.0000 mm, 53.8000 mm): Track [USB_CONN_D_P] on F.Cu, length 15.9177 mm
+    @(17.0000 mm, 53.8000 mm): Pad CC1 [USB_CC1] of J_USB on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(15.0000 mm, 53.8000 mm): Track [USB_CONN_D_N] on F.Cu, length 16.1410 mm
+    @(18.0000 mm, 53.8000 mm): Pad CC2 [USB_CC2] of J_USB on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(86.8000 mm, 36.0000 mm): Track [AMP_INL] on F.Cu, length 12.6834 mm
+    @(85.0000 mm, 48.5550 mm): Pad 1 [SPK_MINUS_NOT_GND] of U_AMP on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(15.0000 mm, 53.8000 mm): Track [USB_CONN_D_N] on F.Cu, length 16.1410 mm
+    @(19.0000 mm, 53.8000 mm): Pad VBUS [USB_VBUS_SENSE_TP] of J_USB on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(91.0000 mm, 48.5550 mm): Track [SPK_PLUS] on F.Cu, length 10.2732 mm
+    @(91.0000 mm, 48.5550 mm): Pad 16 [<no net>] of U_AMP on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(15.0000 mm, 53.8000 mm): Track [USB_CONN_D_N] on F.Cu, length 16.1410 mm
+    @(20.0000 mm, 53.8000 mm): Pad GND [GND] of J_USB on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(91.0000 mm, 48.5550 mm): Track [SPK_PLUS] on F.Cu, length 10.2732 mm
+    @(91.0000 mm, 49.8250 mm): Pad 15 [GND] of U_AMP on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(15.0000 mm, 53.8000 mm): Track [USB_CONN_D_N] on F.Cu, length 16.1410 mm
+    @(31.1000 mm, 54.9500 mm): Pad 4 [USB_D_N] of U_ESD on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(15.0000 mm, 53.8000 mm): Track [USB_CONN_D_N] on F.Cu, length 16.1410 mm
+    @(17.0000 mm, 53.8000 mm): Pad CC1 [USB_CC1] of J_USB on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(85.0000 mm, 48.5550 mm): Track [SPK_MINUS_NOT_GND] on F.Cu, length 16.6352 mm
+    @(91.0000 mm, 52.3650 mm): Pad 13 [5V_FUSED] of U_AMP on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(36.8000 mm, 53.0000 mm): Track [USB_D_P_SER] on F.Cu, length 18.5699 mm
+    @(49.0000 mm, 39.0000 mm): Pad 24 [USB_D_P] of U_ESP on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(36.8000 mm, 56.0000 mm): Track [USB_D_N_SER] on F.Cu, length 19.8252 mm
+    @(47.0000 mm, 39.0000 mm): Pad 23 [USB_D_N] of U_ESP on F.Cu
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(57.0000 mm, 27.0000 mm): Track [AMB_BCLK] on F.Cu, length 39.2439 mm
+    @(33.0000 mm, 35.0000 mm): PTH pad 1 [3V3] of J_VOICE
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(57.0000 mm, 29.0000 mm): Track [AMB_WS] on F.Cu, length 39.4272 mm
+    @(33.0000 mm, 37.5400 mm): PTH pad 2 [GND] of J_VOICE
+[solder_mask_bridge]: 전면 솔더 마스크 조리개는 다른 네트를 사용하여 항목을 연결합니다
+    Rule: 보드 설정 솔더 마스크 최소 너비; error
+    @(57.0000 mm, 31.0000 mm): Track [AMB_SD] on F.Cu, length 39.6170 mm
+    @(33.0000 mm, 40.0800 mm): PTH pad 3 [AUD_BCLK] of J_VOICE
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(4.0000 mm, 28.0000 mm): Track [GND] on In1.Cu, length 97.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(88.0000 mm, 15.0000 mm): Track [5V_FUSED] on F.Cu, length 33.5550 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(28.8000 mm, 15.0000 mm): Track [3V3] on In2.Cu, length 19.2000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(33.0000 mm, 35.0000 mm): Track [3V3] on In2.Cu, length 40.8044 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(22.9000 mm, 18.0000 mm): Track [GND] on In1.Cu, length 10.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(18.8000 mm, 23.0000 mm): Track [GND] on In1.Cu, length 5.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(32.8000 mm, 23.0000 mm): Track [GND] on In1.Cu, length 5.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(30.8000 mm, 21.0000 mm): Track [GND] on In1.Cu, length 7.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(51.0000 mm, 39.0000 mm): Track [GND] on In1.Cu, length 11.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(53.0000 mm, 39.0000 mm): Track [GND] on In1.Cu, length 11.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(28.9000 mm, 54.0000 mm): Track [GND] on In1.Cu, length 26.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(12.8000 mm, 63.0000 mm): Track [GND] on In1.Cu, length 35.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(20.8000 mm, 63.0000 mm): Track [GND] on In1.Cu, length 35.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(56.8000 mm, 21.0000 mm): Track [GND] on In1.Cu, length 7.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(24.8000 mm, 49.0000 mm): Track [GND] on In1.Cu, length 21.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(37.8000 mm, 49.0000 mm): Track [GND] on In1.Cu, length 21.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(69.0000 mm, 33.3750 mm): Track [GND] on In1.Cu, length 5.3750 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(69.0000 mm, 37.2750 mm): Track [GND] on In1.Cu, length 9.2750 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(69.0000 mm, 37.9250 mm): Track [GND] on In1.Cu, length 9.9250 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(75.0000 mm, 37.9250 mm): Track [GND] on In1.Cu, length 9.9250 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(75.0000 mm, 37.2750 mm): Track [GND] on In1.Cu, length 9.2750 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(75.0000 mm, 34.6750 mm): Track [GND] on In1.Cu, length 6.6750 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(75.0000 mm, 32.7250 mm): Track [GND] on In1.Cu, length 4.7250 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(82.8000 mm, 24.0000 mm): Track [GND] on In1.Cu, length 4.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(85.0000 mm, 49.8250 mm): Track [GND] on In1.Cu, length 21.8250 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(91.0000 mm, 54.9050 mm): Track [GND] on In1.Cu, length 26.9050 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(91.0000 mm, 49.8250 mm): Track [GND] on In1.Cu, length 21.8250 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(81.8000 mm, 59.0000 mm): Track [GND] on In1.Cu, length 31.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(76.8000 mm, 60.0000 mm): Track [GND] on In1.Cu, length 32.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(57.0000 mm, 33.0000 mm): Track [AUD_BCLK] on B.Cu, length 25.0225 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(33.0000 mm, 40.0800 mm): Track [AUD_BCLK] on B.Cu, length 36.8793 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(57.0000 mm, 35.0000 mm): Track [AUD_WS] on B.Cu, length 25.1806 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(33.0000 mm, 42.6200 mm): Track [AUD_WS] on B.Cu, length 37.1681 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(55.0000 mm, 39.0000 mm): Track [DAC_OUTL] on F.Cu, length 14.5602 mm
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: 기판 구성 제약 실크; warning
+    @(0.0000 mm, 0.0000 mm): Rectangle on Edge.Cuts
+    @(6.0000 mm, 5.0000 mm): PCB text 'SAFIRA 2 ESP32-S3 FULL CUSTOM DRAFT' on F.Silkscreen
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(7.0000 mm, 15.0000 mm): Footprint J_PWR
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(24.0000 mm, 18.0000 mm): Footprint U_REG
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(14.0000 mm, 15.0000 mm): Footprint F1
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(18.0000 mm, 23.0000 mm): Footprint CIN_REG
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(32.0000 mm, 23.0000 mm): Footprint COUT_REG
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(30.0000 mm, 18.0000 mm): Footprint R_FB_TOP
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(30.0000 mm, 21.0000 mm): Footprint R_FB_BOT
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(20.0000 mm, 13.0000 mm): Footprint R_EN
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(34.0000 mm, 18.0000 mm): Footprint R_PG
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(28.0000 mm, 15.0000 mm): Footprint L1
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(48.0000 mm, 32.0000 mm): Footprint U_ESP
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(16.0000 mm, 55.0000 mm): Footprint J_USB
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(30.0000 mm, 54.0000 mm): Footprint U_ESD
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(36.0000 mm, 53.0000 mm): Footprint R_USB_DP
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(36.0000 mm, 56.0000 mm): Footprint R_USB_DN
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(12.0000 mm, 63.0000 mm): Footprint R_CC1
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(20.0000 mm, 63.0000 mm): Footprint R_CC2
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(37.0000 mm, 20.0000 mm): Footprint R_EN_ESP
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(42.0000 mm, 20.0000 mm): Footprint R_BOOT
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(56.0000 mm, 21.0000 mm): Footprint R_GPIO46
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(7.0000 mm, 35.0000 mm): Footprint J_AMB_L
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(20.0000 mm, 35.0000 mm): Footprint J_AMB_R
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(33.0000 mm, 35.0000 mm): Footprint J_VOICE
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(24.0000 mm, 49.0000 mm): Footprint R_AMB_SD_PD
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(37.0000 mm, 49.0000 mm): Footprint R_VOICE_SD_PD
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(72.0000 mm, 35.0000 mm): Footprint U_PCM
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(77.0000 mm, 21.0000 mm): Footprint C_CAPP
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(82.0000 mm, 24.0000 mm): Footprint C_VNEG
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(82.0000 mm, 28.0000 mm): Footprint C_LDOO
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(82.0000 mm, 36.0000 mm): Footprint R_OUTL
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(86.0000 mm, 36.0000 mm): Footprint C_INL
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(88.0000 mm, 53.0000 mm): Footprint U_AMP
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(99.0000 mm, 55.0000 mm): Footprint J_SPK
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(81.0000 mm, 59.0000 mm): Footprint C_VREF
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(82.0000 mm, 65.0000 mm): Footprint R_MUTE
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(90.0000 mm, 65.0000 mm): Footprint R_SHDN
+[lib_footprint_issues]: 현재 구성에 풋프린트 라이브러리 'SAFIRA'이(가) 포함되어 있지 않습니다
+    Local override; warning
+    @(76.0000 mm, 60.0000 mm): Footprint C_INR_UNUSED
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(30.0000 mm, 15.2000 mm): Reference field of R_FB_TOP
+    @(26.4000 mm, 14.2000 mm): Rectangle of L1 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(32.0000 mm, 20.2000 mm): Reference field of COUT_REG
+    @(28.4000 mm, 20.2000 mm): Rectangle of R_FB_BOT on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(30.0000 mm, 18.2000 mm): Reference field of R_FB_BOT
+    @(28.4000 mm, 17.2000 mm): Rectangle of R_FB_TOP on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(30.0000 mm, 15.2000 mm): Reference field of R_FB_TOP
+    @(34.0000 mm, 15.2000 mm): Reference field of R_PG
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(16.0000 mm, 52.2000 mm): Reference field of J_USB
+    @(11.0000 mm, 52.0000 mm): Rectangle of J_USB on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(24.0000 mm, 46.2000 mm): Reference field of R_AMB_SD_PD
+    @(18.6000 mm, 33.6000 mm): Rectangle of J_AMB_R on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(35.4000 mm, 48.2000 mm): Rectangle of R_VOICE_SD_PD on F.Silkscreen
+    @(36.0000 mm, 50.2000 mm): Reference field of R_USB_DP
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(36.0000 mm, 53.2000 mm): Reference field of R_USB_DN
+    @(34.4000 mm, 52.2000 mm): Rectangle of R_USB_DP on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(42.0000 mm, 17.0000 mm): PCB text 'ANTENNA KEEPOUT' on F.Silkscreen
+    @(42.0000 mm, 17.2000 mm): Reference field of R_BOOT
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(37.0000 mm, 17.2000 mm): Reference field of R_EN_ESP
+    @(42.0000 mm, 17.2000 mm): Reference field of R_BOOT
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(37.0000 mm, 17.2000 mm): Reference field of R_EN_ESP
+    @(42.0000 mm, 17.0000 mm): PCB text 'ANTENNA KEEPOUT' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(37.0000 mm, 46.2000 mm): Reference field of R_VOICE_SD_PD
+    @(31.6000 mm, 33.6000 mm): Rectangle of J_VOICE on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(32.0000 mm, 20.2000 mm): Reference field of COUT_REG
+    @(35.4000 mm, 19.2000 mm): Rectangle of R_EN_ESP on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(32.4000 mm, 17.2000 mm): Rectangle of R_PG on F.Silkscreen
+    @(42.0000 mm, 17.0000 mm): PCB text 'ANTENNA KEEPOUT' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(37.0000 mm, 17.2000 mm): Reference field of R_EN_ESP
+    @(32.4000 mm, 17.2000 mm): Rectangle of R_PG on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(32.4000 mm, 17.2000 mm): Rectangle of R_PG on F.Silkscreen
+    @(30.0000 mm, 18.2000 mm): Reference field of R_FB_BOT
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(37.0000 mm, 17.2000 mm): Reference field of R_EN_ESP
+    @(30.0000 mm, 18.2000 mm): Reference field of R_FB_BOT
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(81.0000 mm, 56.2000 mm): Reference field of C_VREF
+    @(76.0000 mm, 57.2000 mm): Reference field of C_INR_UNUSED
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(80.4000 mm, 23.2000 mm): Rectangle of C_VNEG on F.Silkscreen
+    @(82.0000 mm, 25.2000 mm): Reference field of C_LDOO
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(82.0000 mm, 33.2000 mm): Reference field of R_OUTL
+    @(86.0000 mm, 33.2000 mm): Reference field of C_INL
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(85.9000 mm, 47.8000 mm): Rectangle of U_AMP on F.Silkscreen
+    @(88.0000 mm, 50.2000 mm): Reference field of U_AMP
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(30.0000 mm, 15.2000 mm): Reference field of R_FB_TOP
+    @(27.2000 mm, 15.0000 mm): Pad 1 [REG_SW] of L1 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(30.0000 mm, 15.2000 mm): Reference field of R_FB_TOP
+    @(28.8000 mm, 15.0000 mm): Pad 2 [3V3] of L1 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(32.0000 mm, 20.2000 mm): Reference field of COUT_REG
+    @(29.2000 mm, 21.0000 mm): Pad 1 [REG_FB] of R_FB_BOT on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(32.0000 mm, 20.2000 mm): Reference field of COUT_REG
+    @(30.8000 mm, 21.0000 mm): Pad 2 [GND] of R_FB_BOT on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(30.0000 mm, 18.2000 mm): Reference field of R_FB_BOT
+    @(29.2000 mm, 18.0000 mm): Pad 1 [3V3] of R_FB_TOP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(24.0000 mm, 46.2000 mm): Reference field of R_AMB_SD_PD
+    @(20.0000 mm, 45.1600 mm): PTH pad 5 [AMB_SD] of J_AMB_R
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(36.0000 mm, 53.2000 mm): Reference field of R_USB_DN
+    @(35.2000 mm, 53.0000 mm): Pad 1 [USB_D_P] of R_USB_DP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(36.0000 mm, 53.2000 mm): Reference field of R_USB_DN
+    @(36.8000 mm, 53.0000 mm): Pad 2 [USB_D_P_SER] of R_USB_DP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(39.0000 mm, 25.0000 mm): Rectangle of U_ESP on F.Silkscreen
+    @(57.0000 mm, 33.0000 mm): Pad 11 [AUD_BCLK] of U_ESP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(39.0000 mm, 25.0000 mm): Rectangle of U_ESP on F.Silkscreen
+    @(57.0000 mm, 35.0000 mm): Pad 12 [AUD_WS] of U_ESP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(39.0000 mm, 25.0000 mm): Rectangle of U_ESP on F.Silkscreen
+    @(57.0000 mm, 37.0000 mm): Pad 13 [VOICE_SD] of U_ESP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(39.0000 mm, 25.0000 mm): Rectangle of U_ESP on F.Silkscreen
+    @(57.0000 mm, 27.0000 mm): Pad 8 [AMB_BCLK] of U_ESP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(39.0000 mm, 25.0000 mm): Rectangle of U_ESP on F.Silkscreen
+    @(57.0000 mm, 29.0000 mm): Pad 9 [AMB_WS] of U_ESP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(39.0000 mm, 25.0000 mm): Rectangle of U_ESP on F.Silkscreen
+    @(57.0000 mm, 31.0000 mm): Pad 10 [AMB_SD] of U_ESP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(72.0000 mm, 32.2000 mm): Reference field of U_PCM
+    @(69.0000 mm, 32.0750 mm): Pad 1 [3V3] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(39.0000 mm, 25.0000 mm): Rectangle of U_ESP on F.Silkscreen
+    @(53.0000 mm, 25.0000 mm): Pad 41 [GPIO45_STRAP] of U_ESP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(39.0000 mm, 25.0000 mm): Rectangle of U_ESP on F.Silkscreen
+    @(51.0000 mm, 25.0000 mm): Pad 44 [GPIO46_STRAP] of U_ESP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(39.0000 mm, 25.0000 mm): Rectangle of U_ESP on F.Silkscreen
+    @(55.0000 mm, 25.0000 mm): Pad 14 [SPK_DOUT] of U_ESP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(39.0000 mm, 25.0000 mm): Rectangle of U_ESP on F.Silkscreen
+    @(41.0000 mm, 39.0000 mm): Pad 3 [3V3] of U_ESP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(39.0000 mm, 25.0000 mm): Rectangle of U_ESP on F.Silkscreen
+    @(43.0000 mm, 39.0000 mm): Pad 45 [ESP_EN] of U_ESP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(39.0000 mm, 25.0000 mm): Rectangle of U_ESP on F.Silkscreen
+    @(45.0000 mm, 39.0000 mm): Pad 4 [GPIO0_BOOT] of U_ESP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(39.0000 mm, 25.0000 mm): Rectangle of U_ESP on F.Silkscreen
+    @(47.0000 mm, 39.0000 mm): Pad 23 [USB_D_N] of U_ESP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(39.0000 mm, 25.0000 mm): Rectangle of U_ESP on F.Silkscreen
+    @(49.0000 mm, 39.0000 mm): Pad 24 [USB_D_P] of U_ESP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(39.0000 mm, 25.0000 mm): Rectangle of U_ESP on F.Silkscreen
+    @(51.0000 mm, 39.0000 mm): Pad 1 [GND] of U_ESP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(39.0000 mm, 25.0000 mm): Rectangle of U_ESP on F.Silkscreen
+    @(53.0000 mm, 39.0000 mm): Pad 2 [GND] of U_ESP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(37.0000 mm, 46.2000 mm): Reference field of R_VOICE_SD_PD
+    @(33.0000 mm, 45.1600 mm): PTH pad 5 [VOICE_SD] of J_VOICE
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(30.0000 mm, 18.2000 mm): Reference field of R_FB_BOT
+    @(30.8000 mm, 18.0000 mm): Pad 2 [REG_FB] of R_FB_TOP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(30.0000 mm, 18.2000 mm): Reference field of R_FB_BOT
+    @(33.2000 mm, 18.0000 mm): Pad 1 [3V3] of R_PG on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(37.0000 mm, 17.2000 mm): Reference field of R_EN_ESP
+    @(34.8000 mm, 18.0000 mm): Pad 2 [REG_PG] of R_PG on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(37.0000 mm, 17.2000 mm): Reference field of R_EN_ESP
+    @(33.2000 mm, 18.0000 mm): Pad 1 [3V3] of R_PG on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(75.0000 mm, 32.0750 mm): Pad 20 [3V3] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(75.0000 mm, 32.7250 mm): Pad 19 [GND] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(75.0000 mm, 33.3750 mm): Pad 18 [DAC_LDOO] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(75.0000 mm, 34.0250 mm): Pad 17 [3V3] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(75.0000 mm, 35.3250 mm): Pad 15 [AUD_WS] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(75.0000 mm, 35.9750 mm): Pad 14 [SPK_DOUT] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(75.0000 mm, 36.6250 mm): Pad 13 [AUD_BCLK] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(75.0000 mm, 37.2750 mm): Pad 12 [GND] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(75.0000 mm, 37.9250 mm): Pad 11 [GND] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(75.0000 mm, 34.6750 mm): Pad 16 [GND] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(69.0000 mm, 32.0750 mm): Pad 1 [3V3] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(69.0000 mm, 32.7250 mm): Pad 2 [DAC_CAPP] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(69.0000 mm, 33.3750 mm): Pad 3 [GND] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(69.0000 mm, 34.0250 mm): Pad 4 [DAC_CAPM] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(69.0000 mm, 34.6750 mm): Pad 5 [DAC_VNEG] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(69.0000 mm, 35.3250 mm): Pad 6 [DAC_OUTL] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(69.0000 mm, 35.9750 mm): Pad 7 [DAC_OUTR_TP] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(69.0000 mm, 36.6250 mm): Pad 8 [3V3] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(69.0000 mm, 37.2750 mm): Pad 9 [GND] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.6000 mm, 31.5000 mm): Rectangle of U_PCM on F.Silkscreen
+    @(69.0000 mm, 37.9250 mm): Pad 10 [GND] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(72.0000 mm, 32.2000 mm): Reference field of U_PCM
+    @(75.0000 mm, 32.0750 mm): Pad 20 [3V3] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(72.0000 mm, 32.2000 mm): Reference field of U_PCM
+    @(75.0000 mm, 32.7250 mm): Pad 19 [GND] of U_PCM on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(88.0000 mm, 50.2000 mm): Reference field of U_AMP
+    @(85.0000 mm, 49.8250 mm): Pad 2 [GND] of U_AMP on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(88.0000 mm, 50.2000 mm): Reference field of U_AMP
+    @(91.0000 mm, 49.8250 mm): Pad 15 [GND] of U_AMP on F.Cu
+[copper_sliver]: 구리 슬리버 (F.Cu)
+    Local override; warning
+
+** Found 76 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(7.0000 mm, 15.0000 mm): PTH pad 1 [5V_IN] of J_PWR
+    @(13.2000 mm, 15.0000 mm): Pad 1 [5V_IN] of F1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(12.8000 mm, 63.0000 mm): Track [GND] on In1.Cu, length 35.0000 mm
+    @(12.8000 mm, 63.0000 mm): Pad 2 [GND] of R_CC1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(18.8000 mm, 23.0000 mm): Track [GND] on In1.Cu, length 5.0000 mm
+    @(18.8000 mm, 23.0000 mm): Pad 2 [GND] of CIN_REG on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(20.8000 mm, 63.0000 mm): Track [GND] on In1.Cu, length 35.0000 mm
+    @(20.8000 mm, 63.0000 mm): Pad 2 [GND] of R_CC2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(22.9000 mm, 18.0000 mm): Pad 2 [GND] of U_REG on F.Cu
+    @(22.9000 mm, 18.0000 mm): Track [GND] on In1.Cu, length 10.0000 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(24.8000 mm, 49.0000 mm): Track [GND] on In1.Cu, length 21.0000 mm
+    @(24.8000 mm, 49.0000 mm): Pad 2 [GND] of R_AMB_SD_PD on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(24.8000 mm, 49.0000 mm): Track [GND] on In1.Cu, length 21.0000 mm
+    @(20.0000 mm, 53.8000 mm): Pad GND [GND] of J_USB on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(28.9000 mm, 54.0000 mm): Track [GND] on In1.Cu, length 26.0000 mm
+    @(28.9000 mm, 54.0000 mm): Pad 2 [GND] of U_ESD on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(30.8000 mm, 21.0000 mm): Track [GND] on In1.Cu, length 7.0000 mm
+    @(30.8000 mm, 21.0000 mm): Pad 2 [GND] of R_FB_BOT on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(32.8000 mm, 23.0000 mm): Track [GND] on In1.Cu, length 5.0000 mm
+    @(32.8000 mm, 23.0000 mm): Pad 2 [GND] of COUT_REG on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(37.8000 mm, 49.0000 mm): Track [GND] on In1.Cu, length 21.0000 mm
+    @(37.8000 mm, 49.0000 mm): Pad 2 [GND] of R_VOICE_SD_PD on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(51.0000 mm, 39.0000 mm): Track [GND] on In1.Cu, length 11.0000 mm
+    @(51.0000 mm, 39.0000 mm): Pad 1 [GND] of U_ESP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(53.0000 mm, 39.0000 mm): Track [GND] on In1.Cu, length 11.0000 mm
+    @(53.0000 mm, 39.0000 mm): Pad 2 [GND] of U_ESP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(56.8000 mm, 21.0000 mm): Track [GND] on In1.Cu, length 7.0000 mm
+    @(56.8000 mm, 21.0000 mm): Pad 2 [GND] of R_GPIO46 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(69.0000 mm, 33.3750 mm): Track [GND] on In1.Cu, length 5.3750 mm
+    @(69.0000 mm, 33.3750 mm): Pad 3 [GND] of U_PCM on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(69.0000 mm, 37.2750 mm): Track [GND] on In1.Cu, length 9.2750 mm
+    @(69.0000 mm, 37.2750 mm): Pad 9 [GND] of U_PCM on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(69.0000 mm, 37.9250 mm): Track [GND] on In1.Cu, length 9.9250 mm
+    @(69.0000 mm, 37.9250 mm): Pad 10 [GND] of U_PCM on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(75.0000 mm, 32.7250 mm): Track [GND] on In1.Cu, length 4.7250 mm
+    @(75.0000 mm, 32.7250 mm): Pad 19 [GND] of U_PCM on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(75.0000 mm, 34.6750 mm): Track [GND] on In1.Cu, length 6.6750 mm
+    @(75.0000 mm, 34.6750 mm): Pad 16 [GND] of U_PCM on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(75.0000 mm, 37.2750 mm): Track [GND] on In1.Cu, length 9.2750 mm
+    @(75.0000 mm, 37.2750 mm): Pad 12 [GND] of U_PCM on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(75.0000 mm, 37.9250 mm): Track [GND] on In1.Cu, length 9.9250 mm
+    @(75.0000 mm, 37.9250 mm): Pad 11 [GND] of U_PCM on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(76.8000 mm, 60.0000 mm): Track [GND] on In1.Cu, length 32.0000 mm
+    @(76.8000 mm, 60.0000 mm): Pad 2 [GND] of C_INR_UNUSED on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(81.8000 mm, 59.0000 mm): Track [GND] on In1.Cu, length 31.0000 mm
+    @(81.8000 mm, 59.0000 mm): Pad 2 [GND] of C_VREF on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(82.8000 mm, 24.0000 mm): Track [GND] on In1.Cu, length 4.0000 mm
+    @(82.8000 mm, 24.0000 mm): Pad 2 [GND] of C_VNEG on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(82.8000 mm, 24.0000 mm): Track [GND] on In1.Cu, length 4.0000 mm
+    @(82.8000 mm, 28.0000 mm): Pad 2 [GND] of C_LDOO on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(85.0000 mm, 49.8250 mm): Track [GND] on In1.Cu, length 21.8250 mm
+    @(85.0000 mm, 49.8250 mm): Pad 2 [GND] of U_AMP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(91.0000 mm, 49.8250 mm): Track [GND] on In1.Cu, length 21.8250 mm
+    @(91.0000 mm, 49.8250 mm): Pad 15 [GND] of U_AMP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(91.0000 mm, 54.9050 mm): Track [GND] on In1.Cu, length 26.9050 mm
+    @(91.0000 mm, 54.9050 mm): Pad 11 [GND] of U_AMP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(20.8000 mm, 13.0000 mm): Pad 2 [REG_EN] of R_EN on F.Cu
+    @(22.9000 mm, 17.0500 mm): Pad 1 [REG_EN] of U_REG on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(22.9000 mm, 18.9500 mm): Pad 3 [REG_SW] of U_REG on F.Cu
+    @(27.2000 mm, 15.0000 mm): Pad 1 [REG_SW] of L1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(25.1000 mm, 17.0500 mm): Pad 6 [REG_FB] of U_REG on F.Cu
+    @(29.2000 mm, 21.0000 mm): Pad 1 [REG_FB] of R_FB_BOT on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(29.2000 mm, 21.0000 mm): Pad 1 [REG_FB] of R_FB_BOT on F.Cu
+    @(30.8000 mm, 18.0000 mm): Pad 2 [REG_FB] of R_FB_TOP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(25.1000 mm, 18.0000 mm): Pad 5 [REG_PG] of U_REG on F.Cu
+    @(34.8000 mm, 18.0000 mm): Pad 2 [REG_PG] of R_PG on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(14.8000 mm, 15.0000 mm): Track [5V_FUSED] on F.Cu, length 9.2000 mm
+    @(17.2000 mm, 23.0000 mm): Pad 1 [5V_FUSED] of CIN_REG on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(19.2000 mm, 13.0000 mm): Pad 1 [5V_FUSED] of R_EN on F.Cu
+    @(14.8000 mm, 15.0000 mm): Track [5V_FUSED] on F.Cu, length 9.2000 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(25.1000 mm, 18.9500 mm): Pad 4 [5V_FUSED] of U_REG on F.Cu
+    @(24.0000 mm, 15.0000 mm): Track [5V_FUSED] on F.Cu, length 64.0000 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(82.8000 mm, 65.0000 mm): Pad 2 [5V_FUSED] of R_MUTE on F.Cu
+    @(90.8000 mm, 65.0000 mm): Pad 2 [5V_FUSED] of R_SHDN on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(85.0000 mm, 52.3650 mm): Pad 4 [5V_FUSED] of U_AMP on F.Cu
+    @(85.0000 mm, 54.9050 mm): Pad 6 [5V_FUSED] of U_AMP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(85.0000 mm, 54.9050 mm): Pad 6 [5V_FUSED] of U_AMP on F.Cu
+    @(82.8000 mm, 65.0000 mm): Pad 2 [5V_FUSED] of R_MUTE on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(88.0000 mm, 15.0000 mm): Track [5V_FUSED] on F.Cu, length 33.5550 mm
+    @(85.0000 mm, 52.3650 mm): Pad 4 [5V_FUSED] of U_AMP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(91.0000 mm, 52.3650 mm): Pad 13 [5V_FUSED] of U_AMP on F.Cu
+    @(88.0000 mm, 15.0000 mm): Track [5V_FUSED] on F.Cu, length 33.5550 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(28.8000 mm, 15.0000 mm): Pad 2 [3V3] of L1 on F.Cu
+    @(28.8000 mm, 15.0000 mm): Track [3V3] on In2.Cu, length 19.2000 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(28.8000 mm, 15.0000 mm): Track [3V3] on In2.Cu, length 19.2000 mm
+    @(29.2000 mm, 18.0000 mm): Pad 1 [3V3] of R_FB_TOP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(29.2000 mm, 18.0000 mm): Pad 1 [3V3] of R_FB_TOP on F.Cu
+    @(33.2000 mm, 18.0000 mm): Pad 1 [3V3] of R_PG on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(20.0000 mm, 35.0000 mm): Track [3V3] on In2.Cu, length 13.0000 mm
+    @(41.0000 mm, 39.0000 mm): Pad 3 [3V3] of U_ESP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(33.2000 mm, 18.0000 mm): Pad 1 [3V3] of R_PG on F.Cu
+    @(36.2000 mm, 20.0000 mm): Pad 1 [3V3] of R_EN_ESP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(33.2000 mm, 18.0000 mm): Pad 1 [3V3] of R_PG on F.Cu
+    @(31.2000 mm, 23.0000 mm): Pad 1 [3V3] of COUT_REG on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(36.2000 mm, 20.0000 mm): Pad 1 [3V3] of R_EN_ESP on F.Cu
+    @(41.2000 mm, 20.0000 mm): Pad 1 [3V3] of R_BOOT on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(69.0000 mm, 32.0750 mm): Pad 1 [3V3] of U_PCM on F.Cu
+    @(69.0000 mm, 36.6250 mm): Pad 8 [3V3] of U_PCM on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(69.0000 mm, 32.0750 mm): Pad 1 [3V3] of U_PCM on F.Cu
+    @(75.0000 mm, 32.0750 mm): Pad 20 [3V3] of U_PCM on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(33.0000 mm, 35.0000 mm): Track [3V3] on In2.Cu, length 40.8044 mm
+    @(69.0000 mm, 32.0750 mm): Pad 1 [3V3] of U_PCM on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(75.0000 mm, 34.0250 mm): Pad 17 [3V3] of U_PCM on F.Cu
+    @(75.0000 mm, 32.0750 mm): Pad 20 [3V3] of U_PCM on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(37.8000 mm, 20.0000 mm): Pad 2 [ESP_EN] of R_EN_ESP on F.Cu
+    @(43.0000 mm, 39.0000 mm): Pad 45 [ESP_EN] of U_ESP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(42.8000 mm, 20.0000 mm): Pad 2 [GPIO0_BOOT] of R_BOOT on F.Cu
+    @(45.0000 mm, 39.0000 mm): Pad 4 [GPIO0_BOOT] of U_ESP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(31.1000 mm, 54.9500 mm): Track [USB_D_N] on F.Cu, length 4.2323 mm
+    @(47.0000 mm, 39.0000 mm): Pad 23 [USB_D_N] of U_ESP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(31.1000 mm, 53.0500 mm): Track [USB_D_P] on F.Cu, length 4.1003 mm
+    @(49.0000 mm, 39.0000 mm): Pad 24 [USB_D_P] of U_ESP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(57.0000 mm, 33.0000 mm): Track [AUD_BCLK] on B.Cu, length 25.0225 mm
+    @(57.0000 mm, 33.0000 mm): Pad 11 [AUD_BCLK] of U_ESP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(75.0000 mm, 36.6250 mm): Pad 13 [AUD_BCLK] of U_PCM on F.Cu
+    @(33.0000 mm, 40.0800 mm): Track [AUD_BCLK] on B.Cu, length 36.8793 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(57.0000 mm, 35.0000 mm): Track [AUD_WS] on B.Cu, length 25.1806 mm
+    @(57.0000 mm, 35.0000 mm): Pad 12 [AUD_WS] of U_ESP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(75.0000 mm, 35.3250 mm): Pad 15 [AUD_WS] of U_PCM on F.Cu
+    @(33.0000 mm, 42.6200 mm): Track [AUD_WS] on B.Cu, length 37.1681 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(55.0000 mm, 25.0000 mm): Pad 14 [SPK_DOUT] of U_ESP on F.Cu
+    @(75.0000 mm, 35.9750 mm): Pad 14 [SPK_DOUT] of U_PCM on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(51.0000 mm, 25.0000 mm): Pad 44 [GPIO46_STRAP] of U_ESP on F.Cu
+    @(55.2000 mm, 21.0000 mm): Pad 1 [GPIO46_STRAP] of R_GPIO46 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(11.2000 mm, 63.0000 mm): Pad 1 [USB_CC1] of R_CC1 on F.Cu
+    @(17.0000 mm, 53.8000 mm): Pad CC1 [USB_CC1] of J_USB on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(18.0000 mm, 53.8000 mm): Pad CC2 [USB_CC2] of J_USB on F.Cu
+    @(19.2000 mm, 63.0000 mm): Pad 1 [USB_CC2] of R_CC2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(19.0000 mm, 53.8000 mm): Pad VBUS [USB_VBUS_SENSE_TP] of J_USB on F.Cu
+    @(31.1000 mm, 54.0000 mm): Pad 5 [USB_VBUS_SENSE_TP] of U_ESD on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(69.0000 mm, 32.7250 mm): Pad 2 [DAC_CAPP] of U_PCM on F.Cu
+    @(76.2000 mm, 21.0000 mm): Pad 1 [DAC_CAPP] of C_CAPP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(69.0000 mm, 34.0250 mm): Pad 4 [DAC_CAPM] of U_PCM on F.Cu
+    @(77.8000 mm, 21.0000 mm): Pad 2 [DAC_CAPM] of C_CAPP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(69.0000 mm, 34.6750 mm): Pad 5 [DAC_VNEG] of U_PCM on F.Cu
+    @(81.2000 mm, 24.0000 mm): Pad 1 [DAC_VNEG] of C_VNEG on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(75.0000 mm, 32.0750 mm): Track [DAC_OUTL] on F.Cu, length 7.3380 mm
+    @(55.0000 mm, 39.0000 mm): Track [DAC_OUTL] on F.Cu, length 14.5602 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(75.0000 mm, 33.3750 mm): Pad 18 [DAC_LDOO] of U_PCM on F.Cu
+    @(81.2000 mm, 28.0000 mm): Pad 1 [DAC_LDOO] of C_LDOO on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(86.8000 mm, 36.0000 mm): Track [AMP_INL] on F.Cu, length 12.6834 mm
+    @(85.0000 mm, 56.1750 mm): Pad 7 [AMP_INL] of U_AMP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(91.0000 mm, 48.5550 mm): Track [SPK_PLUS] on F.Cu, length 10.2732 mm
+    @(85.0000 mm, 51.0950 mm): Pad 3 [SPK_PLUS] of U_AMP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(81.2000 mm, 65.0000 mm): Pad 1 [AMP_MUTE] of R_MUTE on F.Cu
+    @(85.0000 mm, 53.6350 mm): Pad 5 [AMP_MUTE] of U_AMP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(80.2000 mm, 59.0000 mm): Pad 1 [AMP_VREF] of C_VREF on F.Cu
+    @(85.0000 mm, 57.4450 mm): Pad 8 [AMP_VREF] of U_AMP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(89.2000 mm, 65.0000 mm): Pad 1 [AMP_SHDN] of R_SHDN on F.Cu
+    @(91.0000 mm, 53.6350 mm): Pad 12 [AMP_SHDN] of U_AMP on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(75.2000 mm, 60.0000 mm): Pad 1 [AMP_INR_UNUSED] of C_INR_UNUSED on F.Cu
+    @(91.0000 mm, 56.1750 mm): Pad 10 [AMP_INR_UNUSED] of U_AMP on F.Cu
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

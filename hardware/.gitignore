@@ -1,0 +1,17 @@
+# Local build/test outputs
+*.exe
+*.obj
+*.o
+
+# Local IDE, PlatformIO and captured audio artifacts
+**/.pio/
+**/.vscode/
+**/__pycache__/
+prototype/cods/**/*.wav
+**/*.kicad_prl
+**/~*.kicad_pro.lck
+
+# Local nested Git snapshots; their useful layout files are copied to an archive.
+**/.history/
+# Local Word lock files
+**/~$*.docx

@@ -1,0 +1,26 @@
+Designator,Comment,Footprint,Notes
+J_PWR,5V IN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,DNP/verify exact connector
+J_AMB_L,AMB_L 5P,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,DNP/verify exact connector
+J_AMB_R,AMB_R 5P,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,DNP/verify exact connector
+J_VOICE,VOICE 5P,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,DNP/verify exact connector
+J_SPK,SPK OUT,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,DNP/verify exact connector
+J_DEV_L,DEV LEFT,Connector_PinHeader_2.54mm:PinHeader_1x19_P2.54mm_Vertical,DNP/verify exact connector
+J_DEV_R,DEV RIGHT,Connector_PinHeader_2.54mm:PinHeader_1x19_P2.54mm_Vertical,DNP/verify exact connector
+JP_DEV_3V3,0R SEL,Resistor_SMD:R_0603_1608Metric,
+R_AMB_SD_PD,100k,Resistor_SMD:R_0603_1608Metric,
+R_VOICE_SD_PD,100k,Resistor_SMD:R_0603_1608Metric,
+C_3V3_BULK,10uF,Capacitor_SMD:C_0603_1608Metric,
+C_5V_BULK,220uF,Capacitor_SMD:C_0603_1608Metric,
+U_PCM,PCM5102APWR,Package_SO:Texas_PW0020A_TSSOP-20_4.4x6.5mm_P0.65mm,verify TI PW package
+C_CAPP,2.2uF,Capacitor_SMD:C_0603_1608Metric,
+C_VNEG,2.2uF,Capacitor_SMD:C_0603_1608Metric,
+C_LDOO,1uF,Capacitor_SMD:C_0603_1608Metric,
+R_OUTL,470R,Resistor_SMD:R_0603_1608Metric,
+C_LPF,2.2nF,Capacitor_SMD:C_0603_1608Metric,
+C_INL,1uF,Capacitor_SMD:C_0603_1608Metric,
+R_INL_PD,100k,Resistor_SMD:R_0603_1608Metric,
+U_AMP,PAM8403DR-H,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,verify PAM8403DR-H package
+C_VREF,1uF,Capacitor_SMD:C_0603_1608Metric,
+R_MUTE,100k,Resistor_SMD:R_0603_1608Metric,
+R_SHDN,100k,Resistor_SMD:R_0603_1608Metric,
+C_INR_UNUSED,1uF,Capacitor_SMD:C_0603_1608Metric,
